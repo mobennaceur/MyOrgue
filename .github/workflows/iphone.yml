@@ -30,7 +30,8 @@ jobs:
           ios/Tests/essai.sh build/simu/Build/Products/Release-iphonesimulator/MyOrgue.app build
       - name: Erreurs du compilateur
         if: failure()
-        run: grep -hE "error: |BUILD FAILED" build/*.log | sort -u | head -20 | sed 's/^/::error title=xcodebuild::/' || true
+        run: |
+          grep -hE "error: |BUILD FAILED" build/*.log | sort -u | head -20 | sed 's/^/::error title=xcodebuild::/' || true
       - uses: actions/upload-artifact@v7
         if: always()
         with: { name: essai-iphone, path: "build/essai" }
