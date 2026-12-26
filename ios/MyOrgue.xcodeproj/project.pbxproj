@@ -1,0 +1,288 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+		F112A930118109372E0FDDBB /* App.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A8CBB134FE3DE517A3E1022 /* App.swift */; };
+		B15A093A9F4BA09236867402 /* Claviers.swift in Sources */ = {isa = PBXBuildFile; fileRef = D57314E64013E68C7706CF48 /* Claviers.swift */; };
+		10469FD5D2BEBA630496DFF0 /* Instrument.swift in Sources */ = {isa = PBXBuildFile; fileRef = E91AA8DBB0F9DE048E17DB5E /* Instrument.swift */; };
+		0165801705D963C75B406D46 /* Panneau.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E042D9A21E4CB61C2AD08F1 /* Panneau.swift */; };
+		FD58C43311280A6130CAE5C5 /* bank.cpp in Sources */ = {isa = PBXBuildFile; fileRef = C6A286F41407F3BFFB89CD6D /* bank.cpp */; };
+		2A08BA089A45475A1A0CC3B3 /* engine.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 110897AE6DA6C5DDF7F03171 /* engine.cpp */; };
+		D75EDD4BAA4423A2E57F25AF /* voice.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 6655092A7546705DF96369F6 /* voice.cpp */; };
+		5CDAA215A7211BAF4D48E7FD /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B38413423D9277146DC6AF00 /* Assets.xcassets */; };
+		A9DB99F5C27C8518D81351CD /* dist in Resources */ = {isa = PBXBuildFile; fileRef = 755F29B4DAD6BE30E2D5F5BB /* dist */; };
+		3A8CBB134FE3DE517A3E1022 /* App.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "App.swift"; sourceTree = "<group>"; };
+		D57314E64013E68C7706CF48 /* Claviers.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "Claviers.swift"; sourceTree = "<group>"; };
+		E91AA8DBB0F9DE048E17DB5E /* Instrument.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "Instrument.swift"; sourceTree = "<group>"; };
+		8E042D9A21E4CB61C2AD08F1 /* Panneau.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "Panneau.swift"; sourceTree = "<group>"; };
+		1D317351FB61F443E4C8E35A /* MyOrgue-Bridging-Header.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "MyOrgue-Bridging-Header.h"; sourceTree = "<group>"; };
+		C6A286F41407F3BFFB89CD6D /* bank.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = "bank.cpp"; sourceTree = "<group>"; };
+		110897AE6DA6C5DDF7F03171 /* engine.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = "engine.cpp"; sourceTree = "<group>"; };
+		6655092A7546705DF96369F6 /* voice.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = "voice.cpp"; sourceTree = "<group>"; };
+		B924DEB4587A158A32B3557B /* bank.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "bank.h"; sourceTree = "<group>"; };
+		AD0ECEC807302A8903210994 /* dsp.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "dsp.h"; sourceTree = "<group>"; };
+		21EC94C7FB40F6C574EEC9AB /* engine.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "engine.h"; sourceTree = "<group>"; };
+		E62F33A771D60F523C8487E9 /* theory.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "theory.h"; sourceTree = "<group>"; };
+		DFAF6B68F8D4D0281A751F6B /* voice.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "voice.h"; sourceTree = "<group>"; };
+		A92A578D44159D9E69079A74 /* orgue.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "orgue.h"; sourceTree = "<group>"; };
+		237708B3AA21F9851FF5D59E /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		B38413423D9277146DC6AF00 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		755F29B4DAD6BE30E2D5F5BB /* dist */ = {isa = PBXFileReference; lastKnownFileType = folder; name = dist; path = ../web/dist; sourceTree = SOURCE_ROOT; };
+		C58CDB4FE9027F7390B6554B /* MyOrgue.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MyOrgue.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		647257CC6ACB1140FABA9C31 /* racine */ = {
+			isa = PBXGroup;
+			children = (
+				BD34D576B258D7C852A0C812,
+				37F7D701D9ECCAA9F519C8EF,
+				0C1C2BBA3690E96F9A7CCCB3,
+				755F29B4DAD6BE30E2D5F5BB,
+			);
+			
+			sourceTree = "<group>";
+		};
+		BD34D576B258D7C852A0C812 /* MyOrgue */ = {
+			isa = PBXGroup;
+			children = (
+				3A8CBB134FE3DE517A3E1022,
+				D57314E64013E68C7706CF48,
+				E91AA8DBB0F9DE048E17DB5E,
+				8E042D9A21E4CB61C2AD08F1,
+				1D317351FB61F443E4C8E35A,
+				B38413423D9277146DC6AF00,
+				237708B3AA21F9851FF5D59E,
+			);
+			path = MyOrgue;
+			sourceTree = "<group>";
+		};
+		37F7D701D9ECCAA9F519C8EF /* Moteur */ = {
+			isa = PBXGroup;
+			children = (
+				81934E5D4F556EEC4828E0E4,
+				C6A286F41407F3BFFB89CD6D,
+				110897AE6DA6C5DDF7F03171,
+				6655092A7546705DF96369F6,
+				B924DEB4587A158A32B3557B,
+				AD0ECEC807302A8903210994,
+				21EC94C7FB40F6C574EEC9AB,
+				E62F33A771D60F523C8487E9,
+				DFAF6B68F8D4D0281A751F6B,
+			);
+			name = Moteur;
+			path = ../core/src;
+			sourceTree = "<group>";
+		};
+		81934E5D4F556EEC4828E0E4 /* include */ = {
+			isa = PBXGroup;
+			children = (
+				A92A578D44159D9E69079A74,
+			);
+			name = include;
+			path = ../include;
+			sourceTree = "<group>";
+		};
+		0C1C2BBA3690E96F9A7CCCB3 /* Produits */ = {
+			isa = PBXGroup;
+			children = (
+				C58CDB4FE9027F7390B6554B,
+			);
+			name = Produits;
+			sourceTree = "<group>";
+		};
+		E358EFA489F58062F10DD731 /* MyOrgue */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A1DB75391622445F2E32F890;
+			buildPhases = (
+				1046AB1FF45665EC4CE8A5D2,
+				6F5C43D8C3BBB97BBDFE89CC,
+				D91E516AF7AB14DFC3249B39,
+				7A2FA9D95B76858F798544C7,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = MyOrgue;
+			productName = MyOrgue;
+			productReference = C58CDB4FE9027F7390B6554B;
+			productType = "com.apple.product-type.application";
+		};
+		A4F88DBAEF9549DA27B4E42A = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastUpgradeCheck = 1600;
+			};
+			buildConfigurationList = 92EA2571BF7218082560ED0E;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = fr;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				fr,
+				Base,
+			);
+			mainGroup = 647257CC6ACB1140FABA9C31;
+			productRefGroup = 0C1C2BBA3690E96F9A7CCCB3;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				E358EFA489F58062F10DD731,
+			);
+		};
+		1046AB1FF45665EC4CE8A5D2 = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			name = "Interface présente";
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "if [ ! -f \"$SRCROOT/../web/dist/index.html\" ]; then echo \"error: l'interface manque. Dans le Terminal : cd web && npm ci && npm run build\"; exit 1; fi\n";
+		};
+		6F5C43D8C3BBB97BBDFE89CC = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F112A930118109372E0FDDBB,
+				B15A093A9F4BA09236867402,
+				10469FD5D2BEBA630496DFF0,
+				0165801705D963C75B406D46,
+				FD58C43311280A6130CAE5C5,
+				2A08BA089A45475A1A0CC3B3,
+				D75EDD4BAA4423A2E57F25AF,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D91E516AF7AB14DFC3249B39 = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7A2FA9D95B76858F798544C7 = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5CDAA215A7211BAF4D48E7FD,
+				A9DB99F5C27C8518D81351CD,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		076E4F19AC03A58713FFACF7 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_CXX_LANGUAGE_STANDARD = "c++17";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = NO;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_ENABLE_CPP_EXCEPTIONS = NO;
+				GCC_ENABLE_CPP_RTTI = NO;
+				GCC_FAST_MATH = YES;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 3;
+				HEADER_SEARCH_PATHS = "$(SRCROOT)/../core/include";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		4910107E7AD7CD79EB434525 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_CXX_LANGUAGE_STANDARD = "c++17";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = NO;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_ENABLE_CPP_EXCEPTIONS = NO;
+				GCC_ENABLE_CPP_RTTI = NO;
+				GCC_FAST_MATH = YES;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 3;
+				HEADER_SEARCH_PATHS = "$(SRCROOT)/../core/include";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_VERSION = 5.0;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		865C1B998809487F5AC1CC5B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = MyOrgue/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 1.0.0;
+				OTHER_LDFLAGS = "-lc++";
+				PRODUCT_BUNDLE_IDENTIFIER = com.mobennaceur.myorgue;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_OBJC_BRIDGING_HEADER = "MyOrgue/MyOrgue-Bridging-Header.h";
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		9AF9D7988B20BFD85F3811E5 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = MyOrgue/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 1.0.0;
+				OTHER_LDFLAGS = "-lc++";
+				PRODUCT_BUNDLE_IDENTIFIER = com.mobennaceur.myorgue;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_OBJC_BRIDGING_HEADER = "MyOrgue/MyOrgue-Bridging-Header.h";
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		92EA2571BF7218082560ED0E = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				076E4F19AC03A58713FFACF7,
+				4910107E7AD7CD79EB434525,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A1DB75391622445F2E32F890 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				865C1B998809487F5AC1CC5B,
+				9AF9D7988B20BFD85F3811E5,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+	};
+	rootObject = A4F88DBAEF9549DA27B4E42A;
+}

@@ -1,0 +1,39 @@
+name: Version Safari
+# Publie l'application sur GitHub Pages. Il faut d'abord choisir « GitHub Actions » dans Settings, Pages.
+on:
+  push: { branches: [main], paths: ['web/**', 'tools/construire-web.mjs', '.github/workflows/web.yml'] }
+  workflow_dispatch:
+permissions: { contents: read, pages: write, id-token: write }
+concurrency: { group: pages, cancel-in-progress: true }
+jobs:
+  pages: # sans GitHub Pages, rien à publier : le travail s'arrête ici, sans erreur
+    runs-on: ubuntu-latest
+    outputs: { pret: "${{ steps.p.outputs.pret }}" }
+    steps:
+      - id: p
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          if gh api "repos/$GITHUB_REPOSITORY/pages" > /dev/null 2>&1; then echo "pret=oui" >> "$GITHUB_OUTPUT"
+          else echo "::notice::GitHub Pages n'est pas activé : Settings, Pages, Source, GitHub Actions. Relancez ensuite ce travail."; fi
+  publier:
+    needs: pages
+    if: needs.pages.outputs.pret == 'oui'
+    runs-on: ubuntu-latest
+    environment: { name: github-pages, url: "${{ steps.d.outputs.page_url || steps.encore.outputs.page_url }}" }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24, cache: npm, cache-dependency-path: web/package-lock.json }
+      - run: npm ci && npm run build
+        working-directory: web
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with: { path: web/dist }
+      - id: d
+        uses: actions/deploy-pages@v5
+        continue-on-error: true # le service ne trouve pas toujours l'envoi du premier coup
+      - if: steps.d.outcome == 'failure'
+        run: sleep 45
+      - id: encore
+        if: steps.d.outcome == 'failure'
+        uses: actions/deploy-pages@v5

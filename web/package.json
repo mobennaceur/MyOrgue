@@ -1,0 +1,25 @@
+{
+  "name": "myorgue-web",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "build": "node ../tools/construire-web.mjs",
+    "dev": "node ../tools/construire-web.mjs --servir",
+    "check": "tsc --noEmit",
+    "test": "node --no-warnings --test ../tests/web/*.test.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/readex-pro": "^6.0.0",
+    "@fontsource/reem-kufi": "^6.0.0",
+    "@preact/signals": "^2.12.0",
+    "preact": "^11.3.0"
+  },
+  "devDependencies": {
+    "@types/audioworklet": "^0.0.103",
+    "esbuild": "^0.28.2",
+    "playwright-core": "^1.66.1",
+    "prettier": "^3.10.3",
+    "typescript": "^7.1.2"
+  }
+}
