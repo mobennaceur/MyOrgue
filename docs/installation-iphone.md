@@ -5,7 +5,7 @@
 Adresse : https://mobennaceur.github.io/MyOrgue/
 
 1. Ouvrir l'adresse dans Safari.
-2. Toucher les trois points à côté de l'adresse, puis **Partager**. Avant iOS 26, le bouton de partage est directement visible.
+2. Toucher les trois points à côté de l'adresse, puis **Partager**. Avant iOS 26, le bouton de partage est directement visible. Dans Chrome, il est à gauche de l'adresse ; cette voie n'a pas été essayée sur un téléphone.
 3. Faire monter la liste, choisir **Sur l'écran d'accueil**, puis **Ajouter**.
 4. Ouvrir MyOrgue avec son icône et toucher le clavier.
 
@@ -19,14 +19,14 @@ Ce que cette version ne fait pas : recevoir un clavier MIDI, que Safari refuse s
 
 **Réglages**, **Vérifier le son** joue une note et dit si elle est bien sortie de MyOrgue. Le bouton Silence de l'iPhone n'a pas d'effet sur l'instrument. Un casque ou une enceinte Bluetooth restés connectés peuvent recevoir le son à la place du téléphone.
 
-### Ouvrir l'adresse la première fois
+### L'adresse sur GitHub
 
-L'adresse existe dès que deux réglages sont faits sur GitHub :
+L'adresse est en ligne depuis le 26 décembre 2026. Elle dépend de deux réglages du dépôt :
 
-1. **Settings**, **General**, tout en bas, **Change visibility** : rendre le dépôt public. Un compte gratuit ne publie pas de page depuis un dépôt privé.
-2. **Settings**, **Pages**, **Source** : choisir **GitHub Actions**.
+- **Settings**, **General**, **Change visibility** : le dépôt doit rester public. Avec un compte gratuit, le repasser en privé supprime la page.
+- **Settings**, **Pages**, **Source** : **GitHub Actions**.
 
-La publication part toute seule après le second réglage. Pour la relancer : **Actions**, **Version Safari**, **Run workflow**.
+Toute modification de `web/` envoyée sur `main` met la page à jour. Pour la publier de nouveau sans rien changer : **Actions**, **Version Safari**, **Run workflow**.
 
 ## Application native, avec un Mac
 
@@ -68,4 +68,4 @@ Avec un identifiant Apple gratuit, l'application cesse de s'ouvrir au bout de se
 
 ## Coût des constructions
 
-Une machine Mac chez GitHub consomme vite les minutes gratuites d'un dépôt privé. La construction iPhone ne part donc que si `ios/` ou `core/` change, ou à la demande. Sur un dépôt public, elle est gratuite.
+Le dépôt est public : les machines de GitHub sont gratuites, Mac compris. Sur un dépôt privé, une minute de Mac en compte dix. La construction iPhone ne part donc que si `ios/` ou `core/` change, ou à la demande.

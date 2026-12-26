@@ -20,6 +20,8 @@ Ajouté avec cette correction :
 
 Contrôlé dans Safari sur un iPhone simulé (iOS 26.5, en français) : premier toucher, rythme, installation en suivant les étapes affichées, plein écran, écran verrouillé, puis réouverture sans réseau.
 
+Contrôlé ensuite sur la page en ligne, avec le même iPhone simulé : installation jusqu'à l'icône, première note, rythme, contrôle du son dans les réglages, sons rangés dans l'appareil. Ce contrôle repart après chaque publication.
+
 Limite : un iPhone simulé n'a pas de bouton Silence. La catégorie audio posée par iOS est relue, l'effet du bouton reste à confirmer sur un vrai téléphone.
 
 ## 1. Architecture et interface
