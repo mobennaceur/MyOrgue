@@ -78,6 +78,31 @@ async function fresh(prime = true) {
   ok('un toucher rend le son, et la note', (await son(p)).marche === 'on' && (await p.evaluate(() => window.__m.top)) > 0.05);
   await p.context().close();
 }
+{
+  // un appel en cours : iOS garde la sortie fermée, même pendant un toucher
+  const { p, tap, keys } = await fresh();
+  await p.evaluate(() => {
+    for (const c of window.__ctx) c.resume = () => new Promise(() => {});
+  });
+  await tap(keys, 0.6, 0.85);
+  await p.waitForTimeout(1700);
+  ok(
+    'son refusé par le téléphone : un message l’explique',
+    /refuse le son/.test(
+      await p
+        .locator('.toast')
+        .innerText()
+        .catch(() => ''),
+    ) && (await son(p)).marche === 'off',
+  );
+  await p.evaluate(() => {
+    for (const c of window.__ctx) delete c.resume;
+  });
+  await tap(keys, 0.6, 0.85);
+  await p.waitForTimeout(700);
+  ok('l’appel fini, le toucher suivant joue et le message disparaît', (await son(p)).marche === 'on' && (await p.locator('.toast').count()) === 0);
+  await p.context().close();
+}
 // iPhone : la page propose l'installation, puis le bouton Silence doit rester sans effet, que la sortie s'ouvre au toucher ou toute seule
 for (const [how, init] of [
   ['au toucher', likeIOS],

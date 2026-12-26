@@ -150,11 +150,11 @@ export function touch(): void {
     problem.value = String((e as Error).message ?? e);
     return;
   }
-  void start();
+  void start((navigator as any).userActivation?.isActive !== false);
 }
-/** Met le son en marche et vérifie qu'il sort. */
-export const start = (): Promise<void> => (rising ??= rise().finally(() => (rising = null)));
-async function rise(): Promise<void> {
+/** Met le son en marche et vérifie qu'il sort. `asked` : un vrai toucher l'a demandé, un refus doit donc s'expliquer. */
+export const start = (asked = false): Promise<void> => (rising ??= rise(asked).finally(() => (rising = null)));
+async function rise(asked: boolean): Promise<void> {
   const was = power.peek();
   power.value = 'starting';
   try {
@@ -168,6 +168,9 @@ async function rise(): Promise<void> {
     }
     power.value = was === 'starting' ? 'off' : was;
     if (link?.stuck) problem.value = 'iOS n’a pas ouvert la sortie audio. Touchez encore une fois.';
+    else if (asked)
+      problem.value =
+        'Le téléphone refuse le son pour l’instant. Si un appel ou une autre application l’occupe, terminez-le puis touchez le clavier.';
   } catch (e) {
     power.value = 'off';
     problem.value = String((e as Error).message ?? e);
