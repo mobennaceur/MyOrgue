@@ -18,6 +18,12 @@ final class Safari: XCTestCase {
     let k = keys(app); guard k.waitForExistence(timeout: 60), let f = (try? k.snapshot())?.frame, f.width > 1 else { return false }
     app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: f.minX + f.width * x, dy: f.minY + f.height * 0.86)).tap(); return true
   }
+  /// Premier toucher de la page. Safari avale parfois celui qui suit l'ouverture, par exemple pour fermer une astuce : l'écran central dit si le son est parti.
+  func first(_ app: XCUIApplication) -> Bool {
+    let hint = app.webViews.staticTexts["Touchez le clavier pour jouer"].firstMatch
+    for k in 1...3 { guard play(app) else { return false }; if within(3, { !hint.exists }) { return true }; print("ORGUE-NOTE toucher \(k) sans effet") }
+    return false
+  }
   /// Un bouton à deux états n'est pas un « button » pour iOS : il est cherché par son nom, quel que soit son genre.
   func press(_ app: XCUIApplication, _ name: String, _ seconds: Double = 15) -> Bool {
     let b = app.webViews.descendants(matching: .any).matching(NSPredicate(format: "label == %@ AND elementType != %d", name, XCUIElement.ElementType.staticText.rawValue)).firstMatch
@@ -39,7 +45,7 @@ final class Safari: XCTestCase {
   func testCadre() throws {
     continueAfterFailure = true
     open("http://localhost:8111/"); XCTAssertTrue(keys(safari).waitForExistence(timeout: 60)); rest(5); shot("cadre"); step("cadre-attente"); rest(1.2)
-    step("cadre-touche"); XCTAssertTrue(play(safari)); rest(2.5); step("cadre-rythme"); XCTAssertTrue(press(safari, "Départ")); rest(3); step("fin"); shot("cadre-joue"); _ = press(safari, "Arrêt")
+    step("cadre-touche"); XCTAssertTrue(first(safari)); rest(2.5); step("cadre-rythme"); XCTAssertTrue(press(safari, "Départ")); rest(3); step("fin"); shot("cadre-joue"); _ = press(safari, "Arrêt")
   }
   /// À son adresse : la page d'installation, l'icône, la version installée, puis la même sans réseau.
   func testInstallation() throws {
@@ -49,12 +55,12 @@ final class Safari: XCTestCase {
     step("page"); print("ORGUE-MOTS \(words.joined(separator: " | "))"); guard words.count >= 3, let add = follow(words) else { XCTFail("les étapes ne mènent pas au bout"); return }
     add.tap(); rest(5); shot("icone"); guard icon() else { XCTFail("pas d'icône sur l'écran d'accueil"); return }
     XCTAssertTrue(keys(web).waitForExistence(timeout: 60), "la version installée ne s'ouvre pas"); rest(4); shot("installee"); step("installee-attente"); rest(1.2)
-    step("installee-touche"); XCTAssertTrue(play(web)); rest(2.5); step("installee-rythme"); XCTAssertTrue(press(web, "Départ")); rest(3); shot("installee-joue"); step("sortie"); XCUIDevice.shared.press(.home); rest(2); step("installee-dehors"); rest(4)
+    step("installee-touche"); XCTAssertTrue(first(web)); rest(2.5); step("installee-rythme"); XCTAssertTrue(press(web, "Départ")); rest(3); shot("installee-joue"); step("sortie"); XCUIDevice.shared.press(.home); rest(2); step("installee-dehors"); rest(4)
     // l'accompagnement continue-t-il écran verrouillé ?
     let lock = NSSelectorFromString("pressLockButton"); if XCUIDevice.shared.responds(to: lock) { step("bascule"); XCUIDevice.shared.perform(lock); rest(2); step("installee-verrouillee"); rest(5); step("bascule"); XCUIDevice.shared.perform(lock); rest(2); shot("verrouille"); XCUIDevice.shared.press(.home); rest(1); home.swipeUp(); rest(2) }
     web.activate(); rest(2); step("installee-arret"); XCTAssertTrue(press(web, "Arrêt")); rest(2); step("installee-retour"); XCTAssertTrue(play(web, 0.75)); rest(2.5); step("installee-fin"); shot("installee-retour"); rest(3)
     web.terminate(); FileManager.default.createFile(atPath: "/tmp/orgue-coupe", contents: Data()); rest(1); XCTAssertTrue(icon()); XCTAssertTrue(keys(web).waitForExistence(timeout: 60), "sans réseau, l'application ne s'ouvre pas"); rest(3)
-    step("coupee-touche"); XCTAssertTrue(play(web)); rest(2.5); step("coupee-rythme"); XCTAssertTrue(press(web, "Départ")); rest(3); step("fin"); shot("sans-reseau"); try? FileManager.default.removeItem(atPath: "/tmp/orgue-coupe")
+    step("coupee-touche"); XCTAssertTrue(first(web)); rest(2.5); step("coupee-rythme"); XCTAssertTrue(press(web, "Départ")); rest(3); step("fin"); shot("sans-reseau"); try? FileManager.default.removeItem(atPath: "/tmp/orgue-coupe"); _ = press(web, "Arrêt"); web.terminate()
   }
   /// Dans l'onglet, sans installer : la touche est jouée tout de suite, avant la fin du chargement.
   func testOnglet() throws {

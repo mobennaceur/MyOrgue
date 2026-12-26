@@ -1,6 +1,6 @@
 #!/bin/bash
 # Ouvre MyOrgue dans Safari sur un iPhone simulé réglé en français : dans un cadre comme l'aperçu, puis à son adresse, installé, hors ligne.
-#   tests/iphone/safari.sh build web/dist [ancienne/dist]
+#   tests/iphone/safari.sh build web/dist [ancienne/dist]      SEULS="testCadre testOnglet" pour n'en lancer que certains
 set -o pipefail
 OUT="$1/safari"; HERE="$(cd "$(dirname "$0")" && pwd)"; mkdir -p "$OUT"; rm -f /tmp/orgue-coupe
 ID=${SIM_ID:-$(xcrun simctl list devices available -j | python3 -c "
@@ -14,9 +14,9 @@ xcrun simctl bootstatus "$ID" -b | tail -1
 xcrun simctl spawn "$ID" defaults write -g AppleLanguages -array fr-FR; xcrun simctl spawn "$ID" defaults write -g AppleLocale -string fr_FR
 xcrun simctl shutdown "$ID"; xcrun simctl boot "$ID"; xcrun simctl bootstatus "$ID" -b | tail -1
 xcrun simctl spawn "$ID" log stream --level debug --style compact --predicate '(subsystem == "com.apple.WebKit" AND eventMessage CONTAINS "ategory") OR (subsystem CONTAINS "coreaudio" AND eventMessage CONTAINS "setCategory")' > "$OUT/categories.log" 2>/dev/null & LOG=$!
-ONLY=(); [ -z "$3" ] && ONLY=(-skip-testing:EssaiSafari/Safari/testAvant)
+ONLY=(); for t in $SEULS; do ONLY+=("-only-testing:EssaiSafari/Safari/$t"); done; [ -z "$SEULS$3" ] && ONLY=(-skip-testing:EssaiSafari/Safari/testAvant)
 xcodebuild test-without-building -project "$HERE/Safari.xcodeproj" -scheme EssaiSafari -destination "id=$ID" -derivedDataPath "$1/safari-dd" -resultBundlePath "$OUT/essai.xcresult" "${ONLY[@]}" > "$OUT/journal.log" 2>&1; rc=$?
-grep -E "error: |^ORGUE-MOTS|Test Case.*(passed|failed)" "$OUT/journal.log" | sed -E 's#^/[^ ]*/##' | sort -u
+grep -E "error: |^ORGUE-(MOTS|NOTE)|Test Case.*(passed|failed)" "$OUT/journal.log" | sed -E 's#^/[^ ]*/##' | sort -u
 mkdir -p "$OUT/x"; xcrun xcresulttool export attachments --path "$OUT/essai.xcresult" --output-path "$OUT/x" > /dev/null 2>&1
 python3 - "$OUT/x" "$OUT" <<'PY'
 import json, os, re, sys

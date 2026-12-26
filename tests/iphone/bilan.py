@@ -11,7 +11,8 @@ def span(name, page):
     a = S[k][0]; b = S[k + 1][0] if k + 1 < len(S) else a + 4000
     return [r for r in R if r['page'] == page and a <= r['at'] <= b + 300]
 def seen(name, page):
-    L = [r for r in span(name, page) if r['k'] == 'etat']; G = [r for r in span(name, page) if r['k'] == 'geste']
+    here = lambda r: name.split('-')[0] not in ('onglet', 'installee', 'coupee') or r['k'] != 'etat' or bool(r.get('seul')) == (not name.startswith('onglet')) # l'onglet et la version installée ont la même adresse
+    L = [r for r in span(name, page) if r['k'] == 'etat' and here(r)]; G = [r for r in span(name, page) if r['k'] == 'geste']
     last = L[-1] if L else {}; return max([r['crete'] for r in L] or [0]), last, G
 STEPS = (('avant-touche', 'avant', None), ('cadre-attente', 'cadre', 'attente'), ('cadre-touche', 'cadre', 'son'), ('cadre-rythme', 'cadre', 'rythme'), ('installee-attente', 'seule', 'attente'), ('installee-touche', 'seule', 'son'), ('installee-rythme', 'seule', 'rythme'), ('installee-dehors', 'seule', 'rythme'), ('installee-verrouillee', 'seule', 'rythme'), ('installee-arret', 'seule', None), ('installee-retour', 'seule', 'son'), ('coupee-touche', 'seule', 'son'), ('coupee-rythme', 'seule', 'rythme'), ('onglet-touche', 'seule', 'son'))
 for name, page, what in STEPS:
@@ -21,7 +22,9 @@ for name, page, what in STEPS:
     elif what == 'attente': ok(name + ' : prêt avant tout toucher', bool((last.get('son') or {}).get('pret')), info)
     elif what == 'son': ok(name + ' : la note sort', top > .03 and (last.get('ctx') or [''])[0] == 'running', info)
     else: ok(name + ' : le rythme joue', top > .03 and last.get('joue') == 1, info)
-E = [(r['page'], next((n for t, n in reversed(S) if t <= r['at']), 'début'), r['m']) for r in R if r['k'] == 'erreur']; ok('aucune erreur dans la page', not [e for e in E if e[0] != 'avant'], E[:5])
+E = [(r['page'], next((n for t, n in reversed(S) if t <= r['at']), 'début'), r['m']) for r in R if r['k'] == 'erreur']
+E = [e for e in E if not (e[1] == 'partage' and e[2].startswith('Script error'))] # script que la feuille de partage d'iOS exécute elle-même dans la page
+ok('aucune erreur dans la page', not [e for e in E if e[0] != 'avant'], E[:5])
 L = [r for r in R if r['k'] == 'etat' and r['page'] == 'seule' and r.get('seul')]
 if L: ok('version installée en plein écran', L[-1]['taille'][1] == L[-1]['taille'][3], (L[-1]['taille'], L[-1].get('unites'))); ok('tous les sons gardés', (L[-1].get('gardes') or {}).get('myorgue-sons') == 22, L[-1].get('gardes'))
 print('\ncatégories posées par iOS :')
