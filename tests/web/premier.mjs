@@ -1,5 +1,5 @@
 // Le premier toucher doit donner du son, même quand la sortie audio reste fermée jusque-là, comme sur iPhone.
-import { launch, likeIOS, open, serve } from './outils.mjs';
+import { IPHONE, launch, likeIOS, open, serve } from './outils.mjs';
 let bad = 0;
 const ok = (n, c, i = '') => {
     console.log((c ? 'ok   ' : 'RATÉ ') + n, i);
@@ -76,6 +76,26 @@ async function fresh(prime = true) {
   await tap(keys, 0.6, 0.85);
   await p.waitForTimeout(900);
   ok('un toucher rend le son, et la note', (await son(p)).marche === 'on' && (await p.evaluate(() => window.__m.top)) > 0.05);
+  await p.context().close();
+}
+// iPhone : la page propose l'installation, puis le bouton Silence doit rester sans effet, que la sortie s'ouvre au toucher ou toute seule
+for (const [how, init] of [
+  ['au toucher', likeIOS],
+  ['toute seule', null],
+]) {
+  const p = await open(b, s.url, 'portrait', err, init, IPHONE);
+  await p.getByRole('heading', { name: 'Installez MyOrgue sur l’iPhone' }).waitFor();
+  ok(`sortie ouverte ${how} : rien n'est chargé tant que l'installation est proposée`, (await son(p)).pret === false);
+  await p.getByRole('button', { name: 'Jouer ici sans installer' }).tap();
+  await p.waitForFunction(() => window.__orgue.son().pret, null, { timeout: 30000 });
+  const k = await p.locator('canvas.keys').boundingBox();
+  await p.touchscreen.tap(k.x + k.width * 0.6, k.y + k.height * 0.85);
+  await p.waitForFunction(() => window.__orgue.raw[11] > 0.02, null, { timeout: 5000 }).catch(() => {});
+  ok(
+    `sortie ouverte ${how} : la touche s'entend et le bouton Silence est sans effet`,
+    (await raw(p, 11)) > 0.005 && (await son(p)).silence === 'boucle',
+    (await son(p)).silence,
+  );
   await p.context().close();
 }
 ok('aucune erreur dans la page', err.length === 0, err.slice(0, 4));

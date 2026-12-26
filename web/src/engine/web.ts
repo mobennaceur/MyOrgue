@@ -75,8 +75,9 @@ export class WebLink implements Link {
   }
   unlock() {
     const c = this.ctx;
-    if (!c || (c.state === 'running' && !hush?.paused)) return;
-    loud();
+    if (!c) return;
+    // même si la sortie est déjà ouverte : iOS peut l'avoir ouverte seul, et le bouton Silence la couperait
+    if (shield() === 'aucune') loud();
     if (c.state !== 'running') c.resume().catch(() => {});
   }
   rest() {

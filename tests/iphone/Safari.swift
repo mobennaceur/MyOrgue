@@ -18,10 +18,12 @@ final class Safari: XCTestCase {
     let k = keys(app); guard k.waitForExistence(timeout: 60), let f = (try? k.snapshot())?.frame, f.width > 1 else { return false }
     app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: f.minX + f.width * x, dy: f.minY + f.height * 0.86)).tap(); return true
   }
-  /// Premier toucher de la page. Safari avale parfois celui qui suit l'ouverture, par exemple pour fermer une astuce : l'écran central dit si le son est parti.
+  /// Au premier usage, Safari pose une bulle d'aide par-dessus la page : une personne la ferme.
+  func tip() { if let x = find(safari, ["xmark.circle.fill", "Fermer", "Close"], 3) { x.tap(); rest(1) } }
+  /// Premier toucher de la page : l'écran central dit si le son est parti.
   func first(_ app: XCUIApplication) -> Bool {
     let hint = app.webViews.staticTexts["Touchez le clavier pour jouer"].firstMatch
-    for k in 1...3 { guard play(app) else { return false }; if within(3, { !hint.exists }) { return true }; print("ORGUE-NOTE toucher \(k) sans effet") }
+    for k in 1...3 { guard play(app) else { return false }; if within(3, { !hint.exists }) { return true }; print("ORGUE-NOTE toucher \(k) sans effet"); if app == safari { tip() } }
     return false
   }
   /// Un bouton à deux états n'est pas un « button » pour iOS : il est cherché par son nom, quel que soit son genre.
@@ -30,7 +32,7 @@ final class Safari: XCTestCase {
     guard b.waitForExistence(timeout: seconds), let f = (try? b.snapshot())?.frame, f.width > 1 else { return false }
     app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: f.midX, dy: f.midY)).tap(); return true
   }
-  func open(_ url: String) { safari.launch(); safari.open(URL(string: url)!); rest(2); if let x = find(safari, ["xmark.circle.fill"], 2) { x.tap() } }
+  func open(_ url: String) { safari.launch(); safari.open(URL(string: url)!); rest(2) }
   func find(_ app: XCUIApplication, _ names: [String], _ seconds: Double) -> XCUIElement? {
     var got: XCUIElement?
     _ = within(seconds) { for n in names { if let e = app.descendants(matching: .any).matching(NSPredicate(format: "identifier == %@ OR label == %@", n, n)).allElementsBoundByIndex.first(where: { $0.exists && $0.isHittable }) { got = e; return true } }; return false }
@@ -44,13 +46,13 @@ final class Safari: XCTestCase {
   /// Dans un cadre réglé comme celui de l'aperçu : premier toucher sur une touche, puis Départ.
   func testCadre() throws {
     continueAfterFailure = true
-    open("http://localhost:8111/"); XCTAssertTrue(keys(safari).waitForExistence(timeout: 60)); rest(5); shot("cadre"); step("cadre-attente"); rest(1.2)
+    open("http://localhost:8111/"); XCTAssertTrue(keys(safari).waitForExistence(timeout: 60)); rest(5); tip(); shot("cadre"); step("cadre-attente"); rest(1.2)
     step("cadre-touche"); XCTAssertTrue(first(safari)); rest(2.5); step("cadre-rythme"); XCTAssertTrue(press(safari, "Départ")); rest(3); step("fin"); shot("cadre-joue"); _ = press(safari, "Arrêt")
   }
   /// À son adresse : la page d'installation, l'icône, la version installée, puis la même sans réseau.
   func testInstallation() throws {
     continueAfterFailure = true
-    open("http://localhost:8110/MyOrgue/"); XCTAssertTrue(safari.webViews.staticTexts["Installez MyOrgue sur l’iPhone"].waitForExistence(timeout: 60), "la page d'installation manque"); rest(2); shot("safari")
+    open("http://localhost:8110/MyOrgue/"); XCTAssertTrue(safari.webViews.staticTexts["Installez MyOrgue sur l’iPhone"].waitForExistence(timeout: 60), "la page d'installation manque"); rest(2); tip(); shot("safari")
     let all = safari.webViews.staticTexts.allElementsBoundByIndex.map(\.label).joined(separator: " "), r = try! NSRegularExpression(pattern: "«\\s*([^«»]+?)\\s*»"), words = r.matches(in: all, range: NSRange(all.startIndex..., in: all)).map { String(all[Range($0.range(at: 1), in: all)!]) }
     step("page"); print("ORGUE-MOTS \(words.joined(separator: " | "))"); guard words.count >= 3, let add = follow(words) else { XCTFail("les étapes ne mènent pas au bout"); return }
     add.tap(); rest(5); shot("icone"); guard icon() else { XCTFail("pas d'icône sur l'écran d'accueil"); return }
@@ -64,7 +66,7 @@ final class Safari: XCTestCase {
   }
   /// Dans l'onglet, sans installer : la touche est jouée tout de suite, avant la fin du chargement.
   func testOnglet() throws {
-    open("http://localhost:8110/MyOrgue/"); step("onglet-ouvert"); XCTAssertTrue(press(safari, "Jouer ici sans installer", 40)); step("onglet-touche"); XCTAssertTrue(play(safari)); rest(4); step("fin"); shot("onglet")
+    open("http://localhost:8110/MyOrgue/"); step("onglet-ouvert"); XCTAssertTrue(press(safari, "Jouer ici sans installer", 40)); tip(); step("onglet-touche"); XCTAssertTrue(play(safari)); rest(4); step("fin"); shot("onglet")
   }
   func icon() -> Bool { let i = home.icons["MyOrgue"].firstMatch; for k in 0..<6 { XCUIDevice.shared.press(.home); rest(1.5); if k > 1 { home.swipeLeft(); rest(1.5) }; if i.exists && i.isHittable { i.tap(); return true } }; return false }
   /// Trois points, Partager, Sur l'écran d'accueil, Ajouter : les mots viennent de la page.

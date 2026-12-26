@@ -22,6 +22,7 @@ for name, page, what in STEPS:
     elif what == 'attente': ok(name + ' : prêt avant tout toucher', bool((last.get('son') or {}).get('pret')), info)
     elif what == 'son': ok(name + ' : la note sort', top > .03 and (last.get('ctx') or [''])[0] == 'running', info)
     else: ok(name + ' : le rythme joue', top > .03 and last.get('joue') == 1, info)
+    if what in ('son', 'rythme'): ok(name + ' : le bouton Silence est sans effet', (last.get('son') or {}).get('silence') in ('réglage', 'boucle'))
 E = [(r['page'], next((n for t, n in reversed(S) if t <= r['at']), 'début'), r['m']) for r in R if r['k'] == 'erreur']
 E = [e for e in E if not (e[1] == 'partage' and e[2].startswith('Script error'))] # script que la feuille de partage d'iOS exécute elle-même dans la page
 ok('aucune erreur dans la page', not [e for e in E if e[0] != 'avant'], E[:5])

@@ -76,8 +76,11 @@ export const PHONE = {
   max: { width: 440, height: 956 },
   tablette: { width: 1180, height: 820 },
 };
-export async function open(browser, url, size = 'portrait', errors = [], init = null) {
+export const IPHONE =
+  'Mozilla/5.0 (iPhone; CPU iPhone OS 26_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.5 Mobile/15E148 Safari/604.1';
+export async function open(browser, url, size = 'portrait', errors = [], init = null, userAgent = undefined) {
   const c = await browser.newContext({
+      userAgent,
       viewport: PHONE[size],
       deviceScaleFactor: 2,
       hasTouch: true,
