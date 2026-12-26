@@ -95,7 +95,7 @@ export function KeyboardPage() {
         options={[
           [1, 'Main gauche'],
           [2, 'Tout le clavier'],
-          [0, 'Tonique fixe'],
+          [0, 'Touches d’accord'],
         ]}
       />
       <Switch

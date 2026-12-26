@@ -23,9 +23,47 @@ export const autoKeys = (w: number): number => (w > 620 ? 36 : w > 480 ? 21 : 14
 export const lettres = signal<{ base: number; vu: boolean; noms: Record<string, string> }>({
   base: 60,
   vu: false,
-  noms: { KeyA: 'Q', KeyW: 'Z', KeyS: 'S', KeyE: 'E', KeyD: 'D', KeyF: 'F', KeyT: 'T', KeyG: 'G', KeyY: 'Y', KeyH: 'H', KeyU: 'U', KeyJ: 'J', KeyK: 'K', KeyO: 'O', KeyL: 'L', KeyP: 'P', Semicolon: 'M', Quote: 'ù' },
+  noms: {
+    KeyA: 'Q',
+    KeyW: 'Z',
+    KeyS: 'S',
+    KeyE: 'E',
+    KeyD: 'D',
+    KeyF: 'F',
+    KeyT: 'T',
+    KeyG: 'G',
+    KeyY: 'Y',
+    KeyH: 'H',
+    KeyU: 'U',
+    KeyJ: 'J',
+    KeyK: 'K',
+    KeyO: 'O',
+    KeyL: 'L',
+    KeyP: 'P',
+    Semicolon: 'M',
+    Quote: 'ù',
+  },
 });
-const RANGEE = ['KeyA', 'KeyW', 'KeyS', 'KeyE', 'KeyD', 'KeyF', 'KeyT', 'KeyG', 'KeyY', 'KeyH', 'KeyU', 'KeyJ', 'KeyK', 'KeyO', 'KeyL', 'KeyP', 'Semicolon', 'Quote'];
+const RANGEE = [
+  'KeyA',
+  'KeyW',
+  'KeyS',
+  'KeyE',
+  'KeyD',
+  'KeyF',
+  'KeyT',
+  'KeyG',
+  'KeyY',
+  'KeyH',
+  'KeyU',
+  'KeyJ',
+  'KeyK',
+  'KeyO',
+  'KeyL',
+  'KeyP',
+  'Semicolon',
+  'Quote',
+];
 void (navigator as any).keyboard
   ?.getLayoutMap?.()
   .then((m: Map<string, string>) => {

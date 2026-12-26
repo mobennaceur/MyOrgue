@@ -22,16 +22,16 @@ const NAMES: PartName[] = ['Introduction', 'Couplet', 'Refrain', 'Interlude', 'T
 export function duplicatePiece(p: Piece): Piece {
   const { fiche: _, ...q } = structuredClone(p),
     n: Piece = {
-    ...q,
-    // les parties gardent leur dessin ; un rythme ne garde son maqâm que s'il module
-    plan: q.plan.map(({ name, sec, roots, fill, style }) => ({ name, sec, roots, fill, style })),
-    styles: q.styles.map((x) => (x.maqam === p.maqam && x.tonic === p.tonic ? { ...x, maqam: undefined, tonic: undefined } : x)),
-    id: 'q' + uid(),
-    title: p.title.slice(0, 34) + ', copie',
-    own: true,
-    artist: 'Mon morceau',
-    about: 'Créé à partir de ' + p.title + '.',
-  };
+      ...q,
+      // les parties gardent leur dessin ; un rythme ne garde son maqâm que s'il module
+      plan: q.plan.map(({ name, sec, roots, fill, style }) => ({ name, sec, roots, fill, style })),
+      styles: q.styles.map((x) => (x.maqam === p.maqam && x.tonic === p.tonic ? { ...x, maqam: undefined, tonic: undefined } : x)),
+      id: 'q' + uid(),
+      title: p.title.slice(0, 34) + ', copie',
+      own: true,
+      artist: 'Mon morceau',
+      about: 'Créé à partir de ' + p.title + '.',
+    };
   ownPieces.value = [n, ...ownPieces.peek()];
   return n;
 }

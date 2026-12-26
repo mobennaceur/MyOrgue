@@ -82,15 +82,27 @@ export function Frappes({ s, vif }: { s: Style; vif?: boolean }) {
   }, [vif, B.length]);
   if (!n) return null;
   return (
-    <span class={cx('frappes', n > 26 && 'dense')} style={{ gridTemplateColumns: `repeat(${n}, minmax(0, 1fr))` }} role="img" aria-label={'Frappes : ' + dit(f)}>
+    <span
+      class={cx('frappes', n > 26 && 'dense')}
+      style={{ gridTemplateColumns: `repeat(${n}, minmax(0, 1fr))` }}
+      role="img"
+      aria-label={'Frappes : ' + dit(f)}
+    >
       {[...f].map((c, i) => (
-        <i key={i} class={cx(i % spb === 0 && 't', i > 0 && i % s.steps === 0 && 'm', c === 'D' ? 'd' : /[TS]/.test(c) ? 'k' : /[Kdtks=~]/.test(c) ? 'l' : '')} />
+        <i
+          key={i}
+          class={cx(i % spb === 0 && 't', i > 0 && i % s.steps === 0 && 'm', c === 'D' ? 'd' : /[TS]/.test(c) ? 'k' : /[Kdtks=~]/.test(c) ? 'l' : '')}
+        />
       ))}
       {vif && <em ref={ref as any} />}
     </span>
   );
 }
-const dit = (f: string) => [...f].map((c) => ({ D: 'doum', T: 'tak', S: 'claqué', K: 'ka' })[c]).filter(Boolean).join(', ');
+const dit = (f: string) =>
+  [...f]
+    .map((c) => ({ D: 'doum', T: 'tak', S: 'claqué', K: 'ka' })[c])
+    .filter(Boolean)
+    .join(', ');
 function Affiche() {
   const s = rythmeEnCours(),
     p = piece.value,
@@ -245,7 +257,14 @@ export function Variations() {
       <Pad on={on && relance(sec)} tap={() => go(O.SEC_FILL_A)} label="Relance" off={!on}>
         Relance
       </Pad>
-      <Pad tone="grenat" on={on && sec === O.SEC_ENDING} blink={on && n === O.SEC_ENDING} tap={() => go(O.SEC_ENDING)} label="Fin du morceau" off={!on}>
+      <Pad
+        tone="grenat"
+        on={on && sec === O.SEC_ENDING}
+        blink={on && n === O.SEC_ENDING}
+        tap={() => go(O.SEC_ENDING)}
+        label="Fin du morceau"
+        off={!on}
+      >
         Fin
       </Pad>
       <Pad cls="encore" tap={() => (sheet.value = 'arrangeur')} label="Autres commandes de l’arrangeur">
@@ -291,7 +310,13 @@ export function Accords() {
       {t.deg.slice(0, 7).map((o, i) => {
         const pc = (tonic.value + o) % 12;
         return (
-          <Pad key={i} cls={cx(i === 0 && 'base')} on={d === i} tap={() => H.send([O.CMD_ROOT, i])} label={`Accord sur ${noteName(pc, p.scale ? cents.value[pc] : 0)}`}>
+          <Pad
+            key={i}
+            cls={cx(i === 0 && 'base')}
+            on={d === i}
+            tap={() => H.send([O.CMD_ROOT, i])}
+            label={`Accord sur ${noteName(pc, p.scale ? cents.value[pc] : 0)}`}
+          >
             {noteName(pc, p.scale ? cents.value[pc] : 0)}
           </Pad>
         );
@@ -319,7 +344,12 @@ export function Barre() {
         aria-label="Ouvrir l’écran Jouer"
       >
         <b>{p ? p.title : s.fr}</b>
-        <small>{e?.t ?? (p && on && w ? `${(p.plan[w.i] as Partial<Partie>).titre ?? p.plan[w.i].name} ${w.k + 1}/${w.n}` : `${s.meter}, ${panel.value.bpm} par minute`)}</small>
+        <small>
+          {e?.t ??
+            (p && on && w
+              ? `${(p.plan[w.i] as Partial<Partie>).titre ?? p.plan[w.i].name} ${w.k + 1}/${w.n}`
+              : `${s.meter}, ${panel.value.bpm} par minute`)}
+        </small>
       </button>
       <span class="barre-tempo">
         <Pad tap={() => tempo(panel.peek().bpm - 2)} label="Moins vite">

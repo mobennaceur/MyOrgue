@@ -79,7 +79,7 @@ export async function essai(): Promise<void> {
   clearInterval(watch);
   out.fini = true;
   await ask('essai', JSON.stringify(out));
-  for (const p of ['styles', 'maqam', 'oud', 'library', 'mixer', 'main'] as const) {
+  for (const p of ['styles', 'repertoire', 'plus', 'maqam', 'oud', 'mixer', 'main'] as const) {
     await wait(2500);
     page.value = p;
   }

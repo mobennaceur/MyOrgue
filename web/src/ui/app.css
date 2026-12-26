@@ -887,6 +887,7 @@ div.wide > * + * {
   overscroll-behavior: contain;
 }
 .sheet-in > * {
+  flex: none;
   width: 100%;
   max-width: 900px;
   margin: 0 auto;
@@ -2933,10 +2934,12 @@ a.btn {
   display: flex;
   align-items: center;
   min-height: 44px;
+  color: inherit;
+  text-decoration: none;
 }
 .badge img {
   display: block;
-  height: 41px;
+  height: 40px;
   width: auto;
 }
 @media (max-width: 400px) {

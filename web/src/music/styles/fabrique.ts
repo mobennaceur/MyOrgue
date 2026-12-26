@@ -47,23 +47,178 @@ interface Ensemble {
 }
 const base = { bass: 'contrebasse', oud: 'oud', strings: 'firqa', pads: 'cordes', back: 'bourdon' };
 export const ENSEMBLES = {
-  tarab: { prog: { ...base, lead: 'nay', chords: 'qanun', piano: 'accordeon' }, ots: ['violon', 'oud', 'org_cairo', 'nay'], kit: 'tb', temps: 'rq', bas: 'do', metal: 'sg', voix: 'bs ou st pd ld ch' },
-  takht: { prog: { ...base, strings: 'kamanja', lead: 'nay', chords: 'qanun', piano: 'kamanja' }, ots: ['oud', 'qanun', 'nay', 'violon'], kit: 'tb', temps: 'rq', bas: 'df', voix: 'bs ou st pd ld ch' },
-  danse: { prog: { ...base, bass: 'basse', lead: 'org_cairo', chords: 'accordeon', piano: 'qanun' }, ots: ['org_cairo', 'accordeon', 'violon', 'mizmar'], kit: 'tb', temps: 'rq', bas: 'do', metal: 'sg', voix: 'bs ou st pd ld ch' },
-  dabke: { prog: { bass: 'basse', oud: 'buzuq', strings: 'cordes', pads: 'pad_chaud', lead: 'zurna', chords: 'org_chaabi', piano: 'accordeon', back: 'bourdon' }, ots: ['zurna', 'org_chaabi', 'buzuq', 'mizmar'], kit: 'tb', temps: 'cl', bas: 'tl', voix: 'bs ou pd ld ch' },
-  rahbani: { prog: { ...base, oud: 'buzuq', lead: 'nay', chords: 'accordeon', piano: 'piano' }, ots: ['buzuq', 'nay', 'violon', 'piano'], kit: 'tb', temps: 'rq', bas: 'do', voix: 'bs ou st pd ld ch' },
-  liban: { prog: { bass: 'basse', oud: 'buzuq', strings: 'cordes', pads: 'pad_chaud', lead: 'org_cairo', chords: 'guitare', piano: 'piano', back: 'pad_voix' }, ots: ['org_cairo', 'buzuq', 'violon', 'piano'], kit: 'tb', temps: 'sh', bas: 'kt', voix: 'bs ou st pd ld ch' },
-  saidi: { prog: { ...base, strings: 'kamanja', lead: 'mizmar', chords: 'org_chaabi', piano: 'accordeon' }, ots: ['mizmar', 'kamanja', 'org_chaabi', 'oud'], kit: 'tb', temps: 'rq', bas: 'tl', metal: 'sg', voix: 'bs ou st ld ch' },
-  nubie: { prog: { ...base, bass: 'basse', strings: 'cordes', lead: 'flute', chords: 'oud', piano: 'guitare' }, ots: ['oud', 'flute', 'org_rotary', 'guitare'], kit: 'df', temps: 'cl', bas: 'tl', voix: 'bs ou st pd ld' },
-  khaliji: { prog: { ...base, lead: 'violon', chords: 'qanun', piano: 'org_khaliji' }, ots: ['oud', 'violon', 'org_khaliji', 'nay'], kit: 'tr', temps: 'cl', bas: 'bh', voix: 'bs ou st pd ld ch' },
-  golfe: { prog: { bass: 'basse', oud: 'oud', strings: 'cordes', pads: 'pad_chaud', lead: 'org_khaliji', chords: 'guitare', piano: 'piano', back: 'pad_voix' }, ots: ['org_khaliji', 'oud', 'violon', 'piano'], kit: 'tb', temps: 'cl', bas: 'bh', voix: 'bs ou st pd ld ch' },
-  choeur: { prog: { ...base, strings: 'choeur', pads: 'choeur', lead: 'violon', chords: 'oud', piano: 'org_khaliji' }, ots: ['oud', 'violon', 'nay', 'org_khaliji'], kit: 'tr', temps: 'cl', bas: 'bh', voix: 'bs ou st pd' },
-  mer: { prog: { ...base, strings: 'choeur', pads: 'choeur', lead: 'zurna', chords: 'org_khaliji', piano: 'org_khaliji' }, ots: ['zurna', 'mizmar', 'oud', 'org_khaliji'], kit: 'bh', temps: 'cl', voix: 'bs st pd ld' },
-  habban: { prog: { ...base, strings: 'choeur', pads: 'choeur', lead: 'mezoued', chords: 'org_khaliji', piano: 'org_khaliji' }, ots: ['mezoued', 'zurna', 'oud', 'org_khaliji'], kit: 'bh', temps: 'cl', voix: 'bs st pd ld' },
-  mezoued: { prog: { bass: 'basse', oud: 'oud', strings: 'kamanja', pads: 'pad_chaud', lead: 'mezoued', chords: 'org_chaabi', piano: 'org_rai', back: 'bourdon' }, ots: ['mezoued', 'org_chaabi', 'kamanja', 'zurna'], kit: 'dt', temps: 'cl', bas: 'bn', voix: 'bs ou st pd ld ch' },
-  malouf: { prog: { ...base, strings: 'kamanja', lead: 'nay', chords: 'qanun', piano: 'kamanja' }, ots: ['oud', 'kamanja', 'nay', 'qanun'], kit: 'dt', temps: 'rq', bas: 'nq', voix: 'bs ou st pd ld ch' },
-  soufi: { prog: { ...base, strings: 'choeur', pads: 'choeur', lead: 'nay', chords: 'oud', piano: 'kamanja' }, ots: ['nay', 'oud', 'kamanja', 'choeur'], kit: 'bn', temps: 'cl', bas: 'df', voix: 'bs st pd ld' },
-  stambeli: { prog: { ...base, bass: 'basse', strings: 'choeur', pads: 'choeur', lead: 'nay', chords: 'oud', piano: 'oud' }, ots: ['oud', 'nay', 'choeur', 'basse'], kit: 'bn', temps: 'qr', voix: 'bs st pd' },
+  tarab: {
+    prog: { ...base, lead: 'nay', chords: 'qanun', piano: 'accordeon' },
+    ots: ['violon', 'oud', 'org_cairo', 'nay'],
+    kit: 'tb',
+    temps: 'rq',
+    bas: 'do',
+    metal: 'sg',
+    voix: 'bs ou st pd ld ch',
+  },
+  takht: {
+    prog: { ...base, strings: 'kamanja', lead: 'nay', chords: 'qanun', piano: 'kamanja' },
+    ots: ['oud', 'qanun', 'nay', 'violon'],
+    kit: 'tb',
+    temps: 'rq',
+    bas: 'df',
+    voix: 'bs ou st pd ld ch',
+  },
+  danse: {
+    prog: { ...base, bass: 'basse', lead: 'org_cairo', chords: 'accordeon', piano: 'qanun' },
+    ots: ['org_cairo', 'accordeon', 'violon', 'mizmar'],
+    kit: 'tb',
+    temps: 'rq',
+    bas: 'do',
+    metal: 'sg',
+    voix: 'bs ou st pd ld ch',
+  },
+  dabke: {
+    prog: {
+      bass: 'basse',
+      oud: 'buzuq',
+      strings: 'cordes',
+      pads: 'pad_chaud',
+      lead: 'zurna',
+      chords: 'org_chaabi',
+      piano: 'accordeon',
+      back: 'bourdon',
+    },
+    ots: ['zurna', 'org_chaabi', 'buzuq', 'mizmar'],
+    kit: 'tb',
+    temps: 'cl',
+    bas: 'tl',
+    voix: 'bs ou pd ld ch',
+  },
+  rahbani: {
+    prog: { ...base, oud: 'buzuq', lead: 'nay', chords: 'accordeon', piano: 'piano' },
+    ots: ['buzuq', 'nay', 'violon', 'piano'],
+    kit: 'tb',
+    temps: 'rq',
+    bas: 'do',
+    voix: 'bs ou st pd ld ch',
+  },
+  liban: {
+    prog: {
+      bass: 'basse',
+      oud: 'buzuq',
+      strings: 'cordes',
+      pads: 'pad_chaud',
+      lead: 'org_cairo',
+      chords: 'guitare',
+      piano: 'piano',
+      back: 'pad_voix',
+    },
+    ots: ['org_cairo', 'buzuq', 'violon', 'piano'],
+    kit: 'tb',
+    temps: 'sh',
+    bas: 'kt',
+    voix: 'bs ou st pd ld ch',
+  },
+  saidi: {
+    prog: { ...base, strings: 'kamanja', lead: 'mizmar', chords: 'org_chaabi', piano: 'accordeon' },
+    ots: ['mizmar', 'kamanja', 'org_chaabi', 'oud'],
+    kit: 'tb',
+    temps: 'rq',
+    bas: 'tl',
+    metal: 'sg',
+    voix: 'bs ou st ld ch',
+  },
+  nubie: {
+    prog: { ...base, bass: 'basse', strings: 'cordes', lead: 'flute', chords: 'oud', piano: 'guitare' },
+    ots: ['oud', 'flute', 'org_rotary', 'guitare'],
+    kit: 'df',
+    temps: 'cl',
+    bas: 'tl',
+    voix: 'bs ou st pd ld',
+  },
+  khaliji: {
+    prog: { ...base, lead: 'violon', chords: 'qanun', piano: 'org_khaliji' },
+    ots: ['oud', 'violon', 'org_khaliji', 'nay'],
+    kit: 'tr',
+    temps: 'cl',
+    bas: 'bh',
+    voix: 'bs ou st pd ld ch',
+  },
+  golfe: {
+    prog: {
+      bass: 'basse',
+      oud: 'oud',
+      strings: 'cordes',
+      pads: 'pad_chaud',
+      lead: 'org_khaliji',
+      chords: 'guitare',
+      piano: 'piano',
+      back: 'pad_voix',
+    },
+    ots: ['org_khaliji', 'oud', 'violon', 'piano'],
+    kit: 'tb',
+    temps: 'cl',
+    bas: 'bh',
+    voix: 'bs ou st pd ld ch',
+  },
+  choeur: {
+    prog: { ...base, strings: 'choeur', pads: 'choeur', lead: 'violon', chords: 'oud', piano: 'org_khaliji' },
+    ots: ['oud', 'violon', 'nay', 'org_khaliji'],
+    kit: 'tr',
+    temps: 'cl',
+    bas: 'bh',
+    voix: 'bs ou st pd',
+  },
+  mer: {
+    prog: { ...base, strings: 'choeur', pads: 'choeur', lead: 'zurna', chords: 'org_khaliji', piano: 'org_khaliji' },
+    ots: ['zurna', 'mizmar', 'oud', 'org_khaliji'],
+    kit: 'bh',
+    temps: 'cl',
+    voix: 'bs st pd ld',
+  },
+  habban: {
+    prog: { ...base, strings: 'choeur', pads: 'choeur', lead: 'mezoued', chords: 'org_khaliji', piano: 'org_khaliji' },
+    ots: ['mezoued', 'zurna', 'oud', 'org_khaliji'],
+    kit: 'bh',
+    temps: 'cl',
+    voix: 'bs st pd ld',
+  },
+  mezoued: {
+    prog: {
+      bass: 'basse',
+      oud: 'oud',
+      strings: 'kamanja',
+      pads: 'pad_chaud',
+      lead: 'mezoued',
+      chords: 'org_chaabi',
+      piano: 'org_rai',
+      back: 'bourdon',
+    },
+    ots: ['mezoued', 'org_chaabi', 'kamanja', 'zurna'],
+    kit: 'dt',
+    temps: 'cl',
+    bas: 'bn',
+    voix: 'bs ou st pd ld ch',
+  },
+  malouf: {
+    prog: { ...base, strings: 'kamanja', lead: 'nay', chords: 'qanun', piano: 'kamanja' },
+    ots: ['oud', 'kamanja', 'nay', 'qanun'],
+    kit: 'dt',
+    temps: 'rq',
+    bas: 'nq',
+    voix: 'bs ou st pd ld ch',
+  },
+  soufi: {
+    prog: { ...base, strings: 'choeur', pads: 'choeur', lead: 'nay', chords: 'oud', piano: 'kamanja' },
+    ots: ['nay', 'oud', 'kamanja', 'choeur'],
+    kit: 'bn',
+    temps: 'cl',
+    bas: 'df',
+    voix: 'bs st pd ld',
+  },
+  stambeli: {
+    prog: { ...base, bass: 'basse', strings: 'choeur', pads: 'choeur', lead: 'nay', chords: 'oud', piano: 'oud' },
+    ots: ['oud', 'nay', 'choeur', 'basse'],
+    kit: 'bn',
+    temps: 'qr',
+    voix: 'bs st pd',
+  },
 } satisfies Record<string, Ensemble>;
 /* Lignes mélodiques originales, en degrés du maqâm : question sur deux mesures, réponse sur deux mesures. */
 const CHANTS: string[][] = [
@@ -85,7 +240,7 @@ const forte = (c: string) => /[DTSK]/.test(c);
 export function orne(bar: string, niveau: 0 | 1 | 2 | 3): string {
   if (!niveau) return bar;
   const a = [...bar];
-  for (let i = 0; i < a.length; ) {
+  for (let i = 0; i < a.length;) {
     if (a[i] !== '.') {
       i++;
       continue;
@@ -162,7 +317,11 @@ function riffOud(bar: string, m: Mesure, vite: boolean): string {
 }
 const accords = (bar: string, m: Mesure): string => {
   const T = frappes(bar, /[TSK]/).filter((p, k, a) => !k || p - a[k - 1] >= m.croche);
-  return pose((T.length ? T : [m.spb]).map((at) => ({ at, d: 'C.' })), m.n, m.croche);
+  return pose(
+    (T.length ? T : [m.spb]).map((at) => ({ at, d: 'C.' })),
+    m.n,
+    m.croche,
+  );
 };
 /** Répartit une suite de degrés sur la mesure : notes espacées régulièrement, chacune posée sur une frappe ou sur un temps. */
 function chante(degres: string[], bar: string, m: Mesure, art = '', de = 0): string {
@@ -192,7 +351,8 @@ function roulement(n: number, m: Mesure, kit: string): string {
 }
 const riq = (bar: string, m: Mesure, fort: boolean): string =>
   [...bar].map((c, i) => (/[TSK]/.test(c) ? 'J' : c === 'D' ? 'j' : i % m.croche === 0 ? 'i' : fort && i === m.n - 1 ? 'j' : '.')).join('');
-const parBeat = (bar: string, m: Mesure, a: string, b: string): string => [...bar].map((_, i) => (i % m.spb === 0 ? a : i % m.croche === 0 ? b : '.')).join('');
+const parBeat = (bar: string, m: Mesure, a: string, b: string): string =>
+  [...bar].map((_, i) => (i % m.spb === 0 ? a : i % m.croche === 0 ? b : '.')).join('');
 function tempsDe(kit: string, bar: string, m: Mesure, fort: boolean): string {
   if (kit === 'rq') return riq(bar, m, fort);
   if (kit === 'cl') return [...bar].map((c) => (/[TS]/.test(c) ? (fort ? 'X' : 'x') : '.')).join('');
@@ -209,7 +369,10 @@ function grave(kit: string, bar: string): string {
 const joint = (x: string[]) => x.join(' | ');
 function plusDe(txt: string | undefined): Record<'A' | 'B' | 'C' | 'D', [string, string][]> {
   const out = { A: [], B: [], C: [], D: [] } as Record<'A' | 'B' | 'C' | 'D', [string, string][]>;
-  for (const l of (txt ?? '').split('\n').map((x) => x.trim()).filter(Boolean)) {
+  for (const l of (txt ?? '')
+    .split('\n')
+    .map((x) => x.trim())
+    .filter(Boolean)) {
     const g = l.match(/^(?:([A-D]):\s*)?(\w\w\d?)\s+(.+)$/);
     if (!g) throw new Error('ligne de percussion illisible : ' + l);
     out[(g[1] ?? 'A') as 'A'].push([g[2], g[3]]);
@@ -254,7 +417,9 @@ export function fabrique(r: Recette): Style {
     dits = new Set(Object.values(P).flatMap((x) => x.map(([k]) => k.slice(0, 2)))),
     C = coeur(r.f, m, kit, N),
     tour = (fn: (i: number) => string) => joint(Array.from({ length: N }, (_, i) => fn(i))),
-    segments = Array.from({ length: N }, (_, i) => chant.slice(Math.floor((i * 4) / N), Math.max(Math.floor((i * 4) / N) + 1, Math.floor(((i + 1) * 4) / N))).flatMap((x) => x.split(' '))),
+    segments = Array.from({ length: N }, (_, i) =>
+      chant.slice(Math.floor((i * 4) / N), Math.max(Math.floor((i * 4) / N) + 1, Math.floor(((i + 1) * 4) / N))).flatMap((x) => x.split(' ')),
+    ),
     dit = (sec: 'A' | 'B' | 'C' | 'D') => P[sec].map(([k, l]) => `${k} ${l}`),
     temps = E.temps && !dits.has(E.temps) && kit !== E.temps ? E.temps : '',
     bas = E.bas && !dits.has(E.bas) && kit !== E.bas ? E.bas : '',
@@ -264,7 +429,13 @@ export function fabrique(r: Recette): Style {
     coups = frappes(b[0], /[DTSK]/)
       .filter((p) => p % m.croche === 0 && p < Math.max(m.spb + 1, Math.ceil(m.n / 2)))
       .slice(0, 4),
-    fige = (d: string, art = '') => pose(coups.map((at) => ({ at, d })), m.n, m.croche, art),
+    fige = (d: string, art = '') =>
+      pose(
+        coups.map((at) => ({ at, d })),
+        m.n,
+        m.croche,
+        art,
+      ),
     seul = [...b[0]].map((c, i) => (coups.includes(i) ? c : '.')).join(''),
     final = 'D' + '.'.repeat(m.n - 1),
     dernier = bar(N - 1);
@@ -292,12 +463,19 @@ export function fabrique(r: Recette): Style {
       ...(voix.has('ch') ? [`ch ${tour((i) => accords(bar(i), m))}`] : []),
       ...(voix.has('ou') ? [`ou ${tour((i) => (i === N - 1 ? chante(segments[i], bar(i), m) : riffOud(bar(i), m, vite)))}`] : []),
     ].join('\n'),
-    C: ['+B', C.C.k, ...dit('C'), ...(voix.has('st') ? [`st ${tour((i) => chante(segments[i], bar(i), m, lent))}`] : [`ld ${tour((i) => chante(segments[i], bar(i), m, lent))}`])].join('\n'),
+    C: [
+      '+B',
+      C.C.k,
+      ...dit('C'),
+      ...(voix.has('st') ? [`st ${tour((i) => chante(segments[i], bar(i), m, lent))}`] : [`ld ${tour((i) => chante(segments[i], bar(i), m, lent))}`]),
+    ].join('\n'),
     D: [
       '+C',
       C.D.k,
       ...dit('D'),
-      ...(E.metal && !dits.has(E.metal) ? [`${E.metal} ${tour((i) => [...bar(i)].map((c, p) => (c === 'D' ? 'O' : /[TS]/.test(c) ? 'X' : p % m.spb === 0 ? 'o' : '.')).join(''))}`] : []),
+      ...(E.metal && !dits.has(E.metal)
+        ? [`${E.metal} ${tour((i) => [...bar(i)].map((c, p) => (c === 'D' ? 'O' : /[TS]/.test(c) ? 'X' : p % m.spb === 0 ? 'o' : '.')).join(''))}`]
+        : []),
       ...(voix.has('ld') && voix.has('st')
         ? [`ld ${tour((i) => (i % 2 || N === 1 ? chante(rep.split(' '), '.'.repeat(debut) + bar(i).slice(debut), m, '~', debut) : `r:${m.n}`))}`]
         : []),
@@ -378,7 +556,9 @@ export function varier(st: Style, v: Variante): Style {
     f = net(v.f);
   if (f.length % m.n) throw new Error(`${st.id}~${v.id} : ${f.length} pas pour des mesures de ${m.n}`);
   const texte = Object.values(st.sec).join('\n'),
-    kit = ['tb', 'dt', 'tr', 'bn', 'mr', 'bh', 'tl', 'df', 'mz'].find((k) => new RegExp(`^\\s*${k}\\s`, 'm').test(st.sec.A ?? '')) ?? (/^\s*tb\s/m.test(texte) ? 'tb' : 'dt'),
+    kit =
+      ['tb', 'dt', 'tr', 'bn', 'mr', 'bh', 'tl', 'df', 'mz'].find((k) => new RegExp(`^\\s*${k}\\s`, 'm').test(st.sec.A ?? '')) ??
+      (/^\s*tb\s/m.test(texte) ? 'tb' : 'dt'),
     bas = ['do', 'tl', 'bh', 'nq', 'bn'].find((k) => k !== kit && new RegExp(`^\\s*${k}\\s`, 'm').test(texte)),
     aRiq = /^\s*rq\s/m.test(texte),
     b = mesures(f, m.n),

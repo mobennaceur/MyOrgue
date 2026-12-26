@@ -22,7 +22,14 @@ export interface Piece {
   tonic: number;
   bpm: number;
   /** maqam, tonic : le rythme amène son propre maqâm, pour les morceaux qui modulent. */
-  styles: { base: string; bpm?: number; maqam?: string; tonic?: number; phrases?: Partial<Record<Sec, string>>; prog?: Partial<Record<Track, string>> }[];
+  styles: {
+    base: string;
+    bpm?: number;
+    maqam?: string;
+    tonic?: number;
+    phrases?: Partial<Record<Sec, string>>;
+    prog?: Partial<Record<Track, string>>;
+  }[];
   plan: PlanPart[];
   lead: string;
   about: string;

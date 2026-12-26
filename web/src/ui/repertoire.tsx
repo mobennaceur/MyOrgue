@@ -29,12 +29,7 @@ type Vue = 'artistes' | 'styles' | 'rythmes' | 'maqams' | 'miens';
 const vue = signal<Vue>('artistes'),
   artiste = signal(''),
   search = signal('');
-const plain = (s: string) =>
-  s
-    .normalize('NFD')
-    .replace(/\p{M}/gu, '')
-    .replace(/[’']/g, '')
-    .toLowerCase();
+const plain = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').replace(/[’']/g, '').toLowerCase();
 const nomRythme = (id: string) => styleById(id).fr;
 function Ligne({ f, avecArtiste }: { f: Fiche; avecArtiste?: boolean }) {
   const x = ficheEnCours(f),
@@ -42,10 +37,16 @@ function Ligne({ f, avecArtiste }: { f: Fiche; avecArtiste?: boolean }) {
     joue = ici && H.playing.value && !H.paused.value;
   return (
     <li class={cx('chanson', ici && 'ici')}>
-      <Pad cls="ecoute" tone="jade" on={joue} tap={() => (ici && H.playing.peek() ? playPause() : void jouerFiche(f))} label={(joue ? 'Pause : ' : 'Jouer l’accompagnement de ') + f.fr}>
+      <Pad
+        cls="ecoute"
+        tone="jade"
+        on={joue}
+        tap={() => (ici && H.playing.peek() ? playPause() : void jouerFiche(f))}
+        label={(joue ? 'Pause : ' : 'Jouer l’accompagnement de ') + f.fr}
+      >
         <Icon n={joue ? 'pause' : 'play'} fill />
       </Pad>
-      <button type="button" class="chanson-nom" onClick={() => (sheet.value = 'fiche:' + f.id)}>
+      <button type="button" class="chanson-nom" aria-label={f.fr} onClick={() => (sheet.value = 'fiche:' + f.id)}>
         <span>
           <b>{f.fr}</b>
           <Ar>{f.ar}</Ar>
@@ -103,7 +104,7 @@ function Artistes() {
     <>
       <div class="artistes">
         {ARTISTES.map((a) => (
-          <button type="button" key={a.id} class="artiste" onClick={() => (artiste.value = a.id)}>
+          <button type="button" key={a.id} class="artiste" aria-label={a.fr} onClick={() => (artiste.value = a.id)}>
             <Ar>{a.ar}</Ar>
             <b>{a.fr}</b>
             <small>
@@ -178,20 +179,15 @@ export function RepertoirePage() {
       {!a && v !== 'miens' && (
         <label class="field">
           <span class="vh">Chercher une chanson</span>
-          <input type="search" placeholder="Titre, artiste, maqâm ou rythme" value={search.value} onInput={(e) => (search.value = e.currentTarget.value)} />
+          <input
+            type="search"
+            placeholder="Titre, artiste, maqâm ou rythme"
+            value={search.value}
+            onInput={(e) => (search.value = e.currentTarget.value)}
+          />
         </label>
       )}
-      {q ? (
-        <Trouve q={q} />
-      ) : a ? (
-        <PageArtiste a={a} />
-      ) : v === 'artistes' ? (
-        <Artistes />
-      ) : v === 'miens' ? (
-        <Miens />
-      ) : (
-        <Groupes par={v} />
-      )}
+      {q ? <Trouve q={q} /> : a ? <PageArtiste a={a} /> : v === 'artistes' ? <Artistes /> : v === 'miens' ? <Miens /> : <Groupes par={v} />}
     </div>
   );
 }
@@ -199,7 +195,21 @@ function Trouve({ q }: { q: string }) {
   const L = FICHES.filter((f) => {
     const x = ficheEnCours(f),
       a = artisteById(f.artiste);
-    return plain([f.fr, f.ar, a.fr, a.ar, f.paroles, f.musique, f.annee, f.cadre, maqamById(x.maqam).fr, ...x.rythmes.map(nomRythme), GENRES_CHANSON[f.genre][0]].join(' ')).includes(q);
+    return plain(
+      [
+        f.fr,
+        f.ar,
+        a.fr,
+        a.ar,
+        f.paroles,
+        f.musique,
+        f.annee,
+        f.cadre,
+        maqamById(x.maqam).fr,
+        ...x.rythmes.map(nomRythme),
+        GENRES_CHANSON[f.genre][0],
+      ].join(' '),
+    ).includes(q);
   });
   return L.length ? <Liste L={L} avecArtiste /> : <p class="empty">Aucune chanson ne correspond.</p>;
 }
@@ -218,7 +228,7 @@ function Miens() {
 /* ---------- fiche d'une chanson ---------- */
 const doute = (x: 'doc' | 'propose') => (x === 'doc' ? null : <em class="propose">proposé</em>);
 /** Bouton officiel d'Apple, demandé à côté de chaque extrait ; un bouton de texte le remplace hors connexion. */
-const BADGE = 'https://tools.applemediaservices.com/api/badges/listen-on-apple-music/badge/fr-fr?size=250x83',
+const BADGE = 'https://toolbox.marketingtools.apple.com/api/badges/listen-on-apple-music/badge/fr-fr?size=250x83',
   pastille = signal(true);
 function Original({ f }: { f: Fiche }) {
   const x = extraitDe(f.id),
@@ -237,14 +247,18 @@ function Original({ f }: { f: Fiche }) {
               if (H.playing.peek()) stop();
               ecouterExtrait(f.id);
             }}
-            label="Écouter l’extrait officiel de l’original"
+            label={
+              e && e.etat !== 'erreur'
+                ? `Arrêter l’extrait${e.etat === 'joue' ? `, ${Math.floor(e.t)} secondes` : ''}`
+                : 'Écouter l’extrait officiel de l’original'
+            }
           >
             <Icon n={e && e.etat !== 'erreur' ? 'stop' : 'play'} fill />
             {e?.etat === 'charge' ? 'Chargement…' : e?.etat === 'joue' ? `Extrait, ${Math.floor(e.t)} s` : 'Écouter un extrait'}
           </Pad>
           {e?.etat === 'erreur' && <p class="note">L’extrait ne se charge pas. Vérifiez la connexion, ou ouvrez la chanson sur Apple Music.</p>}
           <p class="note">
-            {x.titre}, {x.artiste}. Extrait de 30 secondes fourni par iTunes.
+            <bdi>{x.artiste}</bdi>, <bdi>{x.titre}</bdi>. Extrait de 30 secondes fourni par iTunes.
           </p>
         </>
       )}
@@ -252,7 +266,7 @@ function Original({ f }: { f: Fiche }) {
         {x && (
           <a class="badge" href={x.page} target="_blank" rel="noopener" aria-label="Écouter sur Apple Music">
             {pastille.value ? (
-              <img src={BADGE} alt="Écouter sur Apple Music" width={140} height={41} onError={() => (pastille.value = false)} />
+              <img src={BADGE} alt="Écouter sur Apple Music" width={140} height={40} onError={() => (pastille.value = false)} />
             ) : (
               <span class="btn">
                 <Icon n="out" /> Écouter sur Apple Music
@@ -321,7 +335,13 @@ export function FicheSheet({ id }: { id: string }) {
       <Original f={f} />
       <section>
         <h3>L’accompagnement à jouer</h3>
-        <Pad cls="large" tone="jade" on={joue && !H.paused.value} tap={() => (joue ? playPause() : (finExtrait(), void jouerFiche(f0)))} label="Jouer l’accompagnement original">
+        <Pad
+          cls="large"
+          tone="jade"
+          on={joue && !H.paused.value}
+          tap={() => (joue ? playPause() : (finExtrait(), void jouerFiche(f0)))}
+          label="Jouer l’accompagnement original"
+        >
           <Icon n={joue && !H.paused.value ? 'pause' : 'play'} fill />
           {joue ? (H.paused.value ? 'Reprendre' : 'Pause') : 'Jouer l’accompagnement'}
         </Pad>
@@ -398,7 +418,9 @@ export function FicheSheet({ id }: { id: string }) {
             <Icon n="main" /> L’ouvrir sur l’orgue
           </Btn>
         </div>
-        <p class="note">Modulations voisines de {m.fr} : {m.near.map((x) => maqamById(x).fr).join(', ')}.</p>
+        <p class="note">
+          Modulations voisines de {m.fr} : {m.near.map((x) => maqamById(x).fr).join(', ')}.
+        </p>
       </section>
       <section>
         <h3>Corriger le rythme ou le maqâm</h3>

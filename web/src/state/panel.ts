@@ -118,7 +118,7 @@ export const defaults = (): Panel => ({
   drone: false,
   droneVol: 0.5,
   parts: {
-    main: partState('violon', true),
+    main: partState('org_cairo', true),
     dual: partState('violon', false),
     layer: partState('cordes', false),
     left: partState('pad_chaud', true),

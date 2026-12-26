@@ -87,9 +87,7 @@ function Effects() {
           reset={0}
         />
       ))}
-      <p class="note wide">
-        Chaque son a son propre envoi vers ces effets : ouvrez le réglage du son, ou le mixage pour l’accompagnement.
-      </p>
+      <p class="note wide">Chaque son a son propre envoi vers ces effets : ouvrez le réglage du son, ou le mixage pour l’accompagnement.</p>
     </div>
   );
 }

@@ -2,7 +2,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { STYLES, styleById } from '../../web/src/music/styles/index.ts';
+import { GENRES, REGIONS, STYLES, styleById } from '../../web/src/music/styles/index.ts';
+import { ARTISTES, FICHES, pieceDe, REFERENCES } from '../../web/src/music/repertoire.ts';
 import { compile, pack, SECTIONS, linesOf, toQuarter } from '../../web/src/music/compile.ts';
 import { MAQAMS, maqamById, tune } from '../../web/src/music/maqam.ts';
 import { chartOf, PIECES, pieceStyles } from '../../web/src/music/pieces.ts';
@@ -64,6 +65,55 @@ test('tous les rythmes demandés sont là', () => {
     'tn_chaabi',
   ])
     assert.equal(styleById(id).id, id);
+});
+test('familles : ordre demandé, frappes et variantes de chacun, ni Algérie ni Maroc', () => {
+  assert.deepEqual(
+    REGIONS.map((r) => r.id),
+    ['tunisie', 'charki', 'liban', 'cham', 'egypte', 'khaliji', 'libye', 'perso'],
+  );
+  for (const r of REGIONS.slice(0, 7)) {
+    const L = STYLES.filter((s) => s.region === r.id);
+    assert.ok(L.length >= 7, r.id);
+    for (const g of GENRES.filter((x) => x.region === r.id))
+      assert.ok(
+        L.some((s) => s.genre === g.fr),
+        `${r.id} : ${g.fr} est vide`,
+      );
+  }
+  for (const s of STYLES) {
+    const f = s.base.replace(/[\s|]/g, '');
+    assert.ok((f.match(/[DTSK]/gi) ?? []).length >= 2, `${s.id} : frappes ${s.base}`);
+    assert.equal(f.length % s.steps, 0, `${s.id} : ${f.length} cases pour ${s.steps} pas`);
+    assert.ok(!/alg[ée]ri|maroc/i.test(s.fr + s.about), s.id);
+    for (const v of s.vars ?? []) {
+      const x = styleById(`${s.id}~${v.id}`);
+      assert.equal(x.id, `${s.id}~${v.id}`);
+      assert.notDeepEqual(compile(x).tracks[1], compile(s).tracks[1], `${x.id} : même batterie que le rythme de base`);
+    }
+  }
+});
+test('répertoire : six artistes, chaque chanson a ses rythmes, son maqâm, son plan et ses sources', () => {
+  assert.deepEqual(
+    ARTISTES.map((a) => a.id),
+    ['oum', 'halim', 'khaled', 'jassmi', 'majid', 'idris'],
+  );
+  const E = JSON.parse(file('web/src/music/extraits.json').toString());
+  for (const a of ARTISTES) assert.ok(FICHES.filter((f) => f.artiste === a.id).length >= 8, a.fr);
+  for (const f of FICHES) {
+    const p = pieceDe(f);
+    assert.ok(p.plan.length >= 4 && p.plan.every((x) => x.titre && x.note && x.roots.length), f.id);
+    assert.equal(maqamById(f.maqam).id, f.maqam);
+    for (const r of f.rythmes) assert.equal(styleById(r).id, r, `${f.id} : rythme ${r}`);
+    assert.ok(f.src.length && f.src.every((k) => REFERENCES[k]), f.id);
+    assert.ok(chartOf(p).length >= 16 && p.styles.length <= 8, f.id);
+  }
+  for (const [id, x] of Object.entries(E)) {
+    assert.ok(
+      FICHES.some((f) => f.id === id),
+      `extrait sans fiche : ${id}`,
+    );
+    assert.ok(/^https:\/\/audio-ssl\.itunes\.apple\.com\//.test(x.extrait) && /^https:\/\/music\.apple\.com\//.test(x.page), id);
+  }
 });
 test('maqâms : les dix demandés, et leurs quarts de ton', () => {
   for (const id of ['rast', 'bayati', 'hijaz', 'saba', 'nahawand', 'kurd', 'ajam', 'sikah', 'huzam', 'nikriz']) assert.equal(maqamById(id).id, id);

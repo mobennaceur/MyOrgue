@@ -1,1 +1,712 @@
-{}
+{
+ "alf_leila": {
+  "id": 1848902789,
+  "pays": "fr",
+  "artiste": "Om Kolthoum",
+  "titre": "الف ليله وليله",
+  "album": "الف ليلة وليلة",
+  "duree": 2497,
+  "extrait": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/85/96/34/85963418-073a-8b32-5a60-e1912073efab/mzaf_13919190778959841202.plus.aac.p.m4a",
+  "page": "https://music.apple.com/fr/album/%D8%A7%D9%84%D9%81-%D9%84%D9%8A%D9%84%D9%87-%D9%88%D9%84%D9%8A%D9%84%D9%87/1848902780?i=1848902789"
+ },
+ "sirat_hob": {
+  "id": 623239105,
+  "pays": "fr",
+  "artiste": "Oum Kalthoum",
+  "titre": "Serat El Hob",
+  "album": "Serat El Hob - Single",
+  "duree": 3464,
+  "extrait": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/57/e3/75/57e37552-99da-85aa-7089-14ca7c84ba4a/mzaf_16276350007724346361.plus.aac.p.m4a",
+  "page": "https://music.apple.com/fr/album/serat-el-hob/623239094?i=623239105"
+ },
+ "hazihi_laylati": {
+  "id": 580569326,
+  "pays": "fr",
+  "artiste": "Oum Kalthoum",
+  "titre": "Hazihi Leilati",
+  "album": "Hazihi Leilati-Houwa Sahih El Hawa Ghalab",
+  "duree": 2362,
+  "extrait": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/eb/91/16/eb9116e5-7e10-ac26-45ec-1367b35de9c5/mzaf_17093671158683173830.plus.aac.p.m4a",
+  "page": "https://music.apple.com/fr/album/hazihi-leilati/580569232?i=580569326"
+ },
+ "howa_sahih": {
+  "id": 580569533,
+  "pays": "fr",
+  "artiste": "Oum Kalthoum",
+  "titre": "Houwa Sahih El Hawa Ghalab",
+  "album": "Hazihi Leilati-Houwa Sahih El Hawa Ghalab",
+  "duree": 1960,
+  "extrait": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/ec/e7/2d/ece72d61-9b34-af5b-c673-dd58a823ff29/mzaf_8809238281768505837.plus.aac.p.m4a",
+  "page": "https://music.apple.com/fr/album/houwa-sahih-el-hawa-ghalab/580569232?i=580569533"
+ },
+ "lessa_faker": {
+  "id": 580576453,
+  "pays": "fr",
+  "artiste": "Oum Kalthoum",
+  "titre": "Lesa Faker",
+  "album": "Lesa Faker - Single",
+  "duree": 2728,
+  "extrait": "https://audio-ssl.itunes.apple.com/itunes-assets/Music/v4/9f/ab/19/9fab19d0-7c3a-3a6c-c6bd-60e8d56f15b8/mzaf_7684801863218225475.plus.aac.p.m4a",
+  "page": "https://music.apple.com/fr/album/lesa-faker/580576452?i=580576453"
+ },
+ "ahwak": {
+  "id": 844361504,
+  "pays": "fr",
+  "artiste": "Abdel Halim Hafez",
+  "titre": "Ahwak",
+  "album": "Rawaeaa Abd El Halim 5",
+  "duree": 296,
+  "extrait": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/42/aa/a3/42aaa313-cb49-60f5-f1a9-a1607e042e22/mzaf_12620295300384930030.plus.aac.p.m4a",
+  "page": "https://music.apple.com/fr/album/ahwak/844361170?i=844361504"
+ },
+ "sawah": {
+  "id": 843314763,
+  "pays": "fr",
+  "artiste": "Abdel Halim Hafez",
+  "titre": "Sawah",
+  "album": "Sahra Maa Abd El Halem Hafez (Live)",
+  "duree": 838,
+  "extrait": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/07/56/6d/07566d22-0cc9-67ce-70c4-4f20f66591c9/mzaf_12909046429845697687.plus.aac.p.m4a",
+  "page": "https://music.apple.com/fr/album/sawah/843314699?i=843314763"
+ },
+ "tawba": {
+  "id": 844361546,
+  "pays": "fr",
+  "artiste": "Abdel Halim Hafez",
+  "titre": "Toba",
+  "album": "Rawaeaa Abd El Halim 5",
+  "duree": 351,
+  "extrait": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/66/e9/64/66e9641b-4a37-7701-3c8d-8aed09caa316/mzaf_9194179254718237597.plus.aac.p.m4a",
+  "page": "https://music.apple.com/fr/album/toba/844361170?i=844361546"
+ },
+ "hasb_wedad": {
+  "id": 843560992,
+  "pays": "fr",
+  "artiste": "Abdel Halim Hafez",
+  "titre": "Ala Hasab Wedad",
+  "album": "Ala Hasab Wedad (Live)",
+  "duree": 637,
+  "extrait": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/e7/8e/0d/e78e0dab-6b4b-d2a1-5112-fb2e4124761c/mzaf_14820563688019954855.plus.aac.p.m4a",
+  "page": "https://music.apple.com/fr/album/ala-hasab-wedad/843560884?i=843560992"
+ },
+ "gana_hawa": {
+  "id": 842598470,
+  "pays": "fr",
+  "artiste": "Abdel Halim Hafez",
+  "titre": "Gana El Hawa",
+  "album": "Aghany Felm Aby Fawk El Shagra",
+  "duree": 679,
+  "extrait": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/9c/f3/44/9cf34430-67af-4007-24f9-896a7edb5c1f/mzaf_17900004000771361608.plus.aac.p.m4a",
+  "page": "https://music.apple.com/fr/album/gana-el-hawa/842598446?i=842598470"
+ },
+ "hawa_hawaya": {
+  "id": 842598469,
+  "pays": "fr",
+  "artiste": "Abdel Halim Hafez",
+  "titre": "El Hawa Hawaya",
+  "album": "Aghany Felm Aby Fawk El Shagra",
+  "duree": 457,
+  "extrait": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/bf/1b/89/bf1b898a-15b4-1154-cf07-fc22f53f2d19/mzaf_4152731954714281776.plus.aac.p.m4a",
+  "page": "https://music.apple.com/fr/album/el-hawa-hawaya/842598446?i=842598469"
+ },
+ "zay_hawa": {
+  "id": 1098028306,
+  "pays": "fr",
+  "artiste": "Abdel Halim Hafez",
+  "titre": "Zay Elhawa Live Record",
+  "album": "Zay El Hawa Live Record",
+  "duree": 2316,
+  "extrait": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/4c/99/e1/4c99e108-4be6-b504-8c3f-7638d6262d2f/mzaf_13611194613212421029.plus.aac.p.m4a",
+  "page": "https://music.apple.com/fr/album/zay-elhawa-live-record/1098028304?i=1098028306"
+ },
+ "mawoud": {
+  "id": 778587235,
+  "pays": "fr",
+  "artiste": "Abdel Halim Hafez",
+  "titre": "Mawood 1 Live",
+  "album": "Mawood",
+  "duree": 1701,
+  "extrait": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/95/4c/b2/954cb271-a368-6a89-e6eb-9f5376fbe91a/mzaf_13518966493418316565.plus.aac.p.m4a",
+  "page": "https://music.apple.com/fr/album/mawood-1-live/778587222?i=778587235"
+ },
+ "hawel": {
+  "id": 843463814,
+  "pays": "fr",
+  "artiste": "Abdel Halim Hafez",
+  "titre": "Hawel Teftkerny 1 (Live)",
+  "album": "Hawel Teftkerny (Live)",
+  "duree": 1659,
+  "extrait": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/50/cc/a9/50cca9a6-2c4a-6dc8-eafb-62e7d96ef32f/mzaf_12901663056744108893.plus.aac.p.m4a",
+  "page": "https://music.apple.com/fr/album/hawel-teftkerny-1-live/843463795?i=843463814"
+ },
+ "rissala": {
+  "id": 843695552,
+  "pays": "fr",
+  "artiste": "Abdel Halim Hafez",
+  "titre": "Resala Men Taht El Maa 1 (Live)",
+  "album": "Resala Men Taht El Maa (Live)",
+  "duree": 1150,
+  "extrait": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/ba/6a/40/ba6a40c3-018b-aa05-1ee3-93db678ed0d6/mzaf_191847953839474875.plus.aac.p.m4a",
+  "page": "https://music.apple.com/fr/album/resala-men-taht-el-maa-1-live/843695551?i=843695552"
+ },
+ "fatet": {
+  "id": 843726651,
+  "pays": "fr",
+  "artiste": "Abdel Halim Hafez",
+  "titre": "Fatet Gambena 1 (Live)",
+  "album": "Fatet Gambena (Live)",
+  "duree": 1453,
+  "extrait": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/d4/c1/0a/d4c10acc-82b1-be00-fbdb-dd1c80b74b7a/mzaf_12016991493115743245.plus.aac.p.m4a",
+  "page": "https://music.apple.com/fr/album/fatet-gambena-1-live/843726644?i=843726651"
+ },
+ "nebtedi": {
+  "id": 843224914,
+  "pays": "fr",
+  "artiste": "Abdel Halim Hafez",
+  "titre": "Nebtady Menen El Hekaya 1 (Live)",
+  "album": "Nebtady Menen El Hekaya (Live)",
+  "duree": 1362,
+  "extrait": "https://audio-ssl.itunes.apple.com/itunes-assets/Music4/v4/d9/02/23/d90223b2-1512-ec06-1d10-39821c4f29ca/mzaf_2715009826030443970.plus.aac.p.m4a",
+  "page": "https://music.apple.com/fr/album/nebtady-menen-el-hekaya-1-live/843224900?i=843224914"
+ },
+ "fengan": {
+  "id": 842534673,
+  "pays": "fr",
+  "artiste": "Abdel Halim Hafez",
+  "titre": "Qareat El Fengan 1",
+  "album": "Qareat El Fengan",
+  "duree": 1179,
+  "extrait": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/c9/5f/13/c95f1383-8e9c-a6ef-e64a-851c4bdaa1cb/mzaf_16790792390259504485.plus.aac.p.m4a",
+  "page": "https://music.apple.com/fr/album/qareat-el-fengan-1/842534661?i=842534673"
+ },
+ "didi": {
+  "id": 1566382631,
+  "pays": "fr",
+  "artiste": "Khaled",
+  "titre": "Didi",
+  "album": "Khaled",
+  "duree": 300,
+  "extrait": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/9d/61/8a/9d618ac8-0ef3-109a-0a3b-c9fa4385b153/mzaf_5933319126833270422.plus.aac.p.m4a",
+  "page": "https://music.apple.com/fr/album/didi/1566382464?i=1566382631"
+ },
+ "el_arbi": {
+  "id": 1566382642,
+  "pays": "fr",
+  "artiste": "Khaled",
+  "titre": "El Arbi",
+  "album": "Khaled",
+  "duree": 213,
+  "extrait": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/bb/b7/a5/bbb7a5f5-697f-4b41-04f1-66d6a943690c/mzaf_13684900023425745299.plus.aac.p.m4a",
+  "page": "https://music.apple.com/fr/album/el-arbi/1566382464?i=1566382642"
+ },
+ "wahrane": {
+  "id": 1444078690,
+  "pays": "fr",
+  "artiste": "Khaled",
+  "titre": "Wahrane Wahrane",
+  "album": "Sahra",
+  "duree": 281,
+  "extrait": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/b6/ea/87/b6ea872a-524a-1395-55ca-0e5dd6361577/mzaf_11672626067533423754.plus.aac.p.m4a",
+  "page": "https://music.apple.com/fr/album/wahrane-wahrane/1444078547?i=1444078690"
+ },
+ "nssi": {
+  "id": 1443635705,
+  "pays": "fr",
+  "artiste": "Khaled",
+  "titre": "N'Ssi N'Ssi",
+  "album": "N'Ssi N'Ssi",
+  "duree": 212,
+  "extrait": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ed/d9/93/edd993d3-77ed-c7ef-2ea5-0c814106cab9/mzaf_10196109824478688231.plus.aac.p.m4a",
+  "page": "https://music.apple.com/fr/album/nssi-nssi/1443634986?i=1443635705"
+ },
+ "abdel_kader": {
+  "id": 1443635845,
+  "pays": "fr",
+  "artiste": "Khaled",
+  "titre": "Abdel Kader",
+  "album": "N'Ssi N'Ssi",
+  "duree": 367,
+  "extrait": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/18/b8/a9/18b8a952-eb2b-643a-b211-86abaf56cc9f/mzaf_11237577418195544978.plus.aac.p.m4a",
+  "page": "https://music.apple.com/fr/album/abdel-kader/1443634986?i=1443635845"
+ },
+ "bakhta": {
+  "id": 1443635691,
+  "pays": "fr",
+  "artiste": "Khaled",
+  "titre": "Bakhta",
+  "album": "N'Ssi N'Ssi",
+  "duree": 311,
+  "extrait": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/16/ab/ce/16abce85-2cc1-33ac-5dbf-f3da0d68e4f8/mzaf_4540278248218905902.plus.aac.p.m4a",
+  "page": "https://music.apple.com/fr/album/bakhta/1443634986?i=1443635691"
+ },
+ "aicha": {
+  "id": 1444006076,
+  "pays": "fr",
+  "artiste": "Khaled",
+  "titre": "Aicha (version mixte)",
+  "album": "Sahra",
+  "duree": 260,
+  "extrait": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/e7/a5/72/e7a5722c-cbe4-e867-866b-22800caf36aa/mzaf_15935803163918218002.plus.aac.p.m4a",
+  "page": "https://music.apple.com/fr/album/aicha-version-mixte/1444006062?i=1444006076"
+ },
+ "chebba": {
+  "id": 1576214286,
+  "pays": "fr",
+  "artiste": "Khaled & Safy Boutella",
+  "titre": "Chebba",
+  "album": "Kutché",
+  "duree": 346,
+  "extrait": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/4b/55/85/4b5585a8-42ed-1384-9519-086d48ccebe3/mzaf_8596773989055807855.plus.aac.p.m4a",
+  "page": "https://music.apple.com/fr/album/chebba/1576214251?i=1576214286"
+ },
+ "cest_la_vie": {
+  "id": 1443473542,
+  "pays": "fr",
+  "artiste": "Khaled",
+  "titre": "C’est la vie",
+  "album": "C'est la vie",
+  "duree": 230,
+  "extrait": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/8a/5a/4f/8a5a4fcb-ed0a-d3d8-b33f-9a09f8f5d47c/mzaf_10482717018152963668.plus.aac.p.m4a",
+  "page": "https://music.apple.com/fr/album/cest-la-vie/1443473309?i=1443473542"
+ },
+ "bawaddaak": {
+  "id": 1599501244,
+  "pays": "fr",
+  "artiste": "حسين الجسمي",
+  "titre": "باودعك",
+  "album": "حسين الجسمي 2002",
+  "duree": 358,
+  "extrait": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview116/v4/e6/c9/cd/e6c9cdb2-e6d0-85b4-2db7-aa78bab4819a/mzaf_12471776581923176610.plus.aac.p.m4a",
+  "page": "https://music.apple.com/fr/album/%D8%A8%D8%A7%D9%88%D8%AF%D8%B9%D9%83/1599501227?i=1599501244"
+ },
+ "faqadtak": {
+  "id": 1400508097,
+  "pays": "fr",
+  "artiste": "حسين الجسمي",
+  "titre": "فقدتك",
+  "album": "الجبل في فبراير الكويت",
+  "duree": 345,
+  "extrait": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/7d/90/75/7d9075f9-26e7-dde2-ac97-9756435329e9/mzaf_6472305190684584125.plus.aac.p.m4a",
+  "page": "https://music.apple.com/fr/album/%D9%81%D9%82%D8%AF%D8%AA%D9%83/1400508085?i=1400508097"
+ },
+ "setta_sobh": {
+  "id": 1400508284,
+  "pays": "fr",
+  "artiste": "حسين الجسمي",
+  "titre": "ستة الصبح",
+  "album": "الجبل في فبراير الكويت",
+  "duree": 264,
+  "extrait": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/ee/51/90/ee519080-4c79-0600-db25-e8a48b3405e0/mzaf_5423844967381676640.plus.aac.p.m4a",
+  "page": "https://music.apple.com/fr/album/%D8%B3%D8%AA%D8%A9-%D8%A7%D9%84%D8%B5%D8%A8%D8%AD/1400508085?i=1400508284"
+ },
+ "bouchret": {
+  "id": 903037731,
+  "pays": "fr",
+  "artiste": "حسين الجسمي",
+  "titre": "بشرة خير",
+  "album": "مصري",
+  "duree": 228,
+  "extrait": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/15/46/00/15460053-095b-aa1e-a92c-42737c4f346c/mzaf_16099995635699003830.plus.aac.p.m4a",
+  "page": "https://music.apple.com/fr/album/%D8%A8%D8%B4%D8%B1%D8%A9-%D8%AE%D9%8A%D8%B1/903037719?i=903037731"
+ },
+ "jabal": {
+  "id": 899117581,
+  "pays": "fr",
+  "artiste": "حسين الجسمي",
+  "titre": "الجبل",
+  "album": "من القلب 3",
+  "duree": 356,
+  "extrait": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/65/94/cf/6594cfd2-cb16-2180-914e-acc9dd041f30/mzaf_8963900045530879647.plus.aac.p.m4a",
+  "page": "https://music.apple.com/fr/album/%D8%A7%D9%84%D8%AC%D8%A8%D9%84/899117575?i=899117581"
+ },
+ "bont_arid": {
+  "id": 1527873677,
+  "pays": "fr",
+  "artiste": "حسين الجسمي",
+  "titre": "بالبنط العريض",
+  "album": "بالبنط العريض - Single",
+  "duree": 199,
+  "extrait": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c2/ae/1d/c2ae1d6e-b10a-74b5-0d53-6dfae013a8a1/mzaf_7179156399724832527.plus.aac.p.m4a",
+  "page": "https://music.apple.com/fr/album/%D8%A8%D8%A7%D9%84%D8%A8%D9%86%D8%B7-%D8%A7%D9%84%D8%B9%D8%B1%D9%8A%D8%B6/1527873676?i=1527873677"
+ },
+ "bahr_choq": {
+  "id": 1400508289,
+  "pays": "fr",
+  "artiste": "حسين الجسمي",
+  "titre": "بحر الشوق",
+  "album": "الجبل في فبراير الكويت",
+  "duree": 295,
+  "extrait": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/e6/9e/50/e69e50ca-4f39-cd3a-06e2-26a793baeac8/mzaf_3933653748733134595.plus.aac.p.m4a",
+  "page": "https://music.apple.com/fr/album/%D8%A8%D8%AD%D8%B1-%D8%A7%D9%84%D8%B4%D9%88%D9%82/1400508085?i=1400508289"
+ },
+ "ma_yeswa": {
+  "id": 1599527637,
+  "pays": "fr",
+  "artiste": "حسين الجسمي",
+  "titre": "Mayeswa",
+  "album": "Hussain Al Jassmi",
+  "duree": 205,
+  "extrait": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c1/2f/47/c12f47de-d862-4167-7441-6702009fe242/mzaf_5524785615281785220.plus.aac.p.m4a",
+  "page": "https://music.apple.com/fr/album/mayeswa/1599526720?i=1599527637"
+ },
+ "ahebbak": {
+  "id": 1330913310,
+  "pays": "fr",
+  "artiste": "حسين الجسمي",
+  "titre": "احبك",
+  "album": "احبك - Single",
+  "duree": 299,
+  "extrait": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/38/47/9f/38479fd6-768e-ea62-910f-5ce607d36608/mzaf_10814301093549494294.plus.aac.p.m4a",
+  "page": "https://music.apple.com/fr/album/%D8%A7%D8%AD%D8%A8%D9%83/1330913306?i=1330913310"
+ },
+ "raheeb": {
+  "id": 1599571265,
+  "pays": "fr",
+  "artiste": "عبد المجيد عبد الله",
+  "titre": "رهيب",
+  "album": "رهيب",
+  "duree": 359,
+  "extrait": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/93/a5/72/93a572c4-f366-0f58-bbef-5d057de7887d/mzaf_16225527428218438149.plus.aac.p.m4a",
+  "page": "https://music.apple.com/fr/album/%D8%B1%D9%87%D9%8A%D8%A8/1599571261?i=1599571265"
+ },
+ "tayeb_galb": {
+  "id": 1599599478,
+  "pays": "fr",
+  "artiste": "عبد المجيد عبد الله",
+  "titre": "Ya Tayeb Lqalb",
+  "album": "Tayeb Lqalb",
+  "duree": 348,
+  "extrait": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/f5/aa/3f/f5aa3f8f-af01-7cad-6afb-674cad704878/mzaf_7329190544718972970.plus.aac.p.m4a",
+  "page": "https://music.apple.com/fr/album/ya-tayeb-lqalb/1599599375?i=1599599478"
+ },
+ "rouhi": {
+  "id": 1599656540,
+  "pays": "fr",
+  "artiste": "عبد المجيد عبد الله",
+  "titre": "روحي تحبك",
+  "album": "روحي تحبك",
+  "duree": 307,
+  "extrait": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview126/v4/0b/7a/7b/0b7a7b62-ed8e-ff48-4940-b3c216610187/mzaf_2719503106429058974.plus.aac.p.m4a",
+  "page": "https://music.apple.com/fr/album/%D8%B1%D9%88%D8%AD%D9%8A-%D8%AA%D8%AD%D8%A8%D9%83/1599656534?i=1599656540"
+ },
+ "taer_achjan": {
+  "id": 1599608429,
+  "pays": "fr",
+  "artiste": "عبد المجيد عبد الله",
+  "titre": "طائر الأشجان",
+  "album": "آن الأوان",
+  "duree": 363,
+  "extrait": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview116/v4/91/fa/1b/91fa1bf4-32cf-67b6-dea7-ab91b693b33d/mzaf_5515299481837142300.plus.aac.p.m4a",
+  "page": "https://music.apple.com/fr/album/%D8%B7%D8%A7%D8%A6%D8%B1-%D8%A7%D9%84%D8%A3%D8%B4%D8%AC%D8%A7%D9%86/1599608411?i=1599608429"
+ },
+ "ahibbak_leih": {
+  "id": 1599571262,
+  "pays": "fr",
+  "artiste": "عبد المجيد عبد الله",
+  "titre": "احبك ليه",
+  "album": "رهيب",
+  "duree": 323,
+  "extrait": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/59/d2/76/59d27622-7983-979a-5c1c-243881b1fa65/mzaf_11275373524949089963.plus.aac.p.m4a",
+  "page": "https://music.apple.com/fr/album/%D8%A7%D8%AD%D8%A8%D9%83-%D9%84%D9%8A%D9%87/1599571261?i=1599571262"
+ },
+ "abki": {
+  "id": 1599599481,
+  "pays": "fr",
+  "artiste": "عبد المجيد عبد الله",
+  "titre": "Abke Ala Ma Jarale",
+  "album": "Tayeb Lqalb",
+  "duree": 251,
+  "extrait": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/09/36/d4/0936d4be-d02b-d2ad-4c97-f0dedc9fc170/mzaf_17476911294130415945.plus.aac.p.m4a",
+  "page": "https://music.apple.com/fr/album/abke-ala-ma-jarale/1599599375?i=1599599481"
+ },
+ "astaktharak": {
+  "id": 1599599688,
+  "pays": "fr",
+  "artiste": "عبد المجيد عبد الله",
+  "titre": "استكثرك",
+  "album": "لا ترحلي",
+  "duree": 321,
+  "extrait": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview126/v4/37/75/5c/37755cae-d065-f783-e7cd-599dcb26e3a5/mzaf_8319626447107468439.plus.aac.p.m4a",
+  "page": "https://music.apple.com/fr/album/%D8%A7%D8%B3%D8%AA%D9%83%D8%AB%D8%B1%D9%83/1599599685?i=1599599688"
+ },
+ "hobbak_gheir": {
+  "id": 1866664139,
+  "pays": "fr",
+  "artiste": "عبدالرب ادريس",
+  "titre": "حبك غير",
+  "album": "2004",
+  "duree": 265,
+  "extrait": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/cc/16/ed/cc16ed0a-ddbc-f697-c792-7ea7de7f6d5d/mzaf_768633597733695618.plus.aac.p.m4a",
+  "page": "https://music.apple.com/fr/album/%D8%AD%D8%A8%D9%83-%D8%BA%D9%8A%D8%B1/1866663939?i=1866664139"
+ },
+ "mawed_leila": {
+  "id": 1866663940,
+  "pays": "fr",
+  "artiste": "عبدالرب ادريس",
+  "titre": "موعد الليلة",
+  "album": "2004",
+  "duree": 244,
+  "extrait": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/52/98/57/52985762-fad2-4550-3dc8-5d0e112ecefc/mzaf_905528535038850027.plus.aac.p.m4a",
+  "page": "https://music.apple.com/fr/album/%D9%85%D9%88%D8%B9%D8%AF-%D8%A7%D9%84%D9%84%D9%8A%D9%84%D8%A9/1866663939?i=1866663940"
+ },
+ "rahou": {
+  "id": 1866663943,
+  "pays": "fr",
+  "artiste": "عبدالرب ادريس",
+  "titre": "راحو",
+  "album": "2004",
+  "duree": 274,
+  "extrait": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/28/c0/78/28c0783f-d9e2-7211-3ca7-5d8cc4751747/mzaf_6690863729208899782.plus.aac.p.m4a",
+  "page": "https://music.apple.com/fr/album/%D8%B1%D8%A7%D8%AD%D9%88/1866663939?i=1866663943"
+ },
+ "hazzak": {
+  "id": 1866663944,
+  "pays": "fr",
+  "artiste": "عبدالرب ادريس",
+  "titre": "حظك ونصيبك",
+  "album": "2004",
+  "duree": 275,
+  "extrait": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c7/0b/f3/c70bf3ec-45a1-5f76-9148-49797867f26d/mzaf_13720774827786225105.plus.aac.p.m4a",
+  "page": "https://music.apple.com/fr/album/%D8%AD%D8%B8%D9%83-%D9%88%D9%86%D8%B5%D9%8A%D8%A8%D9%83/1866663939?i=1866663944"
+ },
+ "ma_bqi": {
+  "id": 1866663945,
+  "pays": "fr",
+  "artiste": "عبدالرب ادريس",
+  "titre": "ما بقي لي شي",
+  "album": "2004",
+  "duree": 238,
+  "extrait": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/e2/22/02/e22202bc-5be6-0b8e-89ca-2544dceb2477/mzaf_16369196162321673131.plus.aac.p.m4a",
+  "page": "https://music.apple.com/fr/album/%D9%85%D8%A7-%D8%A8%D9%82%D9%8A-%D9%84%D9%8A-%D8%B4%D9%8A/1866663939?i=1866663945"
+ },
+ "mohtaj_laha": {
+  "id": 1866697819,
+  "pays": "fr",
+  "artiste": "محمد عبده",
+  "titre": "محتاج لها",
+  "album": "محتاج لها",
+  "duree": 736,
+  "extrait": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/88/50/21/885021cc-2ef8-ae29-d790-b05af3dd05e5/mzaf_14334632278601907594.plus.aac.p.m4a",
+  "page": "https://music.apple.com/fr/album/%D9%85%D8%AD%D8%AA%D8%A7%D8%AC-%D9%84%D9%87%D8%A7/1866697810?i=1866697819"
+ },
+ "jitak_habibi": {
+  "id": 6799910081,
+  "pays": "fr",
+  "artiste": "محمد عبده",
+  "titre": "Geitk Habibi (Live)",
+  "album": "Jalsat Al Kuwait 2025 (Live)",
+  "duree": 487,
+  "extrait": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/37/87/3e/37873e8c-42aa-b5ae-e7ec-45b90e9bf650/mzaf_11264485878059151876.plus.aac.p.m4a",
+  "page": "https://music.apple.com/fr/album/geitk-habibi-live/6799909860?i=6799910081"
+ },
+ "chakhbarak": {
+  "id": 1134145118,
+  "pays": "fr",
+  "artiste": "عبدالكريم عبدالقادر",
+  "titre": "شخبارك",
+  "album": "لأ",
+  "duree": 552,
+  "extrait": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/0d/03/e1/0d03e19e-a68e-86e4-ea1b-57e643e2ab85/mzaf_3877694608851088472.plus.aac.p.m4a",
+  "page": "https://music.apple.com/fr/album/%D8%B4%D8%AE%D8%A8%D8%A7%D8%B1%D9%83/1134145098?i=1134145118"
+ },
+ "ahrajtni": {
+  "id": 837634443,
+  "pays": "fr",
+  "artiste": "طلال المداح",
+  "titre": "Ahragatny",
+  "album": "Ahragatny",
+  "duree": 1012,
+  "extrait": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/93/64/5f/93645fc9-36d0-c273-616f-bfc00c051c62/mzaf_14673741860583130923.plus.aac.p.m4a",
+  "page": "https://music.apple.com/fr/album/ahragatny/837634442?i=837634443"
+ },
+ "enta_omri": {
+  "id": 1848903079,
+  "pays": "fr",
+  "artiste": "Om Kolthoum",
+  "titre": "انت عمري",
+  "album": "انت عمري - EP",
+  "duree": 1320,
+  "extrait": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/46/92/25/46922562-bb83-dda4-4e15-7a401b3b3660/mzaf_6946329288517374249.plus.aac.p.m4a",
+  "page": "https://music.apple.com/fr/album/%D8%A7%D9%86%D8%AA-%D8%B9%D9%85%D8%B1%D9%8A/1848903073?i=1848903079"
+ },
+ "atlal": {
+  "id": 1848902042,
+  "pays": "fr",
+  "artiste": "Om Kolthoum",
+  "titre": "الاطلال",
+  "album": "الاطلال - EP",
+  "duree": 1246,
+  "extrait": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/6b/33/7a/6b337a28-9504-2977-0b79-875832c05bed/mzaf_16092917274925981285.plus.aac.p.m4a",
+  "page": "https://music.apple.com/fr/album/%D8%A7%D9%84%D8%A7%D8%B7%D9%84%D8%A7%D9%84/1848902034?i=1848902042"
+ },
+ "baid_annak": {
+  "id": 1848903002,
+  "pays": "fr",
+  "artiste": "Om Kolthoum",
+  "titre": "بعيد عنك",
+  "album": "بعيد عنك - EP",
+  "duree": 730,
+  "extrait": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/08/63/9a/08639a8a-11a4-d42d-6a76-90b02d172f70/mzaf_3677245980271479882.plus.aac.p.m4a",
+  "page": "https://music.apple.com/fr/album/%D8%A8%D8%B9%D9%8A%D8%AF-%D8%B9%D9%86%D9%83/1848902999?i=1848903002"
+ },
+ "mant_rayeg": {
+  "id": 1599492962,
+  "pays": "fr",
+  "artiste": "عبد المجيد عبد الله",
+  "titre": "Mant Rayeq",
+  "album": "Rayeq",
+  "duree": 342,
+  "extrait": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview126/v4/b4/a7/62/b4a76203-d204-045e-4573-83634734ee15/mzaf_4988567344578452369.plus.aac.p.m4a",
+  "page": "https://music.apple.com/fr/album/mant-rayeq/1599492961?i=1599492962"
+ },
+ "abaatidher": {
+  "id": 1866701945,
+  "pays": "fr",
+  "artiste": "محمد عبده",
+  "titre": "ابعتذر",
+  "album": "ابعتذر - EP",
+  "duree": 1190,
+  "extrait": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/12/1e/3a/121e3a78-a39d-cac4-b6a5-cdc8f3491d5f/mzaf_407010048046047652.plus.aac.p.m4a",
+  "page": "https://music.apple.com/fr/album/%D8%A7%D8%A8%D8%B9%D8%AA%D8%B0%D8%B1/1866701938?i=1866701945"
+ },
+ "leila_law": {
+  "id": 1733635734,
+  "pays": "fr",
+  "artiste": "عبد الرب ادريس",
+  "titre": "Leila Law Bagi Leila",
+  "album": "Leila Law Bagi Leila - Single",
+  "duree": 462,
+  "extrait": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview112/v4/ae/4b/f2/ae4bf265-950d-c0ba-7582-b8887a12d068/mzaf_9733226197995519970.plus.aac.p.m4a",
+  "page": "https://music.apple.com/fr/album/leila-law-bagi-leila/1733635382?i=1733635734"
+ },
+ "ya_haboub": {
+  "id": 1170899358,
+  "pays": "fr",
+  "artiste": "عبد الرب ادريس",
+  "titre": "يا حبوب",
+  "album": "يا حبوب",
+  "duree": 377,
+  "extrait": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/01/e9/56/01e95605-59aa-54c7-b93b-5f12f6ff41e3/mzaf_11504441061161678191.plus.aac.p.m4a",
+  "page": "https://music.apple.com/fr/album/%D9%8A%D8%A7-%D8%AD%D8%A8%D9%88%D8%A8/1170899289?i=1170899358"
+ },
+ "rah_ezzein": {
+  "id": 1170899134,
+  "pays": "fr",
+  "artiste": "عبد الرب ادريس",
+  "titre": "راح الزين",
+  "album": "تعبنا و التعب راحة",
+  "duree": 855,
+  "extrait": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/97/56/30/975630c5-5ef4-4ea6-3e3d-a8dafca37a2e/mzaf_11460410259248874601.plus.aac.p.m4a",
+  "page": "https://music.apple.com/fr/album/%D8%B1%D8%A7%D8%AD-%D8%A7%D9%84%D8%B2%D9%8A%D9%86/1170899124?i=1170899134"
+ },
+ "motaeba": {
+  "id": 1809446292,
+  "pays": "fr",
+  "artiste": "عبد الرب ادريس",
+  "titre": "Motaeba",
+  "album": "Motaeba - Single",
+  "duree": 496,
+  "extrait": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/86/d8/f8/86d8f806-1dfc-2761-530b-dc6532ed0009/mzaf_5489804193516595667.plus.aac.p.m4a",
+  "page": "https://music.apple.com/fr/album/motaeba/1809446290?i=1809446292"
+ },
+ "hananik": {
+  "id": 1170899133,
+  "pays": "fr",
+  "artiste": "عبد الرب ادريس",
+  "titre": "حنانيك",
+  "album": "تعبنا و التعب راحة",
+  "duree": 493,
+  "extrait": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/da/13/5c/da135c8e-9aaa-c654-dc36-23cc3348de78/mzaf_593557889347718256.plus.aac.p.m4a",
+  "page": "https://music.apple.com/fr/album/%D8%AD%D9%86%D8%A7%D9%86%D9%8A%D9%83/1170899124?i=1170899133"
+ },
+ "amal_hayati": {
+  "id": 1848903189,
+  "pays": "fr",
+  "artiste": "Om Kolthoum",
+  "titre": "امل حياتي",
+  "album": "امل حياتي - EP",
+  "duree": 1092,
+  "extrait": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/0a/c5/6e/0ac56ec7-1648-0142-ad70-10b18fb9ef7c/mzaf_8856862945850564816.plus.aac.p.m4a",
+  "page": "https://music.apple.com/fr/album/%D8%A7%D9%85%D9%84-%D8%AD%D9%8A%D8%A7%D8%AA%D9%8A/1848903113?i=1848903189"
+ },
+ "fat_miad": {
+  "id": 1848903556,
+  "pays": "fr",
+  "artiste": "Om Kolthoum",
+  "titre": "فات الميعاد",
+  "album": "فات الميعاد",
+  "duree": 2223,
+  "extrait": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/32/33/ca/3233ca16-9525-f0fb-1794-70e6316b6e1c/mzaf_6638605020250049132.plus.aac.p.m4a",
+  "page": "https://music.apple.com/fr/album/%D9%81%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D9%8A%D8%B9%D8%A7%D8%AF/1848903549?i=1848903556"
+ },
+ "hob_eih": {
+  "id": 1848900536,
+  "pays": "fr",
+  "artiste": "Om Kolthoum",
+  "titre": "حب إيه",
+  "album": "حب ايه - Single",
+  "duree": 481,
+  "extrait": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/c5/bd/9d/c5bd9d76-dbb9-3964-4c5e-ae683059ee65/mzaf_12449723325183227436.plus.aac.p.m4a",
+  "page": "https://music.apple.com/fr/album/%D8%AD%D8%A8-%D8%A5%D9%8A%D9%87/1848900534?i=1848900536"
+ },
+ "lel_sabr": {
+  "id": 1733297319,
+  "pays": "fr",
+  "artiste": "Oum Kalsoum",
+  "titre": "Lel Sabr Hdoud",
+  "album": "Lel Sabr Hdoud",
+  "duree": 4723,
+  "extrait": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview112/v4/6d/88/e9/6d88e911-6d86-3757-43d7-486f23276ef6/mzaf_6841922133704651665.plus.aac.p.m4a",
+  "page": "https://music.apple.com/fr/album/lel-sabr-hdoud/1733297318?i=1733297319"
+ },
+ "leilet_hob": {
+  "id": 1848908684,
+  "pays": "fr",
+  "artiste": "Om Kolthoum",
+  "titre": "ليلة حب",
+  "album": "ليلة حب",
+  "duree": 1883,
+  "extrait": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/f1/e0/ba/f1e0bac5-aed7-3b92-def3-b6e13bc56502/mzaf_5527324816438600915.plus.aac.p.m4a",
+  "page": "https://music.apple.com/fr/album/%D9%84%D9%8A%D9%84%D8%A9-%D8%AD%D8%A8/1848908663?i=1848908684"
+ },
+ "ghali": {
+  "id": 1599492537,
+  "pays": "fr",
+  "artiste": "عبد المجيد عبد الله",
+  "titre": "Ghale",
+  "album": "Ghale",
+  "duree": 320,
+  "extrait": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview116/v4/b8/99/48/b89948b4-54b9-37fc-66da-e7774cbcf523/mzaf_17567768396623010168.plus.aac.p.m4a",
+  "page": "https://music.apple.com/fr/album/ghale/1599492532?i=1599492537"
+ },
+ "ghali_idris": {
+  "id": 1170899131,
+  "pays": "fr",
+  "artiste": "عبد الرب ادريس",
+  "titre": "غالي غالي",
+  "album": "تعبنا و التعب راحة",
+  "duree": 445,
+  "extrait": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/1b/48/e4/1b48e478-d99b-c476-5084-a646f7d0dd79/mzaf_9183498605229902490.plus.aac.p.m4a",
+  "page": "https://music.apple.com/fr/album/%D8%BA%D8%A7%D9%84%D9%8A-%D8%BA%D8%A7%D9%84%D9%8A/1170899124?i=1170899131"
+ },
+ "rih_sawahel": {
+  "id": 1170899371,
+  "pays": "fr",
+  "artiste": "عبد الرب ادريس",
+  "titre": "ريح السواحل",
+  "album": "يا حبوب",
+  "duree": 659,
+  "extrait": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/c5/ba/1b/c5ba1b6f-443c-bcb2-cf07-ed849f3f387b/mzaf_14322642630201810617.plus.aac.p.m4a",
+  "page": "https://music.apple.com/fr/album/%D8%B1%D9%8A%D8%AD-%D8%A7%D9%84%D8%B3%D9%88%D8%A7%D8%AD%D9%84/1170899289?i=1170899371"
+ },
+ "kollek_nazar": {
+  "id": 1846589987,
+  "pays": "ae",
+  "artiste": "Mohammad Abdu",
+  "titre": "Kellak Nazar",
+  "album": "Kellak Nazar - EP",
+  "duree": 904,
+  "extrait": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/a8/cd/0c/a8cd0c68-222b-d764-4893-43f78731a3f1/mzaf_14624498130348617159.plus.aac.p.m4a",
+  "page": "https://music.apple.com/ae/album/kellak-nazar/1846589986?i=1846589987"
+ }
+}

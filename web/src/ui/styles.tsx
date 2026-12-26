@@ -30,15 +30,15 @@ import {
 import { Ar, Btn, cx, Icon, Pad, Seg, Switch } from './bits.tsx';
 import { Frappes, Variantes } from './jouer.tsx';
 const NAMES: Record<string, string> = {
-    I: 'Intro',
-    A: 'Variation A',
-    B: 'Variation B',
-    C: 'Variation C',
-    D: 'Variation D',
-    F: 'Relance',
-    K: 'Break',
-    E: 'Fin',
-  };
+  I: 'Intro',
+  A: 'Variation A',
+  B: 'Variation B',
+  C: 'Variation C',
+  D: 'Variation D',
+  F: 'Relance',
+  K: 'Break',
+  E: 'Fin',
+};
 /** Le rythme entier, section après section, joué hors ligne puis écrit en MIDI avec un repère par section. */
 export async function exportStyle(s: Style, bpm: number, as: 'mid' | 'wav'): Promise<Blob> {
   const c = compile(s),
@@ -98,12 +98,7 @@ const copy = (s: Style) => async () => {
 };
 const ouvert = signal(''),
   search = signal('');
-const plain = (s: string) =>
-  s
-    .normalize('NFD')
-    .replace(/\p{M}/gu, '')
-    .replace(/[’']/g, '')
-    .toLowerCase();
+const plain = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').replace(/[’']/g, '').toLowerCase();
 /** Chansons du répertoire qui utilisent ce rythme. */
 export const chansonsDe = (id: string): Fiche[] => FICHES.map(ficheEnCours).filter((f) => f.rythmes.some((r) => baseId(r) === id));
 function jouerAvec(id: string) {

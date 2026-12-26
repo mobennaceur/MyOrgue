@@ -25,10 +25,14 @@ if (mode === 'cherche')
       [t, 'ae'],
       [t, 'fr'],
     ]))
-      for (const x of await lire(`https://itunes.apple.com/search?${new URLSearchParams({ term: terme, country: pays, media: 'music', entity: 'song', limit: '6' })}`)) {
+      for (const x of await lire(
+        `https://itunes.apple.com/search?${new URLSearchParams({ term: terme, country: pays, media: 'music', entity: 'song', limit: '6' })}`,
+      )) {
         if (vus.has(x.trackId)) continue;
         vus.add(x.trackId);
-        console.log(`  ${x.trackId} ${pays} | ${x.artistName} | ${x.trackName} | ${x.collectionName} | ${(x.releaseDate ?? '').slice(0, 4)} | ${Math.round(x.trackTimeMillis / 1000)} s${x.previewUrl ? '' : ' | sans extrait'}`);
+        console.log(
+          `  ${x.trackId} ${pays} | ${x.artistName} | ${x.trackName} | ${x.collectionName} | ${(x.releaseDate ?? '').slice(0, 4)} | ${Math.round(x.trackTimeMillis / 1000)} s${x.previewUrl ? '' : ' | sans extrait'}`,
+        );
       }
   }
 else if (mode === 'artistes')
@@ -40,7 +44,9 @@ else if (mode === 'artistes')
     for (const y of await lire(`https://itunes.apple.com/lookup?id=${x.artistId}&country=${pays}&entity=song&limit=200`))
       if (y.trackId && !vus.has(y.trackName)) {
         vus.add(y.trackName);
-        console.log(`  ${y.trackId} ${pays} | ${y.trackName} | ${y.collectionName} | ${(y.releaseDate ?? '').slice(0, 4)} | ${Math.round(y.trackTimeMillis / 1000)} s`);
+        console.log(
+          `  ${y.trackId} ${pays} | ${y.trackName} | ${y.collectionName} | ${(y.releaseDate ?? '').slice(0, 4)} | ${Math.round(y.trackTimeMillis / 1000)} s`,
+        );
       }
   }
 else {
@@ -49,14 +55,28 @@ else {
   for (const pays of ['fr', 'ae']) {
     const ids = Object.entries(C.choix).filter(([, v]) => (v[1] ?? 'fr') === pays);
     for (let i = 0; i < ids.length; i += 40) {
-      const R = await lire(`https://itunes.apple.com/lookup?id=${ids.slice(i, i + 40).map(([, v]) => v[0]).join(',')}&country=${pays}&entity=song`);
+      const R = await lire(
+        `https://itunes.apple.com/lookup?id=${ids
+          .slice(i, i + 40)
+          .map(([, v]) => v[0])
+          .join(',')}&country=${pays}&entity=song`,
+      );
       for (const [nom, v] of ids.slice(i, i + 40)) {
         const x = R.find((y) => y.trackId === v[0]);
         if (!x?.previewUrl) {
           perdus.push(nom);
           continue;
         }
-        out[nom] = { id: x.trackId, pays, artiste: x.artistName, titre: x.trackName, album: x.collectionName, duree: Math.round(x.trackTimeMillis / 1000), extrait: x.previewUrl, page: x.trackViewUrl.split('&uo=')[0] };
+        out[nom] = {
+          id: x.trackId,
+          pays,
+          artiste: x.artistName,
+          titre: x.trackName,
+          album: x.collectionName,
+          duree: Math.round(x.trackTimeMillis / 1000),
+          extrait: x.previewUrl,
+          page: x.trackViewUrl.split('&uo=')[0],
+        };
       }
     }
   }

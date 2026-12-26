@@ -9,7 +9,24 @@ import { essai } from '../state/essai.ts';
 import { voice } from '../music/voices.ts';
 import { refresh } from '../state/record.ts';
 import { alone, newer, settle } from '../state/place.ts';
-import { boot, cents, edit, finEcoute, go, page, type Page, panel, playPause, prefs, say, setPrefs, sheet, stop, tempo, toast } from '../state/store.ts';
+import {
+  boot,
+  cents,
+  edit,
+  finEcoute,
+  go,
+  page,
+  type Page,
+  panel,
+  playPause,
+  prefs,
+  say,
+  setPrefs,
+  sheet,
+  stop,
+  tempo,
+  toast,
+} from '../state/store.ts';
 import { lu } from '../state/extrait.ts';
 import { cx, Icon, Pad } from './bits.tsx';
 import { Install, installing } from './install.tsx';
@@ -193,7 +210,13 @@ function App() {
         <div class="mini-row">
           <Barre />
           {peut && (
-            <button type="button" class="dock-toggle" aria-pressed={dock} aria-label={dock ? 'Masquer le clavier' : 'Afficher le clavier'} onClick={toggle}>
+            <button
+              type="button"
+              class="dock-toggle"
+              aria-pressed={dock}
+              aria-label={dock ? 'Masquer le clavier' : 'Afficher le clavier'}
+              onClick={toggle}
+            >
               <Icon n="keys" />
             </button>
           )}
@@ -233,7 +256,26 @@ function App() {
   );
 }
 /* Clavier de l'ordinateur, par place des touches : la rangée du milieu joue les blanches, celle du dessus les noires, quelle que soit la langue. */
-const RANG = ['KeyA', 'KeyW', 'KeyS', 'KeyE', 'KeyD', 'KeyF', 'KeyT', 'KeyG', 'KeyY', 'KeyH', 'KeyU', 'KeyJ', 'KeyK', 'KeyO', 'KeyL', 'KeyP', 'Semicolon', 'Quote'],
+const RANG = [
+    'KeyA',
+    'KeyW',
+    'KeyS',
+    'KeyE',
+    'KeyD',
+    'KeyF',
+    'KeyT',
+    'KeyG',
+    'KeyY',
+    'KeyH',
+    'KeyU',
+    'KeyJ',
+    'KeyK',
+    'KeyO',
+    'KeyL',
+    'KeyP',
+    'Semicolon',
+    'Quote',
+  ],
   pressed = new Map<string, number>();
 addEventListener('keydown', (e) => {
   const t = e.target as HTMLElement;

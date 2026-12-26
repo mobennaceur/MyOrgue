@@ -24,7 +24,9 @@ Je n'ai pas trouvé de banque multi-échantillonnée d'oud, de qanun, de nay ou 
 
 ## Musique
 
-Les rythmes, les phrases d'accompagnement et les vingt-quatre morceaux de la bibliothèque ont été écrits pour MyOrgue. Ils ne reprennent aucune mélodie, aucune parole et aucun enregistrement. Pour jouer une chanson précise, il faut importer un fichier que l'on a le droit d'utiliser.
+Les phrases d'accompagnement et les cent morceaux ont été écrits pour MyOrgue. Ils ne reprennent aucune mélodie, aucune parole et aucun enregistrement. Les fiches du répertoire donnent des faits : titre, auteurs, année, maqâm, rythmes, plan.
+
+Les extraits de 30 secondes viennent du catalogue public d'Apple. Ils sont lus en direct, jamais enregistrés ni gardés hors connexion, avec la mention « fourni par iTunes » et le lien vers la chanson, comme le demandent les conditions de l'iTunes Search API.
 
 ## Bibliothèques et polices
 
