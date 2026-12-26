@@ -178,7 +178,7 @@ export function RepertoirePage() {
       {!a && v !== 'miens' && (
         <label class="field">
           <span class="vh">Chercher une chanson</span>
-          <input type="search" placeholder="Chercher : Enta Omri, أم كلثوم, bayati…" value={search.value} onInput={(e) => (search.value = e.currentTarget.value)} />
+          <input type="search" placeholder="Titre, artiste, maqâm ou rythme" value={search.value} onInput={(e) => (search.value = e.currentTarget.value)} />
         </label>
       )}
       {q ? (
@@ -217,6 +217,9 @@ function Miens() {
 }
 /* ---------- fiche d'une chanson ---------- */
 const doute = (x: 'doc' | 'propose') => (x === 'doc' ? null : <em class="propose">proposé</em>);
+/** Bouton officiel d'Apple, demandé à côté de chaque extrait ; un bouton de texte le remplace hors connexion. */
+const BADGE = 'https://tools.applemediaservices.com/api/badges/listen-on-apple-music/badge/fr-fr?size=250x83',
+  pastille = signal(true);
 function Original({ f }: { f: Fiche }) {
   const x = extraitDe(f.id),
     e = lu.value?.id === f.id ? lu.value : null,
@@ -247,8 +250,14 @@ function Original({ f }: { f: Fiche }) {
       )}
       <div class="chips">
         {x && (
-          <a class="btn" href={x.page} target="_blank" rel="noopener">
-            <Icon n="out" /> Écouter sur Apple Music
+          <a class="badge" href={x.page} target="_blank" rel="noopener" aria-label="Écouter sur Apple Music">
+            {pastille.value ? (
+              <img src={BADGE} alt="Écouter sur Apple Music" width={140} height={41} onError={() => (pastille.value = false)} />
+            ) : (
+              <span class="btn">
+                <Icon n="out" /> Écouter sur Apple Music
+              </span>
+            )}
           </a>
         )}
         <a class="btn" href={adresseYouTube(a.ar, f.ar)} target="_blank" rel="noopener">
@@ -392,7 +401,7 @@ export function FicheSheet({ id }: { id: string }) {
         <p class="note">Modulations voisines de {m.fr} : {m.near.map((x) => maqamById(x).fr).join(', ')}.</p>
       </section>
       <section>
-        <h3>Votre oreille a raison</h3>
+        <h3>Corriger le rythme ou le maqâm</h3>
         <div class="tools">
           <label class="field grow">
             Rythme reconnu

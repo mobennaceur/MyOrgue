@@ -15,4 +15,4 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: node tools/extraits.mjs ecrit
-      - run: node tools/extraits.mjs cherche
+      - run: node tools/extraits.mjs artistes

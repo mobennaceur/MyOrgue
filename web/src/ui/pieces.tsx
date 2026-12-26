@@ -20,8 +20,12 @@ const NAMES: PartName[] = ['Introduction', 'Couplet', 'Refrain', 'Interlude', 'T
     ['E', 'Fin'],
   ];
 export function duplicatePiece(p: Piece): Piece {
-  const n: Piece = {
-    ...structuredClone(p),
+  const { fiche: _, ...q } = structuredClone(p),
+    n: Piece = {
+    ...q,
+    // les parties gardent leur dessin ; un rythme ne garde son maqâm que s'il module
+    plan: q.plan.map(({ name, sec, roots, fill, style }) => ({ name, sec, roots, fill, style })),
+    styles: q.styles.map((x) => (x.maqam === p.maqam && x.tonic === p.tonic ? { ...x, maqam: undefined, tonic: undefined } : x)),
     id: 'q' + uid(),
     title: p.title.slice(0, 34) + ', copie',
     own: true,
@@ -150,14 +154,34 @@ export function PieceEditor({ id }: { id: string }) {
               onChange={(e) => {
                 const v = e.currentTarget.value;
                 set((n) => {
-                  n.styles[i] = { base: v, bpm: i ? styleById(v, own.peek()).bpm[2] : undefined };
+                  n.styles[i] = { base: v, bpm: i ? styleById(v, own.peek()).bpm[2] : undefined, maqam: n.styles[i].maqam, tonic: n.styles[i].tonic };
                   if (!i) n.bpm = styleById(v, own.peek()).bpm[2];
                 });
               }}
             >
+              {!all.some((s) => s.id === x.base) && <option value={x.base}>{st[i].s.fr}</option>}
               {all.map((s) => (
                 <option key={s.id} value={s.id}>
                   {s.fr}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label class="field">
+            Maqâm
+            <select
+              value={x.maqam ?? ''}
+              onChange={(e) => {
+                const m = e.currentTarget.value;
+                set((n) => {
+                  n.styles[i] = { ...n.styles[i], maqam: m || undefined, tonic: m ? n.tonic : undefined };
+                });
+              }}
+            >
+              <option value="">Celui du morceau</option>
+              {MAQAMS.map((m) => (
+                <option key={m.id} value={m.id}>
+                  {m.fr}
                 </option>
               ))}
             </select>
@@ -196,7 +220,7 @@ export function PieceEditor({ id }: { id: string }) {
           )}
         </div>
       ))}
-      {p.styles.length < 4 && (
+      {p.styles.length < 8 && (
         <Btn
           onClick={() =>
             set((n) => {

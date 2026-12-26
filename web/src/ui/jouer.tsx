@@ -13,11 +13,11 @@ import { busy, recording, recSeconds, startRec, stopRec } from '../state/record.
 import {
   cents,
   edit,
-  finEcoute,
   findStyle,
   go,
   maqam,
   oneTouch,
+  openPiece,
   own,
   page,
   panel,
@@ -43,6 +43,9 @@ import { Ar, Btn, cx, Icon, Pad, Seg, Slider, Stepper, Switch } from './bits.tsx
 import { Rosace, where } from './screen.tsx';
 import { Timeline } from './library.tsx';
 export const rythmeEnCours = (): Style => (H.playing.value && H.liveStyle.value ? findStyle(H.liveStyle.value) : style.value);
+const grand = matchMedia('(min-width: 960px) and (min-height: 620px)'),
+  ordi = signal(grand.matches);
+grand.addEventListener('change', () => (ordi.value = grand.matches));
 const pct = (v: number) => Math.round(v * 100) + ' %';
 /** Ce que fait l'instrument, quand il y a quelque chose à dire. */
 export function etat(): { t: string; k?: string } | null {
@@ -99,7 +102,7 @@ function Affiche() {
   return (
     <section class={cx('affiche', on && 'run', p && 'avec-morceau')} aria-label="Afficheur">
       <div class="dial">
-        <Rosace size={112} />
+        <Rosace size={ordi.value ? 208 : 112} />
         <div class="dial-in">
           <b class="num">{on ? H.beat.value + 1 : s.num}</b>
           <small>{on ? `sur ${s.num}` : s.meter}</small>
@@ -133,7 +136,7 @@ function Affiche() {
       </div>
       {p && (
         <div class="affiche-morceau">
-          <Timeline p={p} onPick={(i) => void import('../state/store.ts').then((m) => m.openPiece(p, true, i))} />
+          <Timeline p={p} onPick={(i) => void openPiece(p, true, i)} />
           <Btn cls="icon-btn" label="Fermer le morceau" onClick={quitterMorceau}>
             <Icon n="close" />
           </Btn>
@@ -338,7 +341,7 @@ export function ChoixRythme() {
     L = r === 'perso' ? own.value : STYLES.filter((x) => x.region === r);
   return (
     <>
-      <div class="chips scroll">
+      <div class="chips scroll colle">
         {REGIONS.filter((x) => x.id !== 'perso' || own.value.length).map((x) => (
           <Btn key={x.id} on={x.id === r} onClick={() => (famille.value = x.id)}>
             {x.fr}
@@ -517,4 +520,3 @@ export function Arrangeur() {
     </>
   );
 }
-export { finEcoute };

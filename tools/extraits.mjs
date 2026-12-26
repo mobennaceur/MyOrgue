@@ -1,6 +1,7 @@
 // Extraits officiels de 30 secondes du répertoire, dans le catalogue public d'Apple (iTunes Search API).
 // Aucun son n'est téléchargé : seules les adresses et les métadonnées sont lues.
 //   node tools/extraits.mjs cherche  : propose des titres pour les chansons sans choix (tools/extraits-choix.json, champ « cherche »)
+//   node tools/extraits.mjs artistes : liste toutes les chansons des artistes de quelques titres (champ « artistes »)
 //   node tools/extraits.mjs ecrit    : relit les titres choisis et écrit web/src/music/extraits.json
 import { readFileSync, writeFileSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
@@ -28,6 +29,18 @@ if (mode === 'cherche')
         if (vus.has(x.trackId)) continue;
         vus.add(x.trackId);
         console.log(`  ${x.trackId} ${pays} | ${x.artistName} | ${x.trackName} | ${x.collectionName} | ${(x.releaseDate ?? '').slice(0, 4)} | ${Math.round(x.trackTimeMillis / 1000)} s${x.previewUrl ? '' : ' | sans extrait'}`);
+      }
+  }
+else if (mode === 'artistes')
+  for (const [id, pays] of C.artistes) {
+    const x = (await lire(`https://itunes.apple.com/lookup?id=${id}&country=${pays}`))[0];
+    if (!x) continue;
+    console.log(`# ${x.artistName} ${x.artistId} ${pays}`);
+    const vus = new Set();
+    for (const y of await lire(`https://itunes.apple.com/lookup?id=${x.artistId}&country=${pays}&entity=song&limit=200`))
+      if (y.trackId && !vus.has(y.trackName)) {
+        vus.add(y.trackName);
+        console.log(`  ${y.trackId} ${pays} | ${y.trackName} | ${y.collectionName} | ${(y.releaseDate ?? '').slice(0, 4)} | ${Math.round(y.trackTimeMillis / 1000)} s`);
       }
   }
 else {

@@ -22,7 +22,8 @@ const tab = signal<Tab>('takes'),
   opened = signal('');
 const out = (p: Piece, as: 'mid' | 'wav') => () =>
   saveOut(clean(p.title) + '.' + as, async () => {
-    const st = pieceStyles(p, own.peek()),
+    const ouvert = piece.peek()?.id === p.id,
+      st = pieceStyles(p, own.peek()).map((x) => (ouvert ? x : { ...x, maqam: x.maqam ?? p.maqam, tonic: x.tonic ?? p.tonic })),
       r = await bounce(as === 'mid' ? 'Écriture du MIDI' : 'Écriture du son', st, chartOf(p, 0), pieceSeconds(p, own.peek())),
       markers: { t: number; text: string }[] = [];
     let t = 0;

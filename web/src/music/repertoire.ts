@@ -45,6 +45,7 @@ export const REFERENCES: Record<string, string> = {
   sos: 'Sound on Sound, enregistrement de N’ssi N’ssi',
   idris: 'Article Abd Errab Idris, Wikipédia en arabe',
   credits: 'Crédits d’album',
+  apple: 'Catalogue Apple Music, albums et années',
 };
 type FormeId = 'monologue' | 'taqtouqa' | 'qasida' | 'film' | 'khaliji' | 'rai' | 'ballade';
 type Ligne = [nom: PartName, titre: string, rythme: number, sec: Sec, mesures: number, note: string, relance?: 1];
@@ -217,10 +218,10 @@ const F =
   };
 const ok = F('oum', 'tarab', ['sahhab'], 'violon'),
   ah = F('halim', 'romance', ['amroussi', 'wiki'], 'org_cairo'),
-  kd = F('khaled', 'rai', ['credits'], 'org_rai'),
-  hj = F('jassmi', 'khaliji', ['fnanen'], 'violon'),
-  am = F('majid', 'khaliji', ['discogs'], 'violon'),
-  ai = F('idris', 'khaliji', ['idris'], 'oud');
+  kd = F('khaled', 'rai', ['credits', 'apple'], 'org_rai'),
+  hj = F('jassmi', 'khaliji', ['fnanen', 'apple'], 'violon'),
+  am = F('majid', 'khaliji', ['discogs', 'apple'], 'violon'),
+  ai = F('idris', 'khaliji', ['idris', 'apple'], 'oud');
 const BALIGH = 'Baligh Hamdi',
   WAHAB = 'Mohammed Abdel Wahab',
   SUNBATI = 'Riad el Sunbati',
@@ -287,7 +288,7 @@ export const FICHES: Fiche[] = [
   /* ---------- Khaled ---------- */
   kd('didi', 'Didi', 'دي دي', 'Khaled', 'Khaled', 'nahawand', 'scene_rai', 'rai', 100, { annee: 1992, cadre: 'Album Khaled' }),
   kd('el_arbi', 'El Arbi', 'العربي', '', '', 'bayati', 'scene_rai', 'rai', 104, { annee: 1992, cadre: 'Album Khaled', lead: 'accordeon' }),
-  kd('wahrane', 'Wahrane Wahrane', 'وهران وهران', 'Ahmed Wahby', 'Ahmed Wahby', 'kurd', 'rumba', 'ballade', 96, { annee: 1992, cadre: 'Album Khaled, couleur flamenca', lead: 'guitare' }),
+  kd('wahrane', 'Wahrane Wahrane', 'وهران وهران', 'Ahmed Wahby', 'Ahmed Wahby', 'kurd', 'rumba', 'ballade', 96, { annee: 1996, cadre: 'Album Sahra', lead: 'guitare' }),
   kd('nssi', 'N’ssi N’ssi', 'نسي نسي', 'Khaled', 'Khaled', 'nahawand', 'scene_rai', 'rai', 102, { annee: 1993, cadre: 'Album N’ssi N’ssi' }),
   kd('abdel_kader', 'Abdel Kader', 'عبد القادر', 'Traditionnel', 'Traditionnel', 'bayati', 'scene_rai', 'rai', 98, { annee: 1993, cadre: 'Album N’ssi N’ssi, puis 1, 2, 3 Soleils', lead: 'violon' }),
   kd('bakhta', 'Bakhta', 'بختة', 'Abdelkader el Khaldi', 'Blaoui Houari', 'nahawand', 'valse', 'ballade', 124, { annee: 1993, cadre: 'Album N’ssi N’ssi', doc: 'r', lead: 'accordeon' }),
@@ -302,29 +303,33 @@ export const FICHES: Fiche[] = [
   hj('jabal', 'El jabal', 'الجبل', 'Ali el Khawwar', 'Fahd el Nasser', 'rast', 'kh_dodek kh_ayyala', 'khaliji', 76, { annee: 2011 }),
   hj('bont_arid', 'Bel bont el arid', 'بالبنط العريض', QAMAR, 'Hussain Al Jassmi', 'bayati', 'eg_maqsum', 'film', 104, { annee: 2020, lead: 'org_cairo' }),
   hj('bahr_choq', 'Bahr el choq', 'بحر الشوق', '', '', 'bayati', 'khaliji_arabi khaliji_rumba', 'khaliji', 90, {}),
-  hj('wallah_yeswa', 'Wallah ma yeswa', 'والله ما يسوى', '', '', 'kurd', 'khaliji_rumba', 'ballade', 76, {}),
+  hj('ma_yeswa', 'Ma yeswa', 'ما يسوى', '', '', 'kurd', 'khaliji_rumba', 'ballade', 76, { annee: 2004 }),
+  hj('ahebbak', 'Ahebbak', 'أحبك', '', '', 'nahawand', 'khaliji_rumba', 'ballade', 74, { annee: 2017 }),
   /* ---------- Abdelmajid Abdallah ---------- */
-  am('raheeb', 'Raheeb', 'رهيب', 'Sami el Jamaan', 'Saleh el Chehri', 'bayati', 'khaliji_arabi kh_adani', 'khaliji', 92, { annee: 1996 }),
-  am('tayeb_galb', 'Ya tayeb el galb', 'يا طيب القلب', 'Salem el Khalidi', SAIF, 'kurd', 'khaliji_rumba', 'khaliji', 76, { annee: 1998 }),
+  am('raheeb', 'Raheeb', 'رهيب', 'Sami el Jamaan', 'Saleh el Chehri', 'bayati', 'khaliji_arabi kh_adani', 'khaliji', 92, { annee: 1995, cadre: 'Album Raheeb' }),
+  am('tayeb_galb', 'Ya tayeb el galb', 'يا طيب القلب', 'Salem el Khalidi', SAIF, 'kurd', 'khaliji_rumba', 'khaliji', 76, { annee: 1997, cadre: 'Album Tayeb el galb' }),
   am('ghali', 'Ghali', 'غالي', 'Salem el Khalidi', SAIF, 'nahawand', 'khaliji_rumba khaliji_arabi', 'khaliji', 78, { annee: 1999 }),
   am('mant_rayeg', 'Mant rayeg', 'مانت رايق', 'Assir el Chog', 'Abdelmajid Abdallah', 'bayati', 'kh_adani', 'khaliji', 98, { annee: 1997 }),
-  am('rouhi', 'Rouhi tehibbak', 'روحي تحبك', 'Mohamed el Qorni', SAIF, 'rast', 'khaliji_arabi', 'khaliji', 90, { annee: 1996 }),
-  am('taer_achjan', 'Taer el achjan', 'طائر الأشجان', 'Yahya Haddad', 'Khaled el Cheikh', 'hijaz', 'khaliji_rumba sawt', 'ballade', 72, { annee: 1987, lead: 'nay' }),
-  am('ahibbak_leih', 'Ahibbak leih', 'أحبك ليه', 'Mohamed el Qorni', 'Aseel Abou Bakr', 'rast', 'kh_charh', 'khaliji', 62, { annee: 1996 }),
-  am('abki', 'Abki ala ma jarali', 'أبكي على ما جرالي', '', 'Tareq Abdel Hakim', 'hijaz', 'kh_dana kh_adani', 'khaliji', 62, { annee: 1998, lead: 'oud' }),
+  am('rouhi', 'Rouhi tehibbak', 'روحي تحبك', 'Mohamed el Qorni', SAIF, 'rast', 'khaliji_arabi', 'khaliji', 90, { annee: 1997, cadre: 'Album Rouhi tehibbak' }),
+  am('taer_achjan', 'Taer el achjan', 'طائر الأشجان', 'Yahya Haddad', 'Khaled el Cheikh', 'hijaz', 'khaliji_rumba sawt', 'ballade', 72, { annee: 1988, cadre: 'Album An el awan', lead: 'nay' }),
+  am('ahibbak_leih', 'Ahibbak leih', 'أحبك ليه', 'Mohamed el Qorni', 'Aseel Abou Bakr', 'rast', 'kh_charh', 'khaliji', 62, { annee: 1995, cadre: 'Album Raheeb' }),
+  am('abki', 'Abki ala ma jarali', 'أبكي على ما جرالي', '', 'Tareq Abdel Hakim', 'hijaz', 'kh_dana kh_adani', 'khaliji', 62, { annee: 1997, cadre: 'Album Tayeb el galb', lead: 'oud' }),
   am('galbi', 'Galbi yesallem aleik', 'قلبي يسلم عليك', 'Sami el Jamaan', SAIF, 'nahawand', 'khaliji_rumba', 'khaliji', 76, { annee: 1999 }),
-  am('astaktharak', 'Astaktharak', 'أستكثرك', 'Khaled el Fayçal', 'Émir Abdelmajid', 'kurd', 'khaliji_rumba', 'ballade', 70, { annee: 1993 }),
+  am('astaktharak', 'Astaktharak', 'أستكثرك', 'Khaled el Fayçal', 'Émir Abdelmajid', 'kurd', 'khaliji_rumba', 'ballade', 70, { annee: 1994, cadre: 'Album La terhali' }),
   /* ---------- Abd Errab Idris ---------- */
   ai('leila_law', 'Leila law baqi leila', 'ليلة لو باقي ليلة', BADR, LUI, 'ajam', 'khaliji_rumba', 'ballade', 72, { tonic: 7, doc: 'm' }),
   ai('ya_zein', 'Ya zein hobbak', 'يا زين حبك', '', LUI, 'bayati', 'kh_adani khaliji_arabi', 'khaliji', 100, { annee: 2000 }),
-  ai('ana_ant', 'Ana ant', 'أنا أنت', '', LUI, 'nahawand', 'khaliji_rumba', 'khaliji', 76, { annee: 2001 }),
-  ai('hatha_omr', 'Hatha el omr', 'هذا العمر', '', LUI, 'kurd', 'khaliji_rumba', 'ballade', 72, { annee: 2008 }),
-  ai('asmar_helou', 'Asmar helou', 'أسمر حلو', '', LUI, 'rast', 'kh_charh', 'khaliji', 62, {}),
-  ai('mohtaj_laha', 'Mohtaj laha', 'محتاج لها', 'Badr Boursli', LUI, 'bayati', 'khaliji_rumba', 'ballade', 72, { cadre: 'Chantée par Mohammed Abdo' }),
+  ai('hobbak_gheir', 'Hobbak gheir', 'حبك غير', '', '', 'nahawand', 'khaliji_rumba', 'khaliji', 76, { annee: 2004, cadre: 'Album 2004' }),
+  ai('mawed_leila', 'Mawed el leila', 'موعد الليلة', '', '', 'bayati', 'khaliji_arabi', 'khaliji', 90, { annee: 2004, cadre: 'Album 2004' }),
+  ai('rahou', 'Rahou', 'راحوا', '', '', 'kurd', 'khaliji_rumba', 'ballade', 72, { annee: 2004, cadre: 'Album 2004' }),
+  ai('hazzak', 'Hazzak w nasibak', 'حظك ونصيبك', '', '', 'rast', 'kh_charh', 'khaliji', 62, { annee: 2004, cadre: 'Album 2004' }),
+  ai('ma_bqi', 'Ma bqi li chay', 'ما بقي لي شي', '', '', 'hijaz', 'khaliji_rumba', 'ballade', 74, { annee: 2004, cadre: 'Album 2004' }),
+  ai('mohtaj_laha', 'Mohtaj laha', 'محتاج لها', 'Badr Boursli', LUI, 'bayati', 'khaliji_rumba', 'ballade', 72, { annee: 1972, cadre: 'Chantée par Mohammed Abdo' }),
   ai('jitak_habibi', 'Jitak habibi', 'جيتك حبيبي', 'Youssef Nasser', LUI, 'rast', 'khaliji_arabi', 'khaliji', 90, { cadre: 'Chantée par Mohammed Abdo' }),
-  ai('kollek_nazar', 'Kollek nazar', 'كلك نظر', 'Badr Boursli', LUI, 'hijaz', 'khaliji_rumba', 'khaliji', 76, { cadre: 'Chantée par Mohammed Abdo' }),
+  ai('kollek_nazar', 'Kollek nazar', 'كلك نظر', 'Badr Boursli', LUI, 'hijaz', 'khaliji_rumba', 'khaliji', 76, { annee: 1986, cadre: 'Chantée par Mohammed Abdo' }),
+  ai('abaatidher', 'Abaatidher', 'أبعتذر', BADR, LUI, 'nahawand', 'khaliji_rumba', 'ballade', 72, { cadre: 'Chantée par Mohammed Abdo' }),
   ai('chakhbarak', 'Chakhbarak', 'شخبارك', 'Abdellatif el Bannay', LUI, 'kurd', 'khaliji_rumba', 'ballade', 74, { annee: 1998, cadre: 'Chantée par Abdelkarim Abdelkader' }),
-  ai('ahrajtni', 'Ahrajtni', 'أحرجتني', 'Mansour el Chadi', LUI, 'nahawand', 'khaliji_rumba', 'ballade', 72, { cadre: 'Chantée par Talal Maddah' }),
+  ai('ahrajtni', 'Ahrajtni', 'أحرجتني', 'Mansour el Chadi', LUI, 'nahawand', 'khaliji_rumba', 'ballade', 72, { annee: 1980, cadre: 'Chantée par Talal Maddah' }),
 ];
 export const ficheById = (id: string): Fiche | undefined => FICHES.find((f) => f.id === id);
 export const artisteById = (id: string): Artiste => ARTISTES.find((a) => a.id === id) ?? ARTISTES[0];

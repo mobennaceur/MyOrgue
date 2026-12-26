@@ -267,9 +267,10 @@ export function need(ids: string[]): void {
 }
 const styled = (k: string) => k.startsWith('tr:') || k === 'tempo' || k === 'meter',
   modal = (k: string) => /^(ct|dg)\d|^tonic$/.test(k),
-  flat = (m: Map<string, Cmd>, withMaqam = false) => [...m].filter(([k]) => styled(k) || (withMaqam && modal(k))).flatMap(([, c]) => c),
-  /** Réglages d'une case de morceau : ils partent avec le rythme, au premier temps, maqâm compris. */
-  slotSetup = (p: Panel, q: Slot) => flat(commands({ ...p, bpm: q.bpm, ...(q.maqam ? { maqam: q.maqam, tonic: q.tonic ?? p.tonic, custom: {} } : {}) }, q.s), !!q.maqam);
+  flat = (m: Map<string, Cmd>, withMaqam = false) => [...m].filter(([k]) => styled(k) || (withMaqam && modal(k))).flatMap(([, c]) => c);
+/** Réglages d'une case de morceau : ils partent avec le rythme, au premier temps, maqâm compris. */
+export const slotSetup = (p: Panel, q: Slot): number[] =>
+  flat(commands({ ...p, bpm: q.bpm, ...(q.maqam ? { maqam: q.maqam, tonic: q.tonic ?? p.tonic, custom: {} } : {}) }, q.s), !!q.maqam);
 /** Compare le panneau à ce que le moteur connaît déjà et envoie la différence. */
 export function push(p: Panel, s: Style): void {
   last = { p, s };

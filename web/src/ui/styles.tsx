@@ -4,7 +4,7 @@ import * as H from '../engine/host.ts';
 import { SECTIONS, compile, type Region, type Sec, type Style } from '../music/compile.ts';
 import { maqamById, tonicName } from '../music/maqam.ts';
 import { type Fiche, FICHES, artisteById } from '../music/repertoire.ts';
-import { baseId, GENRES, REGIONS, SOURCES, styleById, STYLES } from '../music/styles/index.ts';
+import { baseId, GENRES, REGIONS, SOURCES, STYLES } from '../music/styles/index.ts';
 import { clean, give } from '../state/files.ts';
 import { bounce, midiBlob, midiOf } from '../state/record.ts';
 import { uid } from '../state/db.ts';
@@ -15,7 +15,6 @@ import {
   favs,
   ficheEnCours,
   finEcoute,
-  findStyle,
   own,
   page,
   panel,
@@ -284,7 +283,7 @@ export function StylesPage() {
       <div class="tools">
         <label class="field grow">
           <span class="vh">Chercher un rythme</span>
-          <input type="search" placeholder="Chercher : fazzani, 7/8, dabké…" value={search.value} onInput={(e) => (search.value = e.currentTarget.value)} />
+          <input type="search" placeholder="Chercher" value={search.value} onInput={(e) => (search.value = e.currentTarget.value)} />
         </label>
         <Seg
           label="Écoute"
@@ -358,4 +357,3 @@ export function StylesPage() {
     </div>
   );
 }
-export { findStyle, styleById };
