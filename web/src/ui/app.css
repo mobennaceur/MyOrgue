@@ -2994,3 +2994,6 @@ a.btn {
     gap: 6px 12px;
   }
 }
+.fiche .rythme-nom {
+  padding-right: 14px;
+}
