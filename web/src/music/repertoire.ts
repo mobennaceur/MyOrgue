@@ -652,6 +652,8 @@ export const FICHES: Fiche[] = [
     releve: 'Kurd sur ré. Quatre mesures d’ouverture, puis le chant.',
   }),
   am('metghayer', 'Metghayer alay', 'متغير علي', 'Abdallah el Asmari', 'Saleh el Chehri', 'kurd', 'khaliji_rumba', 'ballade', 72, {
+    annee: 2000,
+    cadre: 'Album Inta el aziz',
     lead: 'piano',
     tonic: 4,
     doc: 'mp',
@@ -724,7 +726,11 @@ export const FICHES: Fiche[] = [
     cadre: 'Chantée par Abdelkarim Abdelkader',
     doc: 'mp',
   }),
-  ai('gharib', 'Gharib', 'غريب', '', LUI, 'ajam', 'khaliji_rumba', 'ballade', 72, { cadre: 'Chantée par Abdelkarim Abdelkader', doc: 'mp' }),
+  ai('gharib', 'Gharib', 'غريب', '', LUI, 'ajam', 'khaliji_rumba', 'ballade', 72, {
+    annee: 1986,
+    cadre: 'Chantée par Abdelkarim Abdelkader',
+    doc: 'mp',
+  }),
   ai('morni', 'Morni', 'مرني', '', LUI, 'kurd', 'khaliji_rumba', 'ballade', 74, { cadre: 'Chantée par Abdelkarim Abdelkader', doc: 'mp' }),
   ai('ya_haboub', 'Ya haboub', 'يا حبوب', '', '', 'rast', 'khaliji_rumba', 'khaliji', 80, { annee: 1988, cadre: 'Album Ya haboub' }),
   ai('rah_ezzein', 'Rah ezzein', 'راح الزين', '', '', 'bayati', 'kh_adani', 'khaliji', 92, { annee: 1989, cadre: 'Album Tabna wel taab raha' }),
