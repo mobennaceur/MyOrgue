@@ -103,7 +103,7 @@ export async function stopRec(): Promise<void> {
       blob: wav,
     });
     await refresh();
-    say('Prise enregistrée. Elle est dans Morceaux, onglet Prises.');
+    say('Prise enregistrée : elle est dans Plus, Enregistrements.');
   } catch (e) {
     say(String((e as Error).message), 6000);
   }
@@ -132,7 +132,7 @@ const NAMES = [
     'Piano',
     'Fond',
     'Main droite',
-    'Deuxième voix',
+    'Deuxième son',
     'Couche',
     'Main gauche',
   ],

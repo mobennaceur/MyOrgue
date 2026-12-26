@@ -1,4 +1,4 @@
-/* Page Morceaux : accompagnements prêts, fichiers importés, prises, projets. */
+/* Enregistrements, fichiers importés et projets ; ligne et plan d'un morceau. */
 import { signal } from '@preact/signals';
 import { useEffect, useState } from 'preact/hooks';
 import * as H from '../engine/host.ts';
@@ -410,7 +410,7 @@ function Projects() {
           Enregistrer
         </button>
       </form>
-      <p class="note">Un projet garde les voix, le rythme, le maqâm, les 32 mémoires, le mixage et vos rythmes.</p>
+      <p class="note">Un projet garde les sons, le rythme, le maqâm, les 32 mémoires, le mixage et vos rythmes.</p>
       <div class="chips">
         <Btn onClick={() => void choose('.json,application/json').then((f) => f[0] && importProject(f[0]))}>
           <Icon n="plus" /> Importer un projet

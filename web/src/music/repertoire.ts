@@ -319,6 +319,12 @@ export const FICHES: Fiche[] = [
   /* ---------- Abd Errab Idris ---------- */
   ai('leila_law', 'Leila law baqi leila', 'ليلة لو باقي ليلة', BADR, LUI, 'ajam', 'khaliji_rumba', 'ballade', 72, { tonic: 7, doc: 'm' }),
   ai('ya_zein', 'Ya zein hobbak', 'يا زين حبك', '', LUI, 'bayati', 'kh_adani khaliji_arabi', 'khaliji', 100, { annee: 2000 }),
+  ai('ya_haboub', 'Ya haboub', 'يا حبوب', '', '', 'rast', 'khaliji_rumba', 'khaliji', 80, { annee: 1988, cadre: 'Album Ya haboub' }),
+  ai('rah_ezzein', 'Rah ezzein', 'راح الزين', '', '', 'bayati', 'kh_adani', 'khaliji', 92, { annee: 1989, cadre: 'Album Tabna wel taab raha' }),
+  ai('hananik', 'Hananik', 'حنانيك', '', '', 'kurd', 'khaliji_rumba', 'ballade', 72, { annee: 1989, cadre: 'Album Tabna wel taab raha' }),
+  ai('ghali_idris', 'Ghali ghali', 'غالي غالي', '', '', 'hijaz', 'khaliji_rumba', 'khaliji', 78, { annee: 1989, cadre: 'Album Tabna wel taab raha' }),
+  ai('rih_sawahel', 'Rih essawahel', 'ريح السواحل', '', '', 'bayati', 'kh_charh', 'khaliji', 62, { annee: 1988, cadre: 'Album Ya haboub' }),
+  ai('motaeba', 'Motaeba', 'متعبة', '', '', 'nahawand', 'khaliji_rumba', 'ballade', 70, { annee: 2025 }),
   ai('hobbak_gheir', 'Hobbak gheir', 'حبك غير', '', '', 'nahawand', 'khaliji_rumba', 'khaliji', 76, { annee: 2004, cadre: 'Album 2004' }),
   ai('mawed_leila', 'Mawed el leila', 'موعد الليلة', '', '', 'bayati', 'khaliji_arabi', 'khaliji', 90, { annee: 2004, cadre: 'Album 2004' }),
   ai('rahou', 'Rahou', 'راحوا', '', '', 'kurd', 'khaliji_rumba', 'ballade', 72, { annee: 2004, cadre: 'Album 2004' }),

@@ -97,9 +97,23 @@ export async function open(browser, url, size = 'portrait', errors = [], init = 
   await p.goto(url);
   return p;
 }
-/** Le premier toucher ouvre le son ; il se fait ici sur l'écran central, qui ne joue rien. */
+/** Le premier toucher ouvre le son ; il se fait ici sur la rosace, qui ne joue rien. */
 export const power = async (p) => {
   await p.waitForFunction(() => window.__orgue?.son().pret, null, { timeout: 40000 });
-  await p.locator('.screen .dial').click();
+  await p.locator('.affiche .dial').click();
   await p.waitForFunction(() => window.__orgue.son().marche === 'on', null, { timeout: 20000 });
+};
+/** Retient dans la page la plus forte crête depuis la dernière remise à zéro. */
+export const ecoute = (p) =>
+  p.evaluate(() => {
+    window.__top = 0;
+    window.__v ??= setInterval(() => (window.__top = Math.max(window.__top, window.__orgue?.raw[11] ?? 0)), 4);
+  });
+/** Le rythme tourne et s'entend : rend la crête, ou 0 si rien ne vient à temps. */
+export const entend = async (p, ms = 6000) => {
+  await p.evaluate(() => (window.__top = 0));
+  await p
+    .waitForFunction(() => window.__orgue.raw[0] === 1 && !window.__orgue.son().attente && window.__top > 0.02, null, { timeout: ms, polling: 25 })
+    .catch(() => {});
+  return p.evaluate(() => (window.__orgue.raw[0] === 1 && window.__top > 0.02 ? window.__top : 0));
 };

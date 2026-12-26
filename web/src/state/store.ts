@@ -213,7 +213,7 @@ export function quitterMorceau(): void {
 export function go(sec: number): void {
   if (sec >= O.SEC_A && sec <= O.SEC_D && panel.peek().variation !== sec) panel.value = { ...panel.peek(), variation: sec };
   H.send([O.CMD_SECTION, sec]);
-  if (sec === O.SEC_INTRO && !H.playing.peek() && H.next.peek() !== O.SEC_INTRO) say('Intro prête : appuyez sur Départ.');
+  if (sec === O.SEC_INTRO && !H.playing.peek() && H.next.peek() !== O.SEC_INTRO) say('Intro prête : touchez Lecture.');
 }
 export const syncStart = (): void => {
   const on = !H.sync.peek();

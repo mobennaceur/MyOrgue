@@ -88,7 +88,7 @@ function Effects() {
         />
       ))}
       <p class="note wide">
-        Chaque voix a son propre envoi vers ces effets : ouvrez le réglage de la voix, ou la table de mixage pour l’accompagnement.
+        Chaque son a son propre envoi vers ces effets : ouvrez le réglage du son, ou le mixage pour l’accompagnement.
       </p>
     </div>
   );
@@ -120,7 +120,7 @@ function Memory() {
       <p class="note">
         {saving.value
           ? 'Choisissez la case où garder les réglages actuels.'
-          : 'Une mémoire rappelle les voix, le rythme, le tempo, le maqâm, les effets et le mixage.'}
+          : 'Une mémoire rappelle les sons, le rythme, le tempo, le maqâm, les effets et le mixage.'}
       </p>
       <div class="slots">
         {Array.from({ length: 8 }, (_, i) => {
@@ -219,7 +219,7 @@ export function Sheets() {
             <Icon n="edit" /> Régler ce son
           </Btn>
         )}
-        {kind === 'sound' && <Btn onClick={() => (sheet.value = 'voice:' + arg)}>Changer de voix</Btn>}
+        {kind === 'sound' && <Btn onClick={() => (sheet.value = 'voice:' + arg)}>Changer de son</Btn>}
         <Btn cls="icon-btn" label="Fermer" onClick={() => (sheet.value = '')}>
           <Icon n="close" />
         </Btn>

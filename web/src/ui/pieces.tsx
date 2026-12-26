@@ -126,7 +126,7 @@ export function PieceEditor({ id }: { id: string }) {
           </select>
         </label>
         <label class="field grow">
-          Voix
+          Son
           <select
             value={p.lead}
             onChange={(e) => {

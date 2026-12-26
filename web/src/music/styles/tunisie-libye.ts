@@ -567,6 +567,7 @@ export const LIBYE: Style[] = [
     bpm: [64, 110, 84],
     src: 'oreille',
     about: 'Le reggae chanté en Libye depuis les années 80 : contretemps d’orgue, basse ronde. Version d’auteur.',
+    base: 'D...T...D...T...',
     prog: { ...fete, bass: 'basse', lead: 'org_rotary', chords: 'org_rotary', piano: 'guitare', strings: 'cordes' },
     ots: ['org_rotary', 'violon', 'syn_oriental', 'accordeon'],
     maqam: 'kurd',

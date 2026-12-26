@@ -8,7 +8,7 @@ import type { PartId } from '../state/panel.ts';
 import { edit, favs, panel, pickVoice, prefs, say, setPart, setPrefs, sheet, style, toggleFav } from '../state/store.ts';
 import { Ar, Btn, cx, Icon, Seg, Slider, Stepper, Switch } from './bits.tsx';
 import { catchKey } from './keys.tsx';
-export const PART_NAMES: Record<PartId, string> = { main: 'Voix principale', dual: 'Deuxième voix', layer: 'Troisième voix', left: 'Main gauche' };
+export const PART_NAMES: Record<PartId, string> = { main: 'Son principal', dual: 'Deuxième son', layer: 'Troisième son', left: 'Main gauche' };
 const oct = (n: number) => (n > 0 ? '+' : '') + n,
   pct = (v: number) => Math.round(v * 100) + ' %';
 function PartRow({ k }: { k: PartId }) {
@@ -37,7 +37,7 @@ export function KeyboardPage() {
     sp = p.split;
   return (
     <div class="page">
-      <h2>Voix superposées</h2>
+      <h2>Sons superposés</h2>
       {(['main', 'dual', 'layer', 'left'] as PartId[]).map((k) => (
         <PartRow k={k} key={k} />
       ))}
@@ -116,7 +116,7 @@ export function KeyboardPage() {
             q.splitOn = v;
           })
         }
-        hint="Une voix à gauche, une autre à droite, même sans accompagnement."
+        hint="Un son à gauche, un autre à droite, même sans accompagnement."
       >
         Partage permanent
       </Switch>
@@ -313,7 +313,7 @@ export function SoundEditor({ k }: { k: PartId }) {
       <Slider label="Médiums" value={q.mid} min={-12} max={12} step={0.5} set={(x) => set({ mid: x })} show={db} reset={0} />
       <Slider label="Aigus" value={q.high} min={-12} max={12} step={0.5} set={(x) => set({ high: x })} show={db} reset={0} />
       <Stepper label="Octave" value={oct(q.oct)} down={() => set({ oct: Math.max(-3, q.oct - 1) })} up={() => set({ oct: Math.min(3, q.oct + 1) })} />
-      <Switch on={q.scale} set={(x) => set({ scale: x })} hint="Coupé, cette voix reste au tempérament égal.">
+      <Switch on={q.scale} set={(x) => set({ scale: x })} hint="Coupé, ce son reste au tempérament égal.">
         Suivre les quarts de ton
       </Switch>
       <Btn onClick={() => pickVoice(k, q.v)}>Revenir au son d’origine</Btn>

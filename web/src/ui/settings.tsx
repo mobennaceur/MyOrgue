@@ -15,7 +15,7 @@ import { restore } from '../state/panel.ts';
 import { scales } from './maqam.tsx';
 import { Btn, Icon, Seg, Slider, Switch } from './bits.tsx';
 import { installing } from './install.tsx';
-export const VERSION = '1.1.0';
+export const VERSION = '2.0.0';
 const saving = signal(false);
 /** Range toutes les banques de sons dans l'appareil pour jouer sans connexion. */
 async function offline() {
@@ -39,7 +39,7 @@ async function hearing() {
     H.power.peek() !== 'on'
       ? 'L’iPhone n’a pas ouvert sa sortie audio. Touchez « Redémarrer le moteur audio », puis recommencez.'
       : dB < -55
-        ? 'Le moteur tourne mais la note est muette. Vérifiez le volume et la voix dans Mixage.'
+        ? 'Le moteur tourne mais la note est muette. Vérifiez le volume et le son dans Mixage.'
         : `La note est sortie de MyOrgue à ${String(dB).replace('-', '−')} dB. Si vous ne l’avez pas entendue, montez le volume de l’iPhone et regardez si un casque ou une enceinte Bluetooth est connecté.`;
 }
 const webMidi = signal<string[] | null>(null);
