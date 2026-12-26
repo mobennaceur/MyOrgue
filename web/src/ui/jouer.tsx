@@ -128,7 +128,7 @@ function Affiche() {
               {p.ar && <Ar>{p.ar}</Ar>}
             </button>
             <span class="affiche-ligne">
-              {on && part ? `${part.titre ?? part.name}, mesure ${w!.k + 1} sur ${w!.n}` : p.artist}
+              {on && part ? `${part.titre ?? part.name}, mesure ${w!.k + 1} sur ${w!.n}. ${s.fr}` : p.artist}
               {e && <em class={e.k}>{e.t}</em>}
             </span>
           </>
@@ -282,7 +282,24 @@ export function JouerPage() {
     <div class="jouer">
       <Affiche />
       <div class="trois">
-        <Choix nom="Rythme" valeur={s.fr} ar={s.ar} avant={() => voisin(-1)} apres={() => voisin(1)} ouvrir={() => (sheet.value = 'rythme')} />
+        {/* une chanson ouverte apporte ses rythmes : on la ferme pour en choisir un autre */}
+        {piece.value ? (
+          <div class="choix morceau" role="group" aria-label="Morceau ouvert">
+            <button
+              type="button"
+              class="choix-c"
+              onClick={() => (piece.peek()?.fiche ? (sheet.value = 'fiche:' + piece.peek()!.fiche) : (page.value = 'repertoire'))}
+            >
+              <b>{piece.value.title}</b>
+              {piece.value.ar && <Ar>{piece.value.ar}</Ar>}
+            </button>
+            <Btn cls="choix-f" label="Fermer le morceau" onClick={quitterMorceau}>
+              <Icon n="close" />
+            </Btn>
+          </div>
+        ) : (
+          <Choix nom="Rythme" valeur={s.fr} ar={s.ar} avant={() => voisin(-1)} apres={() => voisin(1)} ouvrir={() => (sheet.value = 'rythme')} />
+        )}
         <Choix nom="Son" valeur={v.fr} ar={v.ar} avant={() => sonVoisin(-1)} apres={() => sonVoisin(1)} ouvrir={() => (sheet.value = 'voice:main')} />
         <Choix
           nom="Maqâm"

@@ -2966,3 +2966,31 @@ a.btn {
     padding-right: max(24px, calc((100% - 900px) / 2));
   }
 }
+@media (max-height: 640px) and (orientation: portrait) {
+  .avec-morceau .frappes {
+    display: none;
+  }
+}
+/* téléphone couché : l'afficheur est masqué, le morceau ouvert garde son titre et sa fermeture */
+.morceau {
+  display: none;
+  grid-template-columns: minmax(0, 1fr) 50px;
+  padding-left: 16px;
+}
+@media (orientation: landscape) and (max-height: 540px) {
+  .morceau {
+    display: grid;
+  }
+}
+@media (max-height: 640px) and (orientation: portrait) {
+  .avec-morceau ~ .trois .choix-f,
+  .avec-morceau ~ .tempo .stepper .pad {
+    min-height: 38px;
+  }
+  .avec-morceau ~ .transport .pad {
+    min-height: 44px;
+  }
+  .avec-morceau {
+    gap: 6px 12px;
+  }
+}
