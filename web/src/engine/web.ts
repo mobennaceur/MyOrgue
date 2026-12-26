@@ -79,6 +79,9 @@ export class WebLink implements Link {
     loud();
     if (c.state !== 'running') c.resume().catch(() => {});
   }
+  rest() {
+    void this.ctx?.suspend().catch(() => {});
+  }
   async open() {
     const ctx = this.ctx!,
       [bytes] = await Promise.all([fetchAsset('orgue.wasm'), ctx.audioWorklet.addModule(assets('worklet.js'))]);

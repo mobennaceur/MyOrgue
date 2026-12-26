@@ -27,10 +27,11 @@ const [dist, out, old] = process.argv.slice(2),
   const send = (k, x) => fetch('_rapport', { method: 'POST', body: JSON.stringify({ page: '${name}', k, at: Date.now(), ...x }) }).catch(() => {}), AC = window.AudioContext, all = [];
   window.AudioContext = class extends AC { constructor(o) { super(o); all.push(this); } };
   for (const g of ['pointerdown', 'pointerup', 'touchend', 'click']) addEventListener(g, (e) => send('geste', { g, actif: navigator.userActivation?.isActive }), { capture: true, passive: true });
-  addEventListener('error', (e) => send('erreur', { m: String(e.message) })); addEventListener('unhandledrejection', (e) => send('erreur', { m: String(e.reason?.message ?? e.reason) }));
+  addEventListener('error', (e) => send('erreur', { m: [e.message, e.filename, e.lineno, e.error?.stack?.slice(0, 300)].join(' ') })); addEventListener('unhandledrejection', (e) => send('erreur', { m: String(e.reason?.message ?? e.reason) }));
   let top = 0; setInterval(() => (top = Math.max(top, window.__orgue?.raw[11] ?? 0)), 12);
+  const mesure = (v) => { const d = document.createElement('div'); d.style.cssText = 'position:fixed;visibility:hidden;width:0;height:' + v; document.documentElement.append(d); const h = d.offsetHeight; d.remove(); return h; };
   setInterval(async () => { const o = window.__orgue, c = all.at(-1), n = {}; try { for (const k of await caches.keys()) n[k.replace(/-[0-9a-f]+$/, '')] = (await (await caches.open(k)).keys()).length; } catch {}
-    send('etat', { crete: +top.toFixed(4), joue: o?.raw[0], son: o?.son?.(), ctx: c && [c.state, +c.currentTime.toFixed(2), c.sampleRate], reglage: navigator.audioSession?.type, seul: navigator.standalone, taille: [innerWidth, innerHeight, screen.width, screen.height], message: document.querySelector('.power, .toast')?.innerText, vue: document.visibilityState, gardes: n }); top = 0; }, 400);
+    send('etat', { crete: +top.toFixed(4), joue: o?.raw[0], son: o?.son?.(), ctx: c && [c.state, +c.currentTime.toFixed(2), c.sampleRate], reglage: navigator.audioSession?.type, seul: navigator.standalone, taille: [innerWidth, innerHeight, screen.width, screen.height], unites: document.body && ['100%', '100vh', '100svh', '100lvh', '100dvh', 'env(safe-area-inset-top)', 'env(safe-area-inset-bottom)'].map(mesure), message: document.querySelector('.power, .toast')?.innerText, vue: document.visibilityState, gardes: n }); top = 0; }, 400);
 })()</script>`;
 writeFileSync(out, '');
 function site(port, root, name, { base = '/', head = {} } = {}) {

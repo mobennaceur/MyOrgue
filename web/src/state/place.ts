@@ -3,9 +3,9 @@ import { effect, signal } from '@preact/signals';
 import * as H from '../engine/host.ts';
 import { ask, isApp } from '../engine/ios.ts';
 import * as O from '../engine/ops.ts';
-import { onIOS } from '../engine/web.ts';
+import { onIOS, shield } from '../engine/web.ts';
 import { recording } from './record.ts';
-import { say } from './store.ts';
+import { piece, playStop, say, style } from './store.ts';
 /** Page montrée dans une autre, comme l'aperçu. */
 export const framed = (() => {
   try {
@@ -53,19 +53,52 @@ export async function keepSounds(): Promise<boolean> {
   r.active.postMessage('sons');
   return true;
 }
-export function settle(): void {
-  effect(() => void awake(H.playing.value || H.songOn.value || H.audioOn.value || recording.value));
+// ----- écran verrouillé -----
+/** Depuis iOS 18.4, un site réglé comme lecteur de musique continue écran verrouillé ; l'écran de verrouillage lance et arrête l'accompagnement. */
+function behind(): void {
+  const m = navigator.mediaSession;
+  if (m && !isApp() && !framed) {
+    effect(() => {
+      const on = H.playing.value || H.songOn.value || H.audioOn.value;
+      m.metadata = new MediaMetadata({
+        title: piece.value?.title ?? style.value.fr,
+        artist: 'MyOrgue',
+        artwork: [{ src: new URL('icons/icon-512.png', document.baseURI).href, sizes: '512x512', type: 'image/png' }],
+      });
+      m.playbackState = on ? 'playing' : 'paused';
+    });
+    m.setActionHandler('play', () => {
+      if (!H.playing.peek()) playStop();
+      void H.start();
+    });
+    m.setActionHandler('pause', () => {
+      H.send([O.CMD_STOP], [O.CMD_SONG_STOP], [O.CMD_AUDIO_STOP]);
+    });
+  }
+  let was = false;
+  const cut = () => {
+    H.send([O.CMD_STOP]);
+    say('Le rythme est arrêté : iOS a coupé le son hors de l’écran.', 5000);
+  };
   document.addEventListener('visibilitychange', () => {
-    if (!document.hidden) {
-      if (want) void awake(true);
+    if (document.hidden) {
+      was = H.playing.peek();
+      // dans une page encadrée le son est toujours coupé : on arrête avant, sinon le rythme repartirait tout seul au retour
+      if (was && onIOS && !isApp() && shield() !== 'réglage') cut();
+      // plus rien ne joue : la sortie se ferme, pour la batterie et pour les autres lecteurs. Elle se rouvre au retour
+      setTimeout(() => {
+        if (document.hidden && onIOS && !busy()) H.link?.rest?.();
+      }, 2500);
       return;
     }
-    // iOS coupe une page dès qu'elle quitte l'écran : le rythme s'arrête, plutôt que de repartir tout seul au retour
-    if (onIOS && !isApp() && H.playing.peek()) {
-      H.send([O.CMD_STOP]);
-      say('Le rythme s’est arrêté : iOS coupe le son d’une page qui quitte l’écran.', 5000);
-    }
+    if (want) void awake(true);
+    if (was && !isApp() && H.power.peek() === 'asleep') cut();
   });
+}
+const busy = () => H.playing.value || H.songOn.value || H.audioOn.value || recording.value;
+export function settle(): void {
+  effect(() => void awake(busy()));
+  behind();
   if (!worker) return;
   if (worker.controller) worker.addEventListener('controllerchange', () => (newer.value = true));
   worker.addEventListener('message', (e) => {

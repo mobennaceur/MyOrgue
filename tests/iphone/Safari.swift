@@ -18,7 +18,12 @@ final class Safari: XCTestCase {
     let k = keys(app); guard k.waitForExistence(timeout: 60), let f = (try? k.snapshot())?.frame, f.width > 1 else { return false }
     app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: f.minX + f.width * x, dy: f.minY + f.height * 0.86)).tap(); return true
   }
-  func press(_ app: XCUIApplication, _ name: String, _ seconds: Double = 20) -> Bool { let b = app.webViews.buttons[name].firstMatch; guard b.waitForExistence(timeout: seconds) else { return false }; b.tap(); return true }
+  /// Un bouton à deux états n'est pas un « button » pour iOS : il est cherché par son nom, quel que soit son genre.
+  func press(_ app: XCUIApplication, _ name: String, _ seconds: Double = 15) -> Bool {
+    let b = app.webViews.descendants(matching: .any).matching(NSPredicate(format: "label == %@ AND elementType != %d", name, XCUIElement.ElementType.staticText.rawValue)).firstMatch
+    guard b.waitForExistence(timeout: seconds), let f = (try? b.snapshot())?.frame, f.width > 1 else { return false }
+    app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: f.midX, dy: f.midY)).tap(); return true
+  }
   func open(_ url: String) { safari.launch(); safari.open(URL(string: url)!); rest(2); if let x = find(safari, ["xmark.circle.fill"], 2) { x.tap() } }
   func find(_ app: XCUIApplication, _ names: [String], _ seconds: Double) -> XCUIElement? {
     var got: XCUIElement?
@@ -44,8 +49,10 @@ final class Safari: XCTestCase {
     print("ORGUE-MOTS \(words.joined(separator: " | "))"); guard words.count >= 3, let add = follow(words) else { XCTFail("les étapes ne mènent pas au bout"); return }
     add.tap(); rest(5); shot("icone"); guard icon() else { XCTFail("pas d'icône sur l'écran d'accueil"); return }
     XCTAssertTrue(keys(web).waitForExistence(timeout: 60), "la version installée ne s'ouvre pas"); rest(4); shot("installee"); step("installee-attente"); rest(1.2)
-    step("installee-touche"); XCTAssertTrue(play(web)); rest(2.5); step("installee-rythme"); XCTAssertTrue(press(web, "Départ")); rest(3); shot("installee-joue"); step("installee-dehors"); XCUIDevice.shared.press(.home); rest(4)
-    web.activate(); rest(2); step("installee-retour"); XCTAssertTrue(play(web, 0.75)); rest(2.5); step("installee-fin"); shot("installee-retour"); rest(8)
+    step("installee-touche"); XCTAssertTrue(play(web)); rest(2.5); step("installee-rythme"); XCTAssertTrue(press(web, "Départ")); rest(3); shot("installee-joue"); step("sortie"); XCUIDevice.shared.press(.home); rest(2); step("installee-dehors"); rest(4)
+    // l'accompagnement continue-t-il écran verrouillé ?
+    let lock = NSSelectorFromString("pressLockButton"); if XCUIDevice.shared.responds(to: lock) { step("bascule"); XCUIDevice.shared.perform(lock); rest(2); step("installee-verrouillee"); rest(5); step("bascule"); XCUIDevice.shared.perform(lock); rest(2); shot("verrouille"); XCUIDevice.shared.press(.home); rest(1); home.swipeUp(); rest(2) }
+    web.activate(); rest(2); step("installee-arret"); XCTAssertTrue(press(web, "Arrêt")); rest(2); step("installee-retour"); XCTAssertTrue(play(web, 0.75)); rest(2.5); step("installee-fin"); shot("installee-retour"); rest(3)
     web.terminate(); FileManager.default.createFile(atPath: "/tmp/orgue-coupe", contents: Data()); rest(1); XCTAssertTrue(icon()); XCTAssertTrue(keys(web).waitForExistence(timeout: 60), "sans réseau, l'application ne s'ouvre pas"); rest(3)
     step("coupee-touche"); XCTAssertTrue(play(web)); rest(2.5); step("coupee-rythme"); XCTAssertTrue(press(web, "Départ")); rest(3); step("fin"); shot("sans-reseau"); try? FileManager.default.removeItem(atPath: "/tmp/orgue-coupe")
   }

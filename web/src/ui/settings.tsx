@@ -357,7 +357,7 @@ export function SettingsPage() {
       <ul class="plain">
         <li>Les instruments modélisés n’ont pas la richesse d’un enregistrement : une banque SoundFont d’oud ou de qanun peut les remplacer.</li>
         <li>Les rythmes marqués « à valider à l’oreille » sont des versions d’auteur, faute de notation publiée.</li>
-        {!isApp() && <li>Sur iPhone, Safari coupe le son quand l’écran se verrouille ou que l’application passe à l’arrière-plan.</li>}
+        {!isApp() && <li>Écran verrouillé, l’accompagnement continue à partir d’iOS 18.4. Avant cette version, iOS coupe le son.</li>}
         <li>
           L’export MIDI porte les quarts de ton par la molette de hauteur : deux notes tenues ensemble sur un même canal partagent le même écart.
         </li>

@@ -13,17 +13,18 @@ def span(name, page):
 def seen(name, page):
     L = [r for r in span(name, page) if r['k'] == 'etat']; G = [r for r in span(name, page) if r['k'] == 'geste']
     last = L[-1] if L else {}; return max([r['crete'] for r in L] or [0]), last, G
-for name, page, what in (('avant-touche', 'avant', None), ('cadre-attente', 'cadre', 'attente'), ('cadre-touche', 'cadre', 'son'), ('cadre-rythme', 'cadre', 'rythme'), ('installee-attente', 'seule', 'attente'), ('installee-touche', 'seule', 'son'), ('installee-rythme', 'seule', 'rythme'), ('installee-dehors', 'seule', None), ('installee-retour', 'seule', 'son'), ('coupee-touche', 'seule', 'son'), ('coupee-rythme', 'seule', 'rythme')):
+STEPS = (('avant-touche', 'avant', None), ('cadre-attente', 'cadre', 'attente'), ('cadre-touche', 'cadre', 'son'), ('cadre-rythme', 'cadre', 'rythme'), ('installee-attente', 'seule', 'attente'), ('installee-touche', 'seule', 'son'), ('installee-rythme', 'seule', 'rythme'), ('installee-dehors', 'seule', 'rythme'), ('installee-verrouillee', 'seule', 'rythme'), ('installee-arret', 'seule', None), ('installee-retour', 'seule', 'son'), ('coupee-touche', 'seule', 'son'), ('coupee-rythme', 'seule', 'rythme'))
+for name, page, what in STEPS:
     if not any(n == name for _, n in S): continue
-    top, last, G = seen(name, page); info = f"crête {top:.3f}, sortie {last.get('ctx')}, réglage {last.get('reglage')}, {json.dumps(last.get('son'), ensure_ascii=False)}, gestes {[(g['g'], g.get('actif')) for g in G][:5]}"
+    top, last, G = seen(name, page); info = f"crête {top:.3f}, joue {last.get('joue')}, vue {last.get('vue')}, sortie {last.get('ctx')}, réglage {last.get('reglage')}, {json.dumps(last.get('son'), ensure_ascii=False)}, gestes {[(g['g'], g.get('actif')) for g in G][:4]}"
     if what is None: print('     ' + name, info, last.get('message') or '')
     elif what == 'attente': ok(name + ' : prêt avant tout toucher', bool((last.get('son') or {}).get('pret')), info)
     elif what == 'son': ok(name + ' : la note sort', top > .03 and (last.get('ctx') or [''])[0] == 'running', info)
     else: ok(name + ' : le rythme joue', top > .03 and last.get('joue') == 1, info)
-E = [(r['page'], r['m']) for r in R if r['k'] == 'erreur']; ok('aucune erreur dans la page', not [e for e in E if e[0] != 'avant'], E[:5])
+E = [(r['page'], next((n for t, n in reversed(S) if t <= r['at']), 'début'), r['m']) for r in R if r['k'] == 'erreur']; ok('aucune erreur dans la page', not [e for e in E if e[0] != 'avant'], E[:5])
 L = [r for r in R if r['k'] == 'etat' and r['page'] == 'seule' and r.get('seul')]
-if L: ok('version installée en plein écran', L[-1]['taille'][1] == L[-1]['taille'][3], L[-1]['taille']); ok('tous les sons gardés', (L[-1].get('gardes') or {}).get('myorgue-sons') == 22, L[-1].get('gardes'))
+if L: ok('version installée en plein écran', L[-1]['taille'][1] == L[-1]['taille'][3], (L[-1]['taille'], L[-1].get('unites'))); ok('tous les sons gardés', (L[-1].get('gardes') or {}).get('myorgue-sons') == 22, L[-1].get('gardes'))
 print('\ncatégories posées par iOS :')
 for l in open(cat, errors='replace'):
     if re.search(r'setting category|setCategory', l) and 'previous' in l or 'AudioSessionIOS::setCategory' in l: print('  ' + re.sub(r'\s+', ' ', l)[:260])
-print(S); sys.exit(1 if bad else 0)
+sys.exit(1 if bad else 0)

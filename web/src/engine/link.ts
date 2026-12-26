@@ -24,6 +24,8 @@ export interface Link {
   unlock?(): void;
   /** Vrai quand le son sort pour de bon. */
   wake(): Promise<boolean>;
+  /** Ferme la sortie sans rien perdre, quand plus rien ne joue hors de l'écran. */
+  rest?(): void;
   /** La sortie se dit ouverte mais son horloge est arrêtée : il en faut une neuve. */
   stuck?: boolean;
   cmds(flat: number[]): void;

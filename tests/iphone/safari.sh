@@ -7,12 +7,12 @@ ID=${SIM_ID:-$(xcrun simctl list devices available -j | python3 -c "
 import json,sys,re
 d=json.load(sys.stdin)['devices']; l=[(tuple(map(int,re.findall(r'\d+',k.split('iOS-')[-1]))),x['name'],x['udid']) for k,v in d.items() if 'iOS' in k for x in v if x['name'].startswith('iPhone')]
 l.sort(key=lambda t:(t[0],'Pro' in t[1] and 'Max' not in t[1],t[1])); print(l[-1][2]); print(l[-1][:2],file=sys.stderr)")}
-# La langue se règle avant le premier démarrage, pour ne pas démarrer deux fois.
-P="$HOME/Library/Developer/CoreSimulator/Devices/$ID/data/Library/Preferences"; mkdir -p "$P"
-defaults write "$P/.GlobalPreferences.plist" AppleLanguages -array fr-FR; defaults write "$P/.GlobalPreferences.plist" AppleLocale -string fr_FR
-node "$HERE/serveur.mjs" "$2" "$OUT/rapport.jsonl" $3 & SERVER=$!; trap 'kill $SERVER $LOG 2>/dev/null' EXIT
+node "$HERE/serveur.mjs" "$2" "$OUT/rapport.jsonl" $3 > "$OUT/serveur.log" 2>&1 & SERVER=$!; trap 'kill $SERVER $LOG 2>/dev/null' EXIT
 xcrun simctl boot "$ID" 2>/dev/null; xcodebuild build-for-testing -project "$HERE/Safari.xcodeproj" -scheme EssaiSafari -destination "id=$ID" -derivedDataPath "$1/safari-dd" CODE_SIGN_IDENTITY=- > "$OUT/construction.log" 2>&1 || { grep -E "error:" "$OUT/construction.log" | sort -u | head -20; exit 1; }
 xcrun simctl bootstatus "$ID" -b | tail -1
+# Téléphone en français : les mots de la page d'installation doivent être ceux de ses menus.
+xcrun simctl spawn "$ID" defaults write -g AppleLanguages -array fr-FR; xcrun simctl spawn "$ID" defaults write -g AppleLocale -string fr_FR
+xcrun simctl shutdown "$ID"; xcrun simctl boot "$ID"; xcrun simctl bootstatus "$ID" -b | tail -1
 xcrun simctl spawn "$ID" log stream --level debug --style compact --predicate '(subsystem == "com.apple.WebKit" AND eventMessage CONTAINS "ategory") OR (subsystem CONTAINS "coreaudio" AND eventMessage CONTAINS "setCategory")' > "$OUT/categories.log" 2>/dev/null & LOG=$!
 ONLY=(); [ -z "$3" ] && ONLY=(-skip-testing:EssaiSafari/Safari/testAvant)
 xcodebuild test-without-building -project "$HERE/Safari.xcodeproj" -scheme EssaiSafari -destination "id=$ID" -derivedDataPath "$1/safari-dd" -resultBundlePath "$OUT/essai.xcresult" "${ONLY[@]}" > "$OUT/journal.log" 2>&1; rc=$?
