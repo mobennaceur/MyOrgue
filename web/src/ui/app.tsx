@@ -4,11 +4,14 @@ import { useEffect } from 'preact/hooks';
 import * as H from '../engine/host.ts';
 import { isApp } from '../engine/ios.ts';
 import * as O from '../engine/ops.ts';
+import { shield } from '../engine/web.ts';
 import { essai } from '../state/essai.ts';
 import { voice } from '../music/voices.ts';
 import { refresh } from '../state/record.ts';
-import { boot, cents, edit, page, type Page, panel, prefs, ready, say, setPrefs, sheet, toast } from '../state/store.ts';
-import { Ar, cx, Icon, Pad } from './bits.tsx';
+import { alone, newer, settle } from '../state/place.ts';
+import { boot, cents, edit, page, type Page, panel, prefs, say, setPrefs, sheet, toast } from '../state/store.ts';
+import { cx, Icon, Pad } from './bits.tsx';
+import { Install, installing } from './install.tsx';
 import { Keys, MiniMap, Quarters, screenW, Stick } from './keys.tsx';
 import { MainPage } from './main.tsx';
 import { KeyboardPage } from './voices.tsx';
@@ -41,34 +44,6 @@ const VIEW = {
   mixer: MixerPage,
   settings: SettingsPage,
 };
-export const sustain = { on: false };
-function PowerOn() {
-  const s = H.power.value;
-  if (s === 'on') return null;
-  const again = s === 'asleep';
-  return (
-    <div class="power" role="dialog" aria-label="Mise en marche">
-      <div class="power-in">
-        <Ar cls="power-ar">أورغي</Ar>
-        <h1>MyOrgue</h1>
-        <p>
-          {again
-            ? 'iOS a mis le son en pause. Touchez pour reprendre, vos réglages sont intacts.'
-            : 'Clavier arrangeur oriental, 61 touches, quarts de ton et rythmes arabes.'}
-        </p>
-        <button type="button" class="power-btn" disabled={s === 'starting' || !ready.value} onClick={() => void H.start()}>
-          {s === 'starting' ? 'Mise en marche…' : again ? 'Reprendre' : 'Allumer'}
-        </button>
-        {H.problem.value && (
-          <p class="err" role="alert">
-            {H.problem.value}
-          </p>
-        )}
-        <p class="quiet">Montez le volume. Si rien ne sort, vérifiez le bouton Silence de l’iPhone.</p>
-      </div>
-    </div>
-  );
-}
 function Dock() {
   const p = panel.value,
     pr = prefs.value;
@@ -129,7 +104,9 @@ function App() {
     void boot()
       .then(() => refresh())
       .then(() => {
-        if (!isApp()) return;
+        settle();
+        // l'application native a le droit de jouer tout de suite ; dans Safari, tout est prêt et le premier toucher ouvre le son
+        if (!isApp()) return void H.prepare().catch(() => {});
         const t = location.search.includes('essai');
         void H.start().then(() => {
           if (t) void essai();
@@ -200,13 +177,13 @@ function App() {
         </button>
       )}
       {dock && <Dock />}
-      <PowerOn />
+      {installing.value && <Install />}
       {toast.value && (
         <div class="toast" role="status">
           {toast.value}
         </div>
       )}
-      {H.power.value === 'on' && H.problem.value && (
+      {H.problem.value ? (
         <div class="toast bad" role="alert">
           <span>{H.problem.value}</span>
           <button
@@ -219,6 +196,15 @@ function App() {
             Réessayer
           </button>
         </div>
+      ) : (
+        newer.value && (
+          <div class="toast news" role="status">
+            <span>Une nouvelle version de MyOrgue est prête.</span>
+            <button type="button" onClick={() => location.reload()}>
+              L’ouvrir
+            </button>
+          </div>
+        )
       )}
     </div>
   );
@@ -227,7 +213,7 @@ addEventListener('keydown', (e) => {
   const t = e.target as HTMLElement;
   if (e.repeat || e.metaKey || e.ctrlKey || e.altKey || /INPUT|TEXTAREA|SELECT/.test(t.tagName)) return;
   const k = 'qzsedftgyhujkolpm'.indexOf(e.key.toLowerCase());
-  if (k >= 0 && H.power.peek() === 'on') {
+  if (k >= 0) {
     pressed.set(e.key.toLowerCase(), 60 + k);
     H.keyDown(60 + k, 0.8);
   }
@@ -240,8 +226,23 @@ addEventListener('keyup', (e) => {
     H.keyUp(n);
   }
 });
-if ('serviceWorker' in navigator && !isApp()) navigator.serviceWorker.register('sw.js').catch(() => {}); // refusé dans un aperçu : l'application marche quand même, avec Internet
+if (alone()) document.documentElement.dataset.alone = '';
+// iOS n'ouvre la sortie audio que dans un toucher : chacun d'eux passe donc d'abord par le moteur
+for (const g of ['pointerup', 'touchend', 'mousedown', 'click', 'keydown']) addEventListener(g, H.touch, { capture: true, passive: true });
 for (const g of ['gesturestart', 'gesturechange', 'dblclick']) document.addEventListener(g, (e) => e.preventDefault(), { passive: false });
 /** Lecture seule, pour les essais automatiques. */
-(window as any).__orgue = { raw: H.raw, panel: () => panel.peek(), cents: () => cents.peek() };
+(window as any).__orgue = {
+  raw: H.raw,
+  panel: () => panel.peek(),
+  cents: () => cents.peek(),
+  son: () => ({
+    pret: H.primed() && !H.loading.peek().length,
+    marche: H.power.peek(),
+    attente: H.loading.peek().length,
+    probleme: H.problem.peek(),
+    horloge: (H.link as any)?.ctx?.currentTime ?? 0,
+    etat: (H.link as any)?.ctx?.state,
+    silence: shield(),
+  }),
+};
 render(<App />, document.getElementById('app')!);

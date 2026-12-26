@@ -60,6 +60,19 @@ body {
   background: var(--nuit);
   overscroll-behavior: none;
 }
+/* Deux touchers rapides ou deux doigts écartés agrandiraient la page sur iPhone. La règle doit être répétée sur chaque zone qui défile. */
+html,
+body,
+.view,
+.main,
+.sheet-in,
+.chips.scroll,
+.seg,
+.strips,
+.grid-scroll,
+.install {
+  touch-action: pan-x pan-y;
+}
 body {
   font: 400 15px/1.45 var(--texte);
   color: var(--nacre);
@@ -1903,50 +1916,124 @@ div.wide > * + * {
   max-width: 68ch;
 }
 
-/* ---- mise en marche, messages ---- */
-.power {
+/* ---- installation depuis Safari ---- */
+.install {
   position: fixed;
   inset: 0;
   z-index: 20;
-  background: var(--nuit) radial-gradient(circle at 50% 38%, #1d4650 0, var(--nuit) 62%);
+  overflow-y: auto;
+  background: var(--nuit) radial-gradient(circle at 50% 0, #1d4650 0, var(--nuit) 58%);
   display: grid;
-  place-items: center;
-  padding: 24px;
-  text-align: center;
+  align-items: center;
+  padding: calc(env(safe-area-inset-top) + 18px) max(22px, env(safe-area-inset-right)) calc(env(safe-area-inset-bottom) + 18px)
+    max(22px, env(safe-area-inset-left));
 }
-.power-in {
+.install-in {
   display: grid;
-  justify-items: center;
   gap: 14px;
-  max-width: 340px;
+  max-width: 420px;
+  margin: 0 auto;
 }
-.power-ar {
-  font-size: 58px;
-  line-height: 1.25;
+.install-top {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.install-ar {
+  font-size: 50px;
+  line-height: 1.3;
   color: var(--laiton);
 }
-.power h1 {
-  font: 600 27px/1.1 var(--titre);
+.install h1 {
+  font: 600 25px/1.2 var(--texte);
+  margin: 0;
+  text-wrap: balance;
 }
-.power p {
+.install p {
   color: var(--brume);
+  max-width: 40ch;
 }
-.power-btn {
-  min-width: 210px;
-  min-height: 56px;
-  border-radius: 8px;
-  background: var(--laiton);
-  color: var(--encre);
-  font-weight: 600;
-  font-size: 17px;
+.install ol {
+  list-style: none;
   margin: 6px 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
 }
-.power .err {
-  color: #ffb3bf;
+.install li {
+  display: grid;
+  grid-template-columns: 46px minmax(0, 1fr);
+  gap: 15px;
+  align-items: center;
 }
-.power .quiet {
-  font-size: 13px;
+/* Chaque geste est posé sur une touche blanche, comme celles que l'on va jouer. */
+.touche {
+  width: 46px;
+  height: 58px;
+  border-radius: 2px 2px 7px 7px;
+  background: linear-gradient(#ddd5c8, #f6efe3 14%, #efe6d7 92%, #cdbfa8);
+  color: #17363e;
+  display: grid;
+  place-items: center;
 }
+.touche .icon {
+  width: 25px;
+  height: 25px;
+}
+.install li img {
+  border-radius: 11px;
+}
+.said {
+  font-weight: 600;
+  white-space: nowrap;
+}
+.install-skip {
+  justify-self: start;
+  min-height: 48px;
+  color: var(--laiton);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+@media (orientation: portrait) and (max-height: 620px) {
+  .install-in {
+    gap: 9px;
+  }
+  .install-top .rosace {
+    width: 78px !important;
+    height: 78px !important;
+  }
+  .install-ar {
+    font-size: 36px;
+  }
+  .install ol {
+    gap: 9px;
+  }
+}
+@media (orientation: landscape) and (max-height: 540px) {
+  .install-in {
+    max-width: 760px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    column-gap: 34px;
+    row-gap: 8px;
+  }
+  .install-top,
+  .install h1,
+  .install p,
+  .install-skip {
+    grid-column: 1;
+  }
+  .install ol {
+    grid-column: 2;
+    grid-row: 1 / span 4;
+    align-self: center;
+  }
+  .install-ar {
+    font-size: 38px;
+  }
+}
+
+/* ---- messages ---- */
 .toast {
   position: fixed;
   left: 50%;
@@ -2252,12 +2339,6 @@ div.wide > * + * {
   }
   .path {
     grid-template-columns: repeat(16, minmax(0, 1fr));
-  }
-  .power-in {
-    gap: 8px;
-  }
-  .power-ar {
-    font-size: 40px;
   }
   .sheet header {
     padding-top: 4px;

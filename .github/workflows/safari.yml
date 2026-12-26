@@ -1,0 +1,32 @@
+name: Safari sur un iPhone simulé
+# La page est ouverte dans Safari, jouée, installée sur l'écran d'accueil comme elle le demande, puis rejouée sans réseau.
+# Machine Mac, dix fois plus chère qu'une machine Linux sur un dépôt privé : lancé à la main ou depuis la branche « essai-safari ».
+on:
+  workflow_dispatch:
+  push: { branches: [essai-safari] }
+permissions: { contents: read }
+defaults: { run: { shell: bash } }
+concurrency: { group: safari, cancel-in-progress: true }
+jobs:
+  safari:
+    runs-on: macos-26
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-node@v7
+        with: { node-version: 24, cache: npm, cache-dependency-path: web/package-lock.json }
+      - run: npm ci && npm run build
+        working-directory: web
+      - name: Version d'avant, comme témoin
+        if: github.ref_name == 'essai-safari'
+        run: |
+          V=$(cat tests/iphone/temoin 2>/dev/null) && [ -n "$V" ] || exit 0
+          mkdir -p build/avant && git archive "$V" | tar -x -C build/avant && ln -s "$PWD/web/node_modules" build/avant/web/node_modules && node build/avant/tools/construire-web.mjs
+      - run: sudo xcode-select -s "$(ls -d /Applications/Xcode_[0-9]*.app | grep -vi beta | sort -V | tail -1)" && xcodebuild -version
+      - name: Essai
+        env: { IMAGES: "${{ github.ref_name == 'essai-safari' && '1' || '' }}" }
+        run: tests/iphone/safari.sh build web/dist $([ -d build/avant/web/dist ] && echo build/avant/web/dist)
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with: { name: safari, path: build/safari }

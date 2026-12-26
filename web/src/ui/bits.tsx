@@ -218,6 +218,8 @@ const I: Record<string, string> = {
   keys: 'M3 6h18v12H3zM9 6v7M15 6v7',
   copy: 'M8 8h11v12H8zM5 16V4h11',
   save: 'M12 4v10M8 10.500l4 4 4-4M5 19h14',
+  more: 'M5 10a2 2 0 1 0 .01 0zM12 10a2 2 0 1 0 .01 0zM19 10a2 2 0 1 0 .01 0z',
+  addbox: 'M5 4h14v16H5zM12 8v8M8 12h8',
 };
 export const Icon = (p: { n: keyof typeof I | string; fill?: boolean }) => (
   <svg class={cx('icon', p.fill && 'fill')} viewBox="0 0 24 24" aria-hidden="true">

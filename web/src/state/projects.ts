@@ -70,9 +70,8 @@ const slotOf = (id: string) => {
   throw new Error('deux banques au plus en même temps : supprimez-en une');
 };
 async function load(i: db.Item): Promise<number> {
-  if (!H.link || H.power.peek() !== 'on') throw new Error('allumez d’abord l’instrument');
   const first = slotOf(i.id),
-    names = await H.link.sf2(first, await i.blob!.arrayBuffer());
+    names = await (await H.engine()).sf2(first, await i.blob!.arrayBuffer());
   addUserVoices(names, first, i.id);
   return names.length;
 }

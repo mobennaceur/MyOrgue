@@ -328,7 +328,7 @@ export async function openPiece(p: Piece, play = true, from = 0): Promise<void> 
   H.loadPieces(st);
   const c = chartOf(p),
     at = p.plan.slice(0, from).reduce((n, x) => n + x.roots.length, 0);
-  H.link?.chart(c.slice(at * 4));
+  H.chart(c.slice(at * 4));
   pieceFrom.value = at;
   if (!play) {
     H.send([O.CMD_CHART, 0]);
@@ -378,7 +378,7 @@ export function oudChart(): void {
   const secs = o.grow ? [1, 2, 3, 4, 3, 2] : [255],
     b: number[] = [];
   for (const s of secs) r.forEach((d, i) => b.push(i === 0 ? s : 255, d - 1, o.grow && i === r.length - 1 ? 1 : 0, 255));
-  H.link?.chart(new Uint8Array(b));
+  H.chart(new Uint8Array(b));
   H.send([O.CMD_CHART, 2]);
 }
 export function oudStart(): void {

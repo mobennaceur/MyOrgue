@@ -213,6 +213,10 @@ export function Screen(p: { big?: boolean }) {
     <span class="go blink">Prêt : jouez une touche</span>
   ) : H.loading.value.length ? (
     <span>Chargement des sons ({H.loading.value.length})</span>
+  ) : H.power.value === 'asleep' ? (
+    <span class="go blink">Son en pause : touchez l’écran</span>
+  ) : H.power.value !== 'on' ? (
+    <span class="go">Touchez le clavier pour jouer</span>
   ) : null;
   if (!p.big)
     return (

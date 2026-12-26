@@ -40,8 +40,7 @@ const setup = (f: MidiFile) => {
   );
 };
 async function send(f: MidiFile, tick = 0, play = false) {
-  if (!H.link || H.power.peek() !== 'on') throw new Error('Allumez d’abord l’instrument.');
-  await H.link.song(packSong(f.song.events, f.song.ppq, f.tracks));
+  await (await H.engine()).song(packSong(f.song.events, f.song.ppq, f.tracks));
   setup(f);
   H.send([O.CMD_SONG_SEEK, tick]);
   if (play) H.send([O.CMD_SONG_PLAY]);
@@ -76,7 +75,6 @@ export const midiSeek = (tick: number): void => H.send([O.CMD_SONG_SEEK, tick]);
 export async function openAudio(i: db.Item): Promise<void> {
   opening.value = i.id;
   try {
-    if (!H.link || H.power.peek() !== 'on') throw new Error('allumez d’abord l’instrument');
     const ctx = new OfflineAudioContext(2, 1, 44100),
       b = await ctx.decodeAudioData(await i.blob!.arrayBuffer()),
       n = b.length,
@@ -88,7 +86,7 @@ export async function openAudio(i: db.Item): Promise<void> {
       pcm[k * 2] = Math.max(-1, Math.min(1, L[k])) * 32767;
       pcm[k * 2 + 1] = Math.max(-1, Math.min(1, R[k])) * 32767;
     }
-    await H.link.audio(pcm, b.sampleRate);
+    await (await H.engine()).audio(pcm, b.sampleRate);
     audioFile.value = { id: i.id, name: i.name, seconds: b.duration, gain: 0.8, a: 0, b: 0 };
     H.send([O.CMD_AUDIO_GAIN, 0.8], [O.CMD_AUDIO_LOOP, 0, 0]);
   } catch (e) {

@@ -1,0 +1,122 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+		27858A4EA733E31C36B016CC = {isa = PBXBuildFile; fileRef = 25AED2FB9231EF2097A58A77; };
+		25AED2FB9231EF2097A58A77 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Safari.swift; sourceTree = "<group>"; };
+		682A06FB32695B78B45691AE = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = EssaiSafari.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		C22BBD56E0E3824883D0E4B7 = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		753AC9F3EF7F9FB3B94E0BC0 = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				27858A4EA733E31C36B016CC,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A752EEBA4DBD5D3251E0E49D = {
+			isa = PBXGroup;
+			children = (
+				25AED2FB9231EF2097A58A77,
+				DF9A9B74F6E84924BED16C2D,
+			);
+			sourceTree = "<group>";
+		};
+		DF9A9B74F6E84924BED16C2D = {
+			isa = PBXGroup;
+			children = (
+				682A06FB32695B78B45691AE,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		A99AFE0EB236CF64C7BFF34B = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C4E3699B6E3F9D9480FF1DFA;
+			buildPhases = (
+				753AC9F3EF7F9FB3B94E0BC0,
+				C22BBD56E0E3824883D0E4B7,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = EssaiSafari;
+			productName = EssaiSafari;
+			productReference = 682A06FB32695B78B45691AE;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		E81968A7880BDC2CD8BDFFF9 = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastUpgradeCheck = 1600;
+			};
+			buildConfigurationList = C22B4649DFB21A620C21C6F4;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = fr;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				fr,
+				Base,
+			);
+			mainGroup = A752EEBA4DBD5D3251E0E49D;
+			productRefGroup = DF9A9B74F6E84924BED16C2D;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				A99AFE0EB236CF64C7BFF34B,
+			);
+		};
+		3626126EC8130F8B83C89C51 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		9CDF3A0D24B06B0A64F88644 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.mobennaceur.myorgue.essaisafari;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		C22B4649DFB21A620C21C6F4 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				3626126EC8130F8B83C89C51,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		C4E3699B6E3F9D9480FF1DFA = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				9CDF3A0D24B06B0A64F88644,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+	};
+	rootObject = E81968A7880BDC2CD8BDFFF9;
+}

@@ -6,7 +6,10 @@ export interface Events {
   tapeEnd(info?: { file: string; seconds: number; url?: string }): void;
   loaded(prog: number): void;
   error(message: string): void;
+  /** iOS a coupé la sortie audio. */
   lost(): void;
+  /** iOS l'a rendue de lui-même, après un appel par exemple. */
+  back(): void;
   midi?(ports: string[]): void;
 }
 export interface Link {
@@ -14,9 +17,15 @@ export interface Link {
   rate: number;
   latency: number;
   on: Events;
+  /** Prépare le moteur. Dans le navigateur, le son attend encore un toucher. */
   open(): Promise<void>;
   close(): void;
+  /** À appeler dans le toucher même : iOS n'ouvre la sortie audio qu'à ce moment-là. */
+  unlock?(): void;
+  /** Vrai quand le son sort pour de bon. */
   wake(): Promise<boolean>;
+  /** La sortie se dit ouverte mais son horloge est arrêtée : il en faut une neuve. */
+  stuck?: boolean;
   cmds(flat: number[]): void;
   pack(prog: number, name: string, params: number[]): Promise<void>;
   synth(prog: number, params: number[]): void;

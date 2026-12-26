@@ -14,19 +14,21 @@ const s = await serve(),
 p.on('pageerror', (e) => err.push(e.message));
 p.on('console', (m) => m.type() === 'error' && err.push(m.text()));
 await p.goto(s.url);
-await p.getByRole('button', { name: 'Allumer' }).tap();
-const on = await p
-  .locator('.power')
-  .waitFor({ state: 'detached', timeout: 25000 })
+// sur un téléphone, la page propose d'abord l'installation
+await p.getByRole('button', { name: 'Jouer ici sans installer' }).tap();
+const pret = await p
+  .waitForFunction(() => window.__orgue?.son().pret, null, { timeout: 40000 })
   .then(() => true)
   .catch(() => false);
-ok('la mise en marche aboutit', on, on ? '' : await p.locator('.power').innerText());
+ok('moteur et sons prêts', pret, JSON.stringify(await p.evaluate(() => window.__orgue?.son())));
+const zone = p.locator('.screen .dial');
+await zone.tap();
+const on = await p
+  .waitForFunction(() => window.__orgue.son().marche === 'on', null, { timeout: 25000 })
+  .then(() => true)
+  .catch(() => false);
+ok('un toucher ouvre le son', on, JSON.stringify(await p.evaluate(() => window.__orgue?.son())));
 if (on) {
-  await p
-    .waitForFunction(() => !/Chargement/.test(document.body.innerText), null, {
-      timeout: 40000,
-    })
-    .catch(() => {});
   const raw = (i) => p.evaluate((k) => window.__orgue.raw[k], i),
     k = await p.locator('canvas.keys').boundingBox();
   await p.mouse.move(k.x + k.width * 0.6, k.y + k.height * 0.85);

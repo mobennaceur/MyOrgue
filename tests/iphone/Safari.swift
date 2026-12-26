@@ -1,0 +1,75 @@
+import XCTest
+
+/// Ce que fait une personne : ouvrir MyOrgue dans Safari, suivre les étapes que la page affiche, l'ouvrir depuis son icône et jouer.
+/// Le serveur d'essai note en même temps ce que la page produit ; les deux récits sont rapprochés par l'heure (voir bilan.py).
+final class Safari: XCTestCase {
+  let safari = XCUIApplication(bundleIdentifier: "com.apple.mobilesafari"), home = XCUIApplication(bundleIdentifier: "com.apple.springboard"), web = XCUIApplication(bundleIdentifier: "com.apple.webapp")
+  var count = 0
+
+  func shot(_ name: String) { count += 1; let a = XCTAttachment(screenshot: XCUIScreen.main.screenshot()); a.name = String(format: "%02d-%@", count, name); a.lifetime = .keepAlways; add(a) }
+  func step(_ s: String) { print("ORGUE \(Int(Date().timeIntervalSince1970 * 1000)) \(s)") }
+  func rest(_ s: Double) { Thread.sleep(forTimeInterval: s) }
+  func within(_ seconds: Double, _ f: () -> Bool) -> Bool { let end = Date().addingTimeInterval(seconds); repeat { if f() { return true }; rest(0.4) } while Date() < end; return false }
+  override func record(_ issue: XCTIssue) { if issue.compactDescription.contains("Failed to get screenshot") { return }; super.record(issue) }
+
+  func keys(_ app: XCUIApplication) -> XCUIElement { app.webViews.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH %@", "Clavier de 61 touches")).firstMatch }
+  /// Pose le doigt sur une touche blanche, vers le bas du clavier.
+  func play(_ app: XCUIApplication, _ x: Double = 0.62) -> Bool {
+    let k = keys(app); guard k.waitForExistence(timeout: 60), let f = (try? k.snapshot())?.frame, f.width > 1 else { return false }
+    app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: f.minX + f.width * x, dy: f.minY + f.height * 0.86)).tap(); return true
+  }
+  func press(_ app: XCUIApplication, _ name: String, _ seconds: Double = 20) -> Bool { let b = app.webViews.buttons[name].firstMatch; guard b.waitForExistence(timeout: seconds) else { return false }; b.tap(); return true }
+  func open(_ url: String) { safari.launch(); safari.open(URL(string: url)!); rest(2); if let x = find(safari, ["xmark.circle.fill"], 2) { x.tap() } }
+  func find(_ app: XCUIApplication, _ names: [String], _ seconds: Double) -> XCUIElement? {
+    var got: XCUIElement?
+    _ = within(seconds) { for n in names { if let e = app.descendants(matching: .any).matching(NSPredicate(format: "identifier == %@ OR label == %@", n, n)).allElementsBoundByIndex.first(where: { $0.exists && $0.isHittable }) { got = e; return true } }; return false }
+    return got
+  }
+
+  /// Version d'avant, dans le cadre : sert de témoin.
+  func testAvant() throws {
+    open("http://localhost:8113/"); XCTAssertTrue(press(safari, "Allumer", 60)); rest(6); step("avant-touche"); XCTAssertTrue(play(safari)); rest(2.5); step("fin"); shot("avant")
+  }
+  /// Dans un cadre réglé comme celui de l'aperçu : premier toucher sur une touche, puis Départ.
+  func testCadre() throws {
+    continueAfterFailure = true
+    open("http://localhost:8111/"); XCTAssertTrue(keys(safari).waitForExistence(timeout: 60)); rest(5); shot("cadre"); step("cadre-attente"); rest(1.2)
+    step("cadre-touche"); XCTAssertTrue(play(safari)); rest(2.5); step("cadre-rythme"); XCTAssertTrue(press(safari, "Départ")); rest(3); step("fin"); shot("cadre-joue"); _ = press(safari, "Arrêt")
+  }
+  /// À son adresse : la page d'installation, l'icône, la version installée, puis la même sans réseau.
+  func testInstallation() throws {
+    continueAfterFailure = true
+    open("http://localhost:8110/MyOrgue/"); XCTAssertTrue(safari.webViews.staticTexts["Installez MyOrgue sur l’iPhone"].waitForExistence(timeout: 60), "la page d'installation manque"); rest(2); shot("safari")
+    let all = safari.webViews.staticTexts.allElementsBoundByIndex.map(\.label).joined(separator: " "), r = try! NSRegularExpression(pattern: "«\\s*([^«»]+?)\\s*»"), words = r.matches(in: all, range: NSRange(all.startIndex..., in: all)).map { String(all[Range($0.range(at: 1), in: all)!]) }
+    print("ORGUE-MOTS \(words.joined(separator: " | "))"); guard words.count >= 3, let add = follow(words) else { XCTFail("les étapes ne mènent pas au bout"); return }
+    add.tap(); rest(5); shot("icone"); guard icon() else { XCTFail("pas d'icône sur l'écran d'accueil"); return }
+    XCTAssertTrue(keys(web).waitForExistence(timeout: 60), "la version installée ne s'ouvre pas"); rest(4); shot("installee"); step("installee-attente"); rest(1.2)
+    step("installee-touche"); XCTAssertTrue(play(web)); rest(2.5); step("installee-rythme"); XCTAssertTrue(press(web, "Départ")); rest(3); shot("installee-joue"); step("installee-dehors"); XCUIDevice.shared.press(.home); rest(4)
+    web.activate(); rest(2); step("installee-retour"); XCTAssertTrue(play(web, 0.75)); rest(2.5); step("installee-fin"); shot("installee-retour"); rest(8)
+    web.terminate(); FileManager.default.createFile(atPath: "/tmp/orgue-coupe", contents: Data()); rest(1); XCTAssertTrue(icon()); XCTAssertTrue(keys(web).waitForExistence(timeout: 60), "sans réseau, l'application ne s'ouvre pas"); rest(3)
+    step("coupee-touche"); XCTAssertTrue(play(web)); rest(2.5); step("coupee-rythme"); XCTAssertTrue(press(web, "Départ")); rest(3); step("fin"); shot("sans-reseau"); try? FileManager.default.removeItem(atPath: "/tmp/orgue-coupe")
+  }
+  func icon() -> Bool { let i = home.icons["MyOrgue"].firstMatch; for k in 0..<6 { XCUIDevice.shared.press(.home); rest(1.5); if k > 1 { home.swipeLeft(); rest(1.5) }; if i.exists && i.isHittable { i.tap(); return true } }; return false }
+  /// Trois points, Partager, Sur l'écran d'accueil, Ajouter : les mots viennent de la page.
+  func follow(_ words: [String]) -> XCUIElement? {
+    for k in 0..<3 {
+      if let d = dots() { d.tap(); rest(1.5) }
+      let share = safari.buttons[words[0]].firstMatch
+      if share.waitForExistence(timeout: 10) {
+        share.tap(); rest(4); shot("partage"); let row = safari.cells[words[1]].firstMatch; _ = row.waitForExistence(timeout: 20)
+        for _ in 0..<8 where !(row.exists && row.isHittable) { safari.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.8)).press(forDuration: 0.05, thenDragTo: safari.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.25))); rest(1.2) }
+        if row.exists && row.isHittable { row.tap(); let add = safari.buttons[words[2]].firstMatch; if within(40, { add.exists && add.isEnabled }) { rest(1); shot("ajouter"); return add } }
+      }
+      print("ORGUE-ARBRE \(k)\n\(safari.debugDescription)"); shot("arret-\(k)"); safari.terminate(); rest(2); open("http://localhost:8110/MyOrgue/"); rest(4)
+    }
+    return nil
+  }
+  /// Les trois points près de l'adresse, reconnus à leur place : le dernier bouton rond en bas.
+  func dots() -> XCUICoordinate? {
+    var got: [CGRect] = []; let h = safari.frame.height
+    func walk(_ e: XCUIElementSnapshot) { if e.elementType == .button, e.frame.midY > h - 100, e.frame.midY < h - 20, e.frame.width > 38, e.frame.width < 66, e.frame.height > 38, e.frame.height < 66 { got.append(e.frame) }; e.children.forEach(walk) }
+    _ = within(15) { got = []; if let s = try? safari.snapshot() { walk(s) }; return !got.isEmpty }
+    guard let f = got.max(by: { $0.minX < $1.minX }) else { return nil }
+    return safari.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: f.midX, dy: f.midY))
+  }
+}

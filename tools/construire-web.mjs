@@ -75,7 +75,8 @@ export async function build() {
     readFileSync(join(web, 'src/sw.js'), 'utf8')
       .replace('__VERSION__', hash(shell))
       .replace('__BANK__', hash(bank))
-      .replace('__FILES__', JSON.stringify(['./', ...shell.map((f) => f.replace(/\\/g, '/'))])),
+      .replace('__FILES__', JSON.stringify(['./', ...shell.map((f) => f.replace(/\\/g, '/'))]))
+      .replace('__SOUNDS__', JSON.stringify(bank.map((f) => f.replace(/\\/g, '/')))),
   );
   const total = walk(out).reduce((s, f) => s + statSync(join(out, f)).size, 0);
   console.log(
