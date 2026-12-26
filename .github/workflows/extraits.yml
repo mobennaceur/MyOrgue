@@ -1,0 +1,18 @@
+# Relit le catalogue public d'Apple pour les extraits officiels du répertoire. Lancé à la main, ou en poussant la branche « extraits ».
+name: Extraits du répertoire
+on:
+  workflow_dispatch:
+  push:
+    branches: [extraits]
+permissions:
+  contents: read
+jobs:
+  extraits:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node tools/extraits.mjs ecrit
+      - run: node tools/extraits.mjs cherche

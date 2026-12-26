@@ -1,29 +1,10 @@
-/* L'écran central. La rosace, comme celle d'un oud, montre le cycle du rythme : grands points pour les doums, losanges pour les taks. */
+/* La rosace, comme celle d'un oud, montre le cycle du rythme : grands points pour les doums, losanges pour les taks. */
 import { useSignalEffect } from '@preact/signals';
 import { useEffect, useRef } from 'preact/hooks';
 import * as H from '../engine/host.ts';
 import * as O from '../engine/ops.ts';
 import { compile, type Style } from '../music/compile.ts';
-import { noteName, tonicName } from '../music/maqam.ts';
-import { voice } from '../music/voices.ts';
-import { busy, recording, recSeconds } from '../state/record.ts';
-import { duration } from '../state/files.ts';
-import { cents, findStyle, maqam, page, panel, piece, pieceFrom, sheet, style } from '../state/store.ts';
-import { Ar, cx } from './bits.tsx';
-export const SECTION_NAMES = [
-  'Intro',
-  'Variation A',
-  'Variation B',
-  'Variation C',
-  'Variation D',
-  'Relance',
-  'Relance',
-  'Relance',
-  'Relance',
-  'Break',
-  'Fin',
-];
-const CHORDS = ['', '', '5', '', 'm', '7', 'm7', 'maj7', '6', 'm6', 'sus4', 'sus2', 'dim', 'm7♭5', 'aug', ''];
+import { findStyle, panel, piece, pieceFrom, style } from '../state/store.ts';
 const KITS: [number, number][] = [
     [0, 4],
     [8, 10],
@@ -149,35 +130,6 @@ export function Rosace(p: { size: number; still?: Style }) {
   }, [p.size]);
   return <canvas ref={ref} class="rosace" style={{ width: p.size + 'px', height: p.size + 'px' }} aria-hidden="true" />;
 }
-function Vu() {
-  const L = useRef<HTMLElement>(null),
-    R = useRef<HTMLElement>(null);
-  useEffect(() => {
-    let f = 0;
-    const loop = () => {
-      const v = (x: number) => Math.max(0, Math.min(1, (20 * Math.log10(x + 1e-5) + 42) / 42));
-      if (L.current) L.current.style.transform = `scaleX(${v(H.raw[O.ST_PEAK_L])})`;
-      if (R.current) R.current.style.transform = `scaleX(${v(H.raw[O.ST_PEAK_R])})`;
-      f = requestAnimationFrame(loop);
-    };
-    loop();
-    return () => cancelAnimationFrame(f);
-  }, []);
-  return (
-    <div class="vu" aria-hidden="true">
-      <i ref={L as any} />
-      <i ref={R as any} />
-    </div>
-  );
-}
-export function chordName(): string {
-  const m = maqam.value,
-    p = panel.value;
-  if (H.chord.value === 0 && !H.playing.value) return '';
-  const pc = H.root.value;
-  return noteName(pc + 0, p.scale ? cents.value[pc] : 0) + (CHORDS[H.chord.value] ?? '') + (m ? '' : '');
-}
-const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'];
 /** Partie du morceau en cours. */
 export function where(): { i: number; k: number; n: number } | null {
   const p = piece.value;
@@ -189,106 +141,4 @@ export function where(): { i: number; k: number; n: number } | null {
     b -= n;
   }
   return { i: p.plan.length - 1, k: 0, n: 1 };
-}
-export function Screen(p: { big?: boolean }) {
-  const P = panel.value,
-    s = H.playing.value && H.liveStyle.value ? findStyle(H.liveStyle.value) : style.value,
-    m = maqam.value,
-    on = H.playing.value,
-    main = voice(P.parts.main.v),
-    w = where(),
-    extra = (['dual', 'layer'] as const).filter((k) => P.parts[k].on).map((k) => voice(P.parts[k].v).fr),
-    sec = on ? SECTION_NAMES[H.section.value] : 'Variation ' + 'ABCD'[P.variation - 1],
-    chord = chordName(),
-    deg = H.degree.value;
-  const status = recording.value ? (
-    <span class="rec">Enregistrement {duration(recSeconds.value)}</span>
-  ) : busy.value ? (
-    <span>
-      {busy.value.label} {Math.round(busy.value.p * 100)} %
-    </span>
-  ) : H.counting.value ? (
-    <span class="go">Décompte {Math.ceil(H.counting.value)}</span>
-  ) : H.sync.value ? (
-    <span class="go blink">Prêt : jouez une touche</span>
-  ) : H.loading.value.length ? (
-    <span>Chargement des sons ({H.loading.value.length})</span>
-  ) : H.power.value === 'asleep' ? (
-    <span class="go blink">Son en pause : touchez l’écran</span>
-  ) : H.power.value !== 'on' ? (
-    <span class="go">Touchez le clavier pour jouer</span>
-  ) : null;
-  if (!p.big)
-    return (
-      <button
-        type="button"
-        class="screen small"
-        onClick={() => {
-          sheet.value = '';
-          page.value = 'main';
-        }}
-        aria-label="Revenir au panneau principal"
-      >
-        <Rosace size={52} />
-        <span class="col">
-          <b>{piece.value ? piece.value.title : s.fr}</b>
-          <small>
-            {status ??
-              (w && on ? `${piece.value!.plan[w.i].name}, mesure ${w.k + 1} sur ${w.n}` : `${main.fr}, ${m.fr} sur ${tonicName(m, P.tonic)}`)}
-          </small>
-        </span>
-        <span class="col end">
-          <b class="num">{P.bpm}</b>
-          <small>{on ? sec : 'bpm'}</small>
-        </span>
-      </button>
-    );
-  return (
-    <section class={cx('screen big', on && 'run')} aria-label="Écran principal">
-      <div class="dial">
-        <Rosace size={138} />
-        <div class="dial-in">
-          <b class="num">{P.bpm}</b>
-          <small>bpm, {s.meter}</small>
-        </div>
-      </div>
-      <div class="read">
-        <button type="button" class="line title" onClick={() => (page.value = piece.value ? 'library' : 'styles')}>
-          <b>{piece.value ? piece.value.title : s.fr}</b>
-          <Ar>{piece.value ? piece.value.ar : s.ar}</Ar>
-        </button>
-        <button type="button" class="line" onClick={() => (sheet.value = 'voice:main')}>
-          <span>{[main.fr, ...extra].join(' + ')}</span>
-        </button>
-        <button type="button" class="line" onClick={() => (page.value = 'maqam')}>
-          <span>
-            {m.fr} sur {tonicName(m, P.tonic)}
-          </span>
-          <Ar>{m.ar}</Ar>
-        </button>
-        <div class="line facts">
-          <span class={cx(on && 'lit')}>{w && on ? `${piece.value!.plan[w.i].name} ${w.k + 1}/${w.n}` : sec}</span>
-          {chord && (
-            <span class="lit">
-              {chord}
-              {deg >= 0 && P.chord ? <small> {ROMAN[deg]}</small> : null}
-            </span>
-          )}
-          {P.trans !== 0 && (
-            <span>
-              Transp. {P.trans > 0 ? '+' : ''}
-              {P.trans}
-            </span>
-          )}
-          {P.oct !== 0 && (
-            <span>
-              Oct. {P.oct > 0 ? '+' : ''}
-              {P.oct}
-            </span>
-          )}
-        </div>
-        <div class="line status">{status ?? <Vu />}</div>
-      </div>
-    </section>
-  );
 }

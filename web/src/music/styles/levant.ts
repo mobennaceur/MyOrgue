@@ -9,7 +9,7 @@ const tarab = {
     piano: 'accordeon',
     back: 'bourdon',
   },
-  L = 'levant' as const;
+  L = 'charki' as const;
 /* Rythmes orientaux et levantins. Frappes de base : MaqamWorld, Frishkopf 2009 (université d'Alberta), Jas's Middle Eastern Rhythm List, via la bibliothèque de Mizan. */
 export const LEVANT: Style[] = [
   {

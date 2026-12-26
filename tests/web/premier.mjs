@@ -46,9 +46,9 @@ async function fresh(prime = true) {
 }
 {
   const { p, tap } = await fresh();
-  await tap(p.getByRole('button', { name: 'Départ', exact: true }));
+  await tap(p.getByRole('button', { name: 'Lecture', exact: true }));
   await p.waitForTimeout(900);
-  ok('premier toucher sur Départ : le rythme joue', (await raw(p, 0)) === 1 && (await p.evaluate(() => window.__m.top)) > 0.05);
+  ok('premier toucher sur Lecture : le rythme joue', (await raw(p, 0)) === 1 && (await p.evaluate(() => window.__m.top)) > 0.05);
   await p.context().close();
 }
 {
@@ -61,7 +61,7 @@ async function fresh(prime = true) {
 }
 {
   const { p, tap, keys } = await fresh();
-  await tap(p.locator('.screen .dial'));
+  await tap(p.locator('.affiche .dial'));
   await p.waitForFunction(() => window.__orgue.son().marche === 'on');
   // iOS coupe la sortie : un appel, un autre lecteur
   await p.evaluate(() => {
@@ -70,7 +70,7 @@ async function fresh(prime = true) {
   await p.waitForTimeout(300);
   ok(
     'sortie coupée par le téléphone : l’écran le dit',
-    (await son(p)).marche === 'asleep' && /Son en pause/.test(await p.locator('.screen').innerText()),
+    (await son(p)).marche === 'asleep' && /Son en pause/.test(await p.locator('.affiche').innerText()),
   );
   await p.evaluate(() => (window.__m.top = 0));
   await tap(keys, 0.6, 0.85);

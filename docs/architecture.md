@@ -45,4 +45,6 @@ bs 1:4 r:2 5,:2 1:8      basse : degré, deux-points, durée en pas ; la virgule
 st@ 5:4~ 4:4~ 3:8~       cordes, degrés comptés depuis la tonique, notes liées
 ```
 
+La plupart des rythmes naissent d'une recette (`styles/recettes.ts`) : les frappes de base, l'ensemble et le tempo. `styles/fabrique.ts` en tire les onze sections. `music/repertoire.ts` contient les fiches des chansons et en fait des morceaux.
+
 `web/src/music/compile.ts` traduit ce texte en notes pour le moteur. L'éditeur de l'application modifie les mêmes lignes.

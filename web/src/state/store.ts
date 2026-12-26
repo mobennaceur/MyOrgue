@@ -5,11 +5,12 @@ import * as O from '../engine/ops.ts';
 import { compile, type Style, type Track, TRACKS } from '../music/compile.ts';
 import { maqamById, type System } from '../music/maqam.ts';
 import { chartOf, type Piece, PIECES, pieceStyles } from '../music/pieces.ts';
-import { styleById } from '../music/styles/index.ts';
+import { corrige, type Correction, type Fiche, ficheById, pieceDe } from '../music/repertoire.ts';
+import { styleById, STYLES } from '../music/styles/index.ts';
 import { voice } from '../music/voices.ts';
 import * as db from './db.ts';
 import { centsTable, defaults, type Panel, type PartId, type PartState, partState, restore, type TrackState, trackState } from './panel.ts';
-export type Page = 'main' | 'keyboard' | 'styles' | 'maqam' | 'oud' | 'library' | 'mixer' | 'settings';
+export type Page = 'main' | 'styles' | 'repertoire' | 'plus' | 'keyboard' | 'maqam' | 'oud' | 'library' | 'mixer' | 'settings';
 export interface Reg {
   name: string;
   panel: Panel;
@@ -25,6 +26,13 @@ export interface Prefs {
   ribbon: boolean;
   region: string;
   oudDb: number;
+  /** Outils du clavier : quarts de ton, molette, sustain, firdash. */
+  outils: boolean;
+  /** Accords à un doigt au-dessus du clavier. */
+  accords: boolean;
+  /** Écoute d'un rythme dans la bibliothèque : percussions seules ou orchestre. */
+  ecoute: 'percussions' | 'orchestre';
+  v: number;
 }
 export interface OudMode {
   intensity: number;
@@ -45,7 +53,9 @@ export const panel = signal<Panel>(defaults()),
   toast = signal(''),
   piece = signal<Piece | null>(null),
   ready = signal(false),
-  favs = signal<string[]>([]);
+  favs = signal<string[]>([]),
+  /** Rythmes et maqâms corrigés à l'oreille, par chanson. */
+  corrections = signal<Record<string, Correction>>({});
 export const prefs = signal<Prefs>({
   keys: 0,
   labels: 'do',
@@ -55,8 +65,12 @@ export const prefs = signal<Prefs>({
   from: 48,
   tapVel: true,
   ribbon: true,
-  region: 'levant',
+  region: 'tunisie',
   oudDb: 0,
+  outils: false,
+  accords: true,
+  ecoute: 'percussions',
+  v: 2,
 });
 export const oud = signal<OudMode>({
   intensity: 2,
@@ -69,14 +83,22 @@ export const oud = signal<OudMode>({
 export function findStyle(id: string): Style {
   if (id.startsWith('m:')) {
     const [, pid, i] = id.split(':'),
-      p = [...ownPieces.value, ...PIECES].find((x) => x.id === pid);
+      f = pid.startsWith('f-') ? ficheById(pid.slice(2)) : undefined,
+      p = f ? pieceDe(corrige(f, corrections.value[f.id])) : [...ownPieces.value, ...PIECES].find((x) => x.id === pid);
     if (p) return pieceStyles(p, own.value)[+i]?.s ?? styleById('maqsum');
   }
   return styleById(id, own.value);
 }
 export const style = computed<Style>(() => findStyle(panel.value.style)),
-  maqam = computed(() => maqamById(panel.value.maqam)),
-  cents = computed(() => centsTable(panel.value));
+  /** Case du morceau en cours quand elle amène son propre maqâm. */
+  module = computed(() => {
+    const x = H.playing.value && H.liveSlot.value >= 4 ? piece.value?.styles[H.liveSlot.value - 4] : undefined;
+    return x?.maqam ? { maqam: x.maqam, tonic: x.tonic ?? maqamById(x.maqam).home } : null;
+  }),
+  /** Maqâm, tonique et accordage que l'on entend à cet instant. */
+  maqam = computed(() => maqamById(module.value?.maqam ?? panel.value.maqam)),
+  tonic = computed(() => module.value?.tonic ?? panel.value.tonic),
+  cents = computed(() => centsTable(module.value ? { ...panel.value, ...module.value, custom: {} } : panel.value));
 export const edit = (f: (p: Panel) => void): void => {
   const p = structuredClone(panel.peek());
   f(p);
@@ -93,7 +115,7 @@ export const say = (m: string, ms = 2600): void => {
 };
 // ----- mise en route et sauvegarde -----
 export async function boot(): Promise<void> {
-  const [p, o, op, r, pr, od, f, ob] = await Promise.all([
+  const [p, o, op, r, pr, od, f, ob, co] = await Promise.all([
     db.get('panel'),
     db.get<Style[]>('styles'),
     db.get<Piece[]>('pieces'),
@@ -102,6 +124,7 @@ export async function boot(): Promise<void> {
     db.get<OudMode>('oud'),
     db.get<string[]>('favs'),
     db.get<Before | null>('oudBefore'),
+    db.get<Record<string, Correction>>('corrections'),
   ]);
   batch(() => {
     own.value = (o ?? []).filter(sound);
@@ -109,10 +132,14 @@ export async function boot(): Promise<void> {
     if (p) {
       const q = restore(p);
       if (ob) unapply(q, ob);
+      // jusqu'à la version 1, la main gauche choisissait les accords ; ils ont maintenant leurs propres touches
+      if (pr && !pr.v) q.chord = 0;
+      if (!sameStyle(q.style)) q.style = 'maqsum';
       panel.value = q;
     }
     if (r) regs.value = [...r.map((x) => x && { ...x, panel: restore(x.panel) }), ...new Array(32).fill(null)].slice(0, 32);
-    if (pr) prefs.value = { ...prefs.value, ...pr };
+    if (pr) prefs.value = { ...prefs.value, ...pr, ...(pr.v ? {} : { region: 'tunisie', v: 2 }) };
+    if (co) corrections.value = co;
     if (od) oud.value = { ...oud.value, ...od, parts: { ...oud.value.parts, ...od.parts } };
     if (f) favs.value = f;
     ready.value = true;
@@ -137,6 +164,7 @@ export async function boot(): Promise<void> {
   later('prefs', () => prefs.value);
   later('oud', () => oud.value);
   later('favs', () => favs.value);
+  later('corrections', () => corrections.value);
   effect(() => H.push(panel.value, style.value));
   H.listeners.stopped.add(() => {
     if (H.recentStart()) return;
@@ -164,11 +192,28 @@ export const playStop = (): void => {
 export const stop = (): void => {
   H.send([O.CMD_STOP]);
 };
+/** Un seul bouton : lecture, pause, reprise au même endroit. Avec un morceau ouvert, il joue le morceau. */
+export function playPause(): void {
+  if (H.counting.peek()) return stop();
+  if (H.playing.peek()) return H.send([O.CMD_PAUSE, +!H.paused.peek()]);
+  const p = piece.peek();
+  if (p) void openPiece(p, true, depart.peek());
+  else H.send([O.CMD_START]);
+}
+/** Partie du morceau par laquelle commencer. */
+export const depart = signal(0);
+export function quitterMorceau(): void {
+  stop();
+  piece.value = null;
+  depart.value = 0;
+  const id = panel.peek().style.startsWith('m:') ? (findStyle(panel.peek().style).de ?? 'maqsum') : panel.peek().style;
+  pickStyle(styleById(id).id === id && !id.startsWith('scene') ? id : 'maqsum');
+}
 /** Variation A à D, intro, relance, break ou fin. */
 export function go(sec: number): void {
   if (sec >= O.SEC_A && sec <= O.SEC_D && panel.peek().variation !== sec) panel.value = { ...panel.peek(), variation: sec };
   H.send([O.CMD_SECTION, sec]);
-  if (sec === O.SEC_INTRO && !H.playing.peek() && H.next.peek() !== O.SEC_INTRO) say('Intro prête : appuyez sur Départ.');
+  if (sec === O.SEC_INTRO && !H.playing.peek() && H.next.peek() !== O.SEC_INTRO) say('Intro prête : touchez Lecture.');
 }
 export const syncStart = (): void => {
   const on = !H.sync.peek();
@@ -202,6 +247,45 @@ export function pickStyle(id: string): void {
     p.style = s.id;
     if (!p.lock) p.bpm = s.bpm[2];
     if (!p.keepMix) for (const t of TRACKS) p.tracks[t] = { ...trackState(), mute: p.tracks[t].mute && oudOn(), solo: false };
+  });
+}
+/** Rythme voisin dans la même famille, pour les flèches de l'écran Jouer. */
+export function voisin(d: number): void {
+  const s = style.peek(),
+    base = s.region === 'perso' ? s : styleById((s.de ?? s.id).split('~')[0]),
+    L = s.region === 'perso' ? own.peek() : STYLES.filter((x) => x.region === base.region),
+    i = L.findIndex((x) => x.id === base.id);
+  if (L.length) pickStyle(L[(i + d + L.length) % L.length].id);
+}
+/** Écoute immédiate d'un rythme depuis la bibliothèque. */
+export const ecoute = signal('');
+let acmpAvant: boolean | null = null;
+export function ecouter(id: string): void {
+  if (H.playing.peek() && ecoute.peek() === id) {
+    stop();
+    ecoute.value = '';
+    return;
+  }
+  stop();
+  if (acmpAvant === null) acmpAvant = panel.peek().acmp;
+  pickStyle(id);
+  edit((p) => {
+    p.acmp = prefs.peek().ecoute === 'orchestre';
+    p.bpm = findStyle(id).bpm[2];
+    p.variation = O.SEC_A;
+    if (p.perc === 0) p.perc = 2;
+  });
+  ecoute.value = id;
+  H.send([O.CMD_SECTION, O.SEC_A], [O.CMD_START]);
+}
+/** Fin de l'écoute : l'orchestre revient. */
+export function finEcoute(): void {
+  ecoute.value = '';
+  if (acmpAvant === null) return;
+  const v = acmpAvant;
+  acmpAvant = null;
+  edit((p) => {
+    p.acmp = v;
   });
 }
 const oudOn = () => page.peek() === 'oud';
@@ -299,7 +383,9 @@ export function loadReg(i: number): void {
   panel.value = p;
   H.send([O.CMD_SECTION, p.variation]);
 }
-const sameStyle = (id: string) => id.startsWith('m:') || styleById(id, own.peek()).id === id;
+function sameStyle(id: string): boolean {
+  return id.startsWith('m:') || styleById(id, own.peek()).id === id;
+}
 export const clearReg = (i: number): void => {
   const r = [...regs.peek()];
   r[i] = null;
@@ -308,8 +394,10 @@ export const clearReg = (i: number): void => {
 // ----- morceaux -----
 export async function openPiece(p: Piece, play = true, from = 0): Promise<void> {
   const st = pieceStyles(p, own.peek());
+  finEcoute();
   H.send([O.CMD_STOP]);
   piece.value = p;
+  depart.value = 0;
   const lead = p.lead;
   edit((q) => {
     q.style = st[0].s.id;
@@ -335,6 +423,15 @@ export async function openPiece(p: Piece, play = true, from = 0): Promise<void> 
     return;
   }
   H.send([O.CMD_CHART, 1], [O.CMD_START]);
+}
+/** Accompagnement original d'une chanson du répertoire, avec les corrections de l'utilisateur. */
+export const ficheEnCours = (f: Fiche): Fiche => corrige(f, corrections.value[f.id]);
+export const jouerFiche = (f: Fiche, play = true, from = 0): Promise<void> => openPiece(pieceDe(ficheEnCours(f)), play, from);
+export function corriger(id: string, x: Correction | null): void {
+  const c = { ...corrections.peek() };
+  if (x) c[id] = { ...c[id], ...x };
+  else delete c[id];
+  corrections.value = c;
 }
 export const pieceFrom = signal(0);
 export function replay(): void {

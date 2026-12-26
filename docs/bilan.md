@@ -1,6 +1,18 @@
 # Bilan par phase
 
-Ce bilan distingue ce qui fonctionne, ce qui a été mesuré et ce que personne n'a encore vérifié. Trois contrôles manquent : un vrai iPhone pour la version 1.1, un vrai clavier MIDI, et l'oreille d'un musicien.
+Ce bilan distingue ce qui fonctionne, ce qui a été mesuré et ce que personne n'a encore vérifié. Trois contrôles manquent : un vrai iPhone pour la version 2.0, un vrai clavier MIDI, et l'oreille d'un musicien.
+
+## Version 2.0, 27 décembre 2026
+
+Rythmes : six familles dans l'ordre demandé, puis la Libye. 151 rythmes et 63 variantes, chacun avec son nom arabe, sa mesure, ses frappes affichées et son écoute. La famille algérienne est retirée.
+
+Répertoire : six artistes, 83 chansons, classées par artiste, style, rythme et maqâm. 78 ont un extrait officiel de 30 secondes. 51 maqâms, 8 rythmes et 36 ouvertures sont relevés dans des sources publiées, surtout les partitions d'Arabic Music Library. Chacune a son plan, ses rythmes et un accompagnement original qui s'ouvre dans l'éditeur.
+
+Orgue : un seul écran de jeu, trois réglages (rythme, son, maqâm), un tempo, Lecture, Pause et Arrêt. Les fonctions avancées sont dans Plus. Disposition propre au téléphone droit, au téléphone couché et à l'ordinateur.
+
+Contrôlé : les 151 rythmes, les 63 variantes et les 83 chansons lancés un par un dans la page, avec mesure du son ; 90 commandes essayées de bout en bout, téléphone et ordinateur ; tous les accompagnements rendus par le moteur, toutes les notes dans leur maqâm.
+
+Limite : l'oreille d'un musicien reste nécessaire pour les rythmes « à valider » et les fiches « proposées ».
 
 ## Version 1.1, 26 décembre 2026
 
@@ -26,7 +38,7 @@ Limite : un iPhone simulé n'a pas de bouton Silence. La catégorie audio posée
 
 ## 1. Architecture et interface
 
-Terminé : moteur séparé de l'écran, huit pages, portrait et paysage, petits iPhone, grands iPhone et iPad. Chaque bouton agit sur le moteur.
+Terminé : moteur séparé de l'écran, quatre pages, portrait et paysage, petits iPhone, grands iPhone et iPad. Chaque bouton agit sur le moteur.
 
 Contrôlé : parcours automatique de l'application dans un navigateur, avec plusieurs doigts posés en même temps. Captures relues à cinq tailles d'écran et sur un iPhone simulé.
 
@@ -48,11 +60,11 @@ Limite : oud, qanun, buzuq, saz, nay, ney, mizmar et zurna sont modélisés. Leu
 
 ## 4. Rythmes et arrangeur
 
-Terminé : 52 rythmes, avec intro, variations A à D, relance, break, fin et départ synchronisé.
+Terminé : 151 rythmes et 63 variantes, avec intro, variations A à D, relance, break, fin, pause et départ à la première touche.
 
 Contrôlé : changements de variation en mesure et sans trou, toutes les sections de tous les rythmes jouées par le moteur, percussions équilibrées par la mesure.
 
-Limite : onze rythmes sont des versions d'auteur et douze ont des frappes reconstituées. Voir [rythmes.md](rythmes.md).
+Limite : dix rythmes sont des versions d'auteur et quinze ont des frappes reconstituées. Voir [rythmes.md](rythmes.md).
 
 ## 5. Maqâms et quarts de ton
 
@@ -70,11 +82,11 @@ Limite : la reconnaissance d'accords lit le clavier, pas le son de l'oud au micr
 
 ## 7. Bibliothèque et import
 
-Terminé : 24 accompagnements originaux, éditeur de morceaux, import MIDI avec choix des instruments et quarts de ton, import audio avec boucle.
+Terminé : 107 accompagnements originaux, éditeur de morceaux avec modulations, import MIDI avec choix des instruments et quarts de ton, import audio avec boucle.
 
-Contrôlé : les 24 morceaux joués du début à la fin, toutes les notes dans leur maqâm. Un fichier MIDI et un fichier audio importés puis joués.
+Contrôlé : tous les accompagnements joués par le moteur, toutes les notes dans leur maqâm. Un fichier MIDI et un fichier audio importés puis joués.
 
-Limite : aucune chanson existante n'est fournie, faute de licence.
+Limite : aucun enregistrement existant n'est fourni. L'original s'écoute par l'extrait officiel d'Apple, avec une connexion.
 
 ## 8. Mixage, enregistrement, export
 

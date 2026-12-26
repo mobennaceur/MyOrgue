@@ -198,7 +198,7 @@ export function Fader(p: { value: number; set: (v: number) => void; label: strin
   );
 }
 const I: Record<string, string> = {
-  main: 'M3 5h18v6H3zM3 14h4v5H3zM10 14h4v5h-4zM17 14h4v5h-4z',
+  main: 'M3 5h18v14H3zM8 5v14M13 5v14M18 5v14M7 5v8h2V5M12 5v8h2V5',
   keyboard: 'M3 5h18v14H3zM8 5v14M13 5v14M18 5v14M7 5v8h2V5M12 5v8h2V5',
   styles: 'M12 3a9 9 0 1 0 .01 0M12 7v5l3.5 2M12 3v1.5M21 12h-1.5M12 21v-1.5M3 12h1.5',
   maqam: 'M4 18h3v-3h3v-4h3V9h3V5h4M4 21h16',
@@ -215,6 +215,15 @@ const I: Record<string, string> = {
   plus: 'M12 5v14M5 12h14',
   play: 'M8 5l11 7-11 7z',
   stop: 'M7 7h10v10H7z',
+  pause: 'M7 5h3.500v14H7zM13.500 5H17v14h-3.500z',
+  prev: 'M14.500 6l-6 6 6 6',
+  next: 'M9.500 6l6 6-6 6',
+  back: 'M14.500 6l-6 6 6 6',
+  search: 'M10.500 4a6.500 6.500 0 1 0 .01 0M15.500 15.500L20 20',
+  repertoire: 'M4 5h16M4 10h10M4 15h7M17 11v6.500a2.300 2.300 0 1 1-1.800-2.200M17 11l3-1',
+  plus4: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z',
+  ear: 'M7 10a5 5 0 0 1 10 0c0 3-3 4-3.500 6.500-.4 2-1.500 3-3 3a2.500 2.500 0 0 1-2.500-2.500M10 10.500a2 2 0 1 1 3.500 1.300c-.8.800-1.500 1.200-1.500 2.200',
+  out: 'M13 4h7v7M20 4l-9 9M17 14v6H4V7h6',
   keys: 'M3 6h18v12H3zM9 6v7M15 6v7',
   copy: 'M8 8h11v12H8zM5 16V4h11',
   save: 'M12 4v10M8 10.500l4 4 4-4M5 19h14',

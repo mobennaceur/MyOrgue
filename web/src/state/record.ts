@@ -103,7 +103,7 @@ export async function stopRec(): Promise<void> {
       blob: wav,
     });
     await refresh();
-    say('Prise enregistrée. Elle est dans Morceaux, onglet Prises.');
+    say('Prise enregistrée : elle est dans Plus, Enregistrements.');
   } catch (e) {
     say(String((e as Error).message), 6000);
   }
@@ -132,7 +132,7 @@ const NAMES = [
     'Piano',
     'Fond',
     'Main droite',
-    'Deuxième voix',
+    'Deuxième son',
     'Couche',
     'Main gauche',
   ],
@@ -163,7 +163,7 @@ export function midiOf(rec: Float32Array, p: Panel, s: Style, title: string, mar
 /** Rend un parcours de mesures sans le jouer : son et notes. */
 export async function bounce(
   label: string,
-  styles: { s: Style; bpm: number }[],
+  styles: H.Slot[],
   chart: Uint8Array,
   seconds: number,
 ): Promise<{ wav: Blob; notes: Float32Array; p: Panel }> {
@@ -186,14 +186,7 @@ export async function bounce(
       rate,
       seconds: seconds + 8,
       voices,
-      styles: styles.map(({ s, bpm }, i) => {
-        const c = commands({ ...p, bpm }, s);
-        return {
-          slot: i,
-          buf: packStyle(s).slice().buffer as ArrayBuffer,
-          setup: new Float32Array([...c].filter(([k]) => k.startsWith('tr:') || k === 'tempo' || k === 'meter').flatMap(([, x]) => x)),
-        };
-      }),
+      styles: styles.map((q, i) => ({ slot: i, buf: packStyle(q.s).slice().buffer as ArrayBuffer, setup: new Float32Array(H.slotSetup(p, q)) })),
       chart: chart.slice().buffer as ArrayBuffer,
       script: [
         { at: 0, c: [...commands({ ...p, bpm: styles[0].bpm }, styles[0].s).values()].flat() },

@@ -21,7 +21,7 @@ const pret = await p
   .then(() => true)
   .catch(() => false);
 ok('moteur et sons prêts', pret, JSON.stringify(await p.evaluate(() => window.__orgue?.son())));
-const zone = p.locator('.screen .dial');
+const zone = p.locator('.affiche .dial');
 await zone.tap();
 const on = await p
   .waitForFunction(() => window.__orgue.son().marche === 'on', null, { timeout: 25000 })
@@ -57,7 +57,7 @@ if (on) {
     m.top > 0.05,
     `${Math.round(m.at - m.t)} ms après, crête ${m.top.toFixed(3)}, retard de l'horloge du son ${Math.round(m.trou * 1000)} ms`,
   );
-  await p.getByRole('button', { name: 'Départ', exact: true }).tap();
+  await p.getByRole('button', { name: 'Lecture', exact: true }).tap();
   await p.waitForTimeout(1500);
   ok('le rythme joue', (await raw(0)) === 1 && (await raw(11)) > 0.02);
   await p.getByRole('button', { name: 'Arrêt', exact: true }).tap();

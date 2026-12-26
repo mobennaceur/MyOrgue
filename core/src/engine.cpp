@@ -402,6 +402,7 @@ void Engine::begin() {
   counting = 0;
   sync = false;
   playing = true;
+  paused = false;
   barsPlayed = 0;
   pending = -1;
   afterFill = -1;
@@ -415,14 +416,38 @@ void Engine::begin() {
   if (metro) click(0, true);
 }
 void Engine::halt() {
-  playing = false;
+  playing = paused = false;
   counting = 0;
   pending = afterFill = -1;
+  silence();
+}
+/* Coupe les notes de l'accompagnement sans toucher à celles des mains. */
+void Engine::silence() {
   endNotes(true);
   for (auto& r : rep)
     if (r.on && !r.fromKey) {
       r.on = false;
       stopId(r.id);
+    }
+}
+/* Pause : la mesure, la variation et la place dans le morceau ne bougent plus. À la reprise, les notes tenues repartent pour la durée qui leur restait. */
+void Engine::suspend(bool on) {
+  if (!playing || paused == on) return;
+  paused = on;
+  if (on) {
+    silence();
+    return;
+  }
+  Style* y = st();
+  double at = double(bar) * y->bar + barTick;
+  for (int t = OP_BASS; t < TRACKS; t++)
+    for (int i = 0; i < y->n[section][t]; i++) {
+      Event e = y->ev[section][t][i];
+      double left = double(e.tick) + e.dur - at;
+      if (double(e.tick) >= at) break;
+      if (left < 90) continue;
+      e.dur = uint16_t(left);
+      play(t, e);
     }
 }
 void Engine::request(int s) {
@@ -857,8 +882,12 @@ void Engine::exec(const Cmd& c) {
   auto okPart = i >= 0 && i < OP_PARTS, okCh = i >= 0 && i < OP_CHANNELS;
   switch (c.op) {
     case CMD_START:
-      if (!playing) begin();
+      if (paused)
+        suspend(false);
+      else if (!playing)
+        begin();
       break;
+    case CMD_PAUSE: suspend(c.a > 0.5f); break;
     case CMD_STOP: halt(); break;
     case CMD_TOGGLE:
       if (playing || counting)
@@ -1254,8 +1283,10 @@ void Engine::step(float* outL, float* outR) {
         countIn = keep;
       }
     }
-  } else if (playing)
+  } else if (playing && !paused)
     advance(dt);
+  else if (paused)
+    now += dt;
   else {
     now += dt;
     if (metro) {
@@ -1450,6 +1481,7 @@ void Engine::publish() {
   Style* y = st();
   float* s = state;
   s[ST_PLAYING] = playing;
+  s[ST_PAUSED] = paused;
   s[ST_SECTION] = float(section);
   s[ST_NEXT] = float(pending >= 0 ? pending : afterFill);
   if (!playing && introArmed) s[ST_NEXT] = SEC_INTRO;

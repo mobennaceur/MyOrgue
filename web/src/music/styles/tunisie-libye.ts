@@ -245,89 +245,6 @@ export const TUNISIE: Style[] = [
     },
   },
   {
-    id: 'tn_bounawara',
-    fr: 'Bounawara',
-    ar: 'بونوّارة',
-    region: 'tunisie',
-    meter: '2/4',
-    num: 2,
-    beat: 480,
-    steps: 8,
-    bpm: [84, 150, 114],
-    src: 'oreille',
-    about: 'Deux temps du Sud tunisien. À valider à l’oreille.',
-    prog: { ...fete, lead: 'zurna' },
-    ots: ['mezoued', 'zurna', 'kamanja', 'org_rai'],
-    maqam: 'bayati',
-    sec: {
-      I: `tl D.DT.DT. | D.DT.DT.
-        ld 1:2 2:1 3:3 2:2 | 3:1 2:1 1:6`,
-      A: `tl D.DT.DT. | D.DT.DTK
-        bs 1:2 1:3 1:1 5,:2
-        cl ...X..X.
-        pd C?:32`,
-      B: `+A
-        dt D.DTkDTk | D.DTkDT=
-        ou 1:2 1:1 5,:2 1:1 5,:2`,
-      C: `+B
-        ld 1:2 2:1 3:3 2:2 | 3:1 4:1 3:1 2:3 1:2 | 4:2 5:1 4:3 3:2 | 2:1 3:1 2:1 1:5`,
-      D: `+C
-        bn D.DT.DT.
-        dt DkDTkDT= | D=DTkDTS
-        st 1:2. r:1 1:2. r:1 1:2 | 3:2. r:1 3:2. r:1 2:2`,
-      F: `tl D.D.D.TT
-        dt D=D=D=TS
-        bs 1:2 1:2 5,:2 7,:2`,
-      K: `tl D..D..D.
-        cl X..X..X.
-        bs 1:3 1:3 1:2`,
-      E: `tl D.DT.DT. | D.DT.DT. | D..D..D. | D.......
-        bs 1:2 1:3 1:1 5,:2 | 1:2 1:3 1:1 5,:2 | 1:3 1:3 1:2 | 1:8
-        ld 4:2 3:1 2:3 3:2 | 2:1 3:1 2:1 1:5 | 1:3 1:3 1:2 | 1:8`,
-    },
-  },
-  {
-    id: 'tn_hawzi',
-    fr: 'Mdawer hawzi',
-    ar: 'مدوّر حوزي',
-    region: 'tunisie',
-    meter: '6/4',
-    num: 6,
-    beat: 480,
-    steps: 12,
-    bpm: [80, 150, 108],
-    src: 'oreille',
-    about: 'Six temps de la chanson citadine. À valider à l’oreille.',
-    prog: malouf,
-    ots: ['kamanja', 'oud', 'qanun', 'nay'],
-    maqam: 'nahawand',
-    sec: {
-      I: `st 5:4~ 4:2~ 3:4~ 2:2~ | 3:2~ 2:2~ 1:8
-        rq D..TT.D..T.. | D..TT.D..T..`,
-      A: `rq D..TT.D..T.j | D..TTjD..T.j
-        bs 1:3 5,:3 1:3 5,:3
-        ou 1:3 1:1 5,:2 1:3 5,:3
-        pd C?:24`,
-      B: `+A
-        tb D.kTT.D.kT.k | D.kTTkD.kT=T
-        ch 1:1 3:1 5:1 5:3 4:2 3:1 2:3 | 1:1 2:1 3:1 4:3 3:2 2:1 1:3`,
-      C: `+B
-        st 5:6~ 4:3~ 3:3~ | 4:3~ 3:3~ 2:6~ | 3:6~ 4:3~ 3:3~ | 2:3~ 7,:3~ 1:6`,
-      D: `+C
-        ld r:9 5':1~ 4':1~ 3':1~ | 4':6~ r:6 | r:9 4':1~ 3':1~ 2':1~ | 1':6~ r:6
-        tb DkkTTkDkkT=T | D=kTTkD=kT=T`,
-      F: `rq D..D..TTTTTT
-        tb D=TD=TT=TT=T
-        bs 1:3 1:3 5,:3 7,:3`,
-      K: `rq J.....J.....
-        bs 1:6 1:6`,
-      E: `rq D..TT.D..T.. | D...........
-        bs 1:3 5,:3 5,:6 | 1:12
-        st 3:3~ 2:3~ 1:3~ 7,:3~ | 1:12
-        pd C:24`,
-    },
-  },
-  {
     id: 'tn_chaabi',
     fr: 'Chaabi tunisien moderne',
     ar: 'شعبي تونسي',
@@ -650,6 +567,7 @@ export const LIBYE: Style[] = [
     bpm: [64, 110, 84],
     src: 'oreille',
     about: 'Le reggae chanté en Libye depuis les années 80 : contretemps d’orgue, basse ronde. Version d’auteur.',
+    base: 'D...T...D...T...',
     prog: { ...fete, bass: 'basse', lead: 'org_rotary', chords: 'org_rotary', piano: 'guitare', strings: 'cordes' },
     ots: ['org_rotary', 'violon', 'syn_oriental', 'accordeon'],
     maqam: 'kurd',
@@ -680,12 +598,13 @@ export const LIBYE: Style[] = [
     },
   },
 ];
-export const MAGHREB: Style[] = [
+/** Grooves propres à des morceaux du répertoire : ils n’apparaissent pas dans la bibliothèque des rythmes. */
+export const SCENE: Style[] = [
   {
-    id: 'dz_rai',
-    fr: 'Raï oranais',
-    ar: 'راي وهراني',
-    region: 'maghreb',
+    id: 'scene_rai',
+    fr: 'Raï',
+    ar: 'راي',
+    region: 'perso',
     meter: '4/4',
     num: 4,
     beat: 480,
@@ -727,93 +646,6 @@ export const MAGHREB: Style[] = [
         dt TD..T.D.TD=TT=T= | D...............
         bs 1:3 1:3 5,:2 7,:4 5,:4 | 1:16
         ld 4:2 3:2 2:2 3:2 2:2 1:2 7,:4 | 1:16`,
-    },
-  },
-  {
-    id: 'dz_chaabi',
-    fr: 'Chaabi algérois',
-    ar: 'شعبي جزائري',
-    region: 'maghreb',
-    meter: '6/8',
-    num: 2,
-    beat: 720,
-    steps: 6,
-    bpm: [76, 150, 108],
-    src: 'doc',
-    about: 'Berwali à six croches : le doum tombe sur la cinquième.',
-    prog: { ...malouf, oud: 'guitare', chords: 'guitare', lead: 'kamanja', bass: 'basse', piano: 'droit' },
-    ots: ['kamanja', 'guitare', 'accordeon', 'droit'],
-    maqam: 'hijaz',
-    sec: {
-      I: `ou 1:1 3:1 5:1 4:1 3:1 2:1 | 3:1 2:1 1:1 7,:1 1:2
-        rq T.jT.j | T.jT.j`,
-      A: `tb TKTKD. | TKTKD. | TKTKD. | TKTKDk
-        rq T.jT.j
-        bs 1:3 r:1 5,:2 | 1:3 r:1 1:2
-        ou 1:1 1:1 5,:1 1:1 5,:2
-        pd C?:24`,
-      B: `+A
-        cl X..X..
-        ch C/:2 C/:1 C/:2 C/:1
-        tb TkTkDk | TkTkD= | TkTkDk | T=TkDk`,
-      C: `+B
-        st 5:3~ 4:3~ | 3:2~ 4:1~ 3:2~ 2:1~ | 3:3~ 2:3~ | 1:6`,
-      D: `+C
-        ld 5:1 6:1 5:1 4:1 3:1 4:1 | 3:1 4:1 3:1 2:1 1:1 2:1 | 3:1 2:1 3:1 4:1 3:1 2:1 | 1:6
-        pn 1:1 5:1 8:1 5:1 3:1 5:1
-        tb T=TkDk | T=TkD= | T=TkDk | T=T=DS`,
-      F: `tb T=T=T=
-        rq JJJJJJ
-        bs 1:3 7,:3`,
-      K: `tb D..D..
-        rq J..J..
-        bs 1:3 1:3`,
-      E: `tb TKTKD. | TKTKD. | D..D.. | D.....
-        rq T.jT.j | T.jT.j | J..J.. | J.....
-        bs 1:3 r:1 5,:2 | 1:3 r:1 5,:2 | 1:3 1:3 | 1:6
-        ou 4:1 3:1 2:1 3:1 2:1 1:1 | 2:1 1:1 7,:1 2:1 1:2 | 1:3 1:3 | 1:6`,
-    },
-  },
-  {
-    id: 'dz_allaoui',
-    fr: 'Allaoui',
-    ar: 'علاوي',
-    region: 'maghreb',
-    meter: '2/4',
-    num: 2,
-    beat: 480,
-    steps: 8,
-    bpm: [84, 140, 108],
-    src: 'doc',
-    about: 'Danse des épaules de l’Ouest algérien.',
-    prog: { ...fete, lead: 'zurna' },
-    ots: ['zurna', 'org_rai', 'mezoued', 'nay'],
-    maqam: 'bayati',
-    sec: {
-      I: `bn D..T..T. | D..T..T.
-        ld 1:3 2:3 3:2 | 2:3 1:5`,
-      A: `dt D.DT.DT.
-        bn D..T..T.
-        bs 1:2 1:3 1:1 5,:2
-        pd C?:32`,
-      B: `+A
-        dt D.DTkDTk | D.DTkDT=
-        cl X..X..X.
-        ou 1:2 1:1 5,:2 1:1 5,:2`,
-      C: `+B
-        ld 1:1 2:1 3:1 2:3 1:2 | 3:1 4:1 3:1 2:3 3:2 | 4:1 3:1 4:1 5:3 4:2 | 3:1 2:1 3:1 1:5`,
-      D: `+C
-        tl D.DT.DT.
-        dt DkDTkDT= | D=DTkDTS`,
-      F: `dt D=D=D=TS
-        bn D.D.D.TT
-        bs 1:2 1:2 5,:2 7,:2`,
-      K: `bn D..D..D.
-        cl X..X..X.
-        bs 1:3 1:3 1:2`,
-      E: `dt D.DT.DT. | D.DT.DT. | D..D..D. | D.......
-        bs 1:2 1:3 1:1 5,:2 | 1:2 1:3 1:1 5,:2 | 1:3 1:3 1:2 | 1:8
-        ld 4:1 3:1 2:1 3:3 2:2 | 1:1 2:1 1:1 7,:3 2:2 | 1:3 1:3 1:2 | 1:8`,
     },
   },
 ];

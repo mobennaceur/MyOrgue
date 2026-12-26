@@ -4,7 +4,7 @@
 #include "voice.h"
 #include <atomic>
 namespace orgue {
-constexpr int VOICES = 112, PROGS = 512, STYLES = 8, PPQ = 480, TRACKS = 10, BASE_TRACKS = 10;
+constexpr int VOICES = 112, PROGS = 512, STYLES = 12, PPQ = 480, TRACKS = 10, BASE_TRACKS = 10;
 
 // ---------- style ----------
 struct Event {
@@ -160,7 +160,7 @@ class Engine {
   Style* style[STYLES] = {};
   Setup* setup[STYLES] = {};
   int cur = 0, wantStyle = -1;
-  bool playing = false, sync = false, autoFill = true, acmp = true, haveChord = false;
+  bool playing = false, paused = false, sync = false, autoFill = true, acmp = true, haveChord = false;
   int section = SEC_A, mainSec = SEC_A, pending = -1, afterFill = -1, bar = 0, barsPlayed = 0, idx[TRACKS] = {};
   bool introArmed = false;
   double barTick = 0, now = 0;
@@ -249,6 +249,8 @@ class Engine {
   void useStyle(int i);
   void begin();
   void halt();
+  void suspend(bool on);
+  void silence();
   void setSection(int s, bool keepBeat);
   void request(int s);
   void nextBar();

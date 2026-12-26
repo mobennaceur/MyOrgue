@@ -6,20 +6,23 @@ import { maqamCommands, styleCommands } from '../web/src/music/panel.ts';
 import { maqamById } from '../web/src/music/maqam.ts';
 import { VOICES } from '../web/src/music/voices.ts';
 import { chartOf, PIECES, pieceSeconds, pieceStyles } from '../web/src/music/pieces.ts';
+import { FICHES, pieceDe } from '../web/src/music/repertoire.ts';
 const out = new URL('../build/styles/', import.meta.url);
 mkdirSync(out, { recursive: true });
 for (const s of STYLES) writeFileSync(new URL(s.id + '.ost', out), pack(s));
-const pieces = PIECES.map((p) => {
+const pieces = [...PIECES, ...FICHES.map(pieceDe)].map((p) => {
   const m = maqamById(p.maqam);
   return {
     id: p.id,
+    fiche: !!p.fiche,
     bars: p.plan.reduce((n, x) => n + x.roots.length, 0),
     seconds: pieceSeconds(p),
     chart: [...chartOf(p, 0)],
     tune: maqamCommands(m, p.tonic, 'egal'),
-    styles: pieceStyles(p).map(({ s, bpm }, i) => {
+    styles: pieceStyles(p).map(({ s, bpm, maqam, tonic }, i) => {
       writeFileSync(new URL(`m-${p.id}-${i}.ost`, out), pack(s));
-      return { q: toQuarter(s, bpm), cmds: styleCommands(s) };
+      const n = maqamById(maqam ?? p.maqam);
+      return { q: toQuarter(s, bpm), cmds: styleCommands(s), tune: maqamCommands(n, tonic ?? p.tonic, 'egal') };
     }),
   };
 });
@@ -43,4 +46,4 @@ writeFileSync(
     }),
   }),
 );
-console.log(STYLES.length, 'rythmes,', pieces.length, 'morceaux');
+console.log(STYLES.length, 'rythmes,', PIECES.length, 'morceaux,', FICHES.length, 'fiches du répertoire');

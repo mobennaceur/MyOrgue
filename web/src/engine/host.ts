@@ -18,6 +18,8 @@ export const power = signal<Power>('off'),
 /** Dernier état brut du moteur, lu par les dessins animés sans passer par Preact. */
 export const raw = new Float32Array(64);
 export const playing = signal(false),
+  paused = signal(false),
+  liveSlot = signal(0),
   section = signal(1),
   next = signal(-1),
   bar = signal(0),
@@ -32,15 +34,22 @@ export const playing = signal(false),
   audioOn = signal(false),
   chartPos = signal(0),
   liveStyle = signal('');
+/** Rythme d'un morceau : ses instruments, son tempo et, s'il module, son maqâm. */
+export interface Slot {
+  s: Style;
+  bpm: number;
+  maqam?: string;
+  tonic?: number;
+}
 export let link: Link | null = null;
 const sent = new Map<string, Cmd>(),
   have = new Set<number>(),
   asked = new Set<string>(),
-  slots: string[] = new Array(8).fill('');
+  slots: string[] = new Array(12).fill('');
 let slot = 0,
   styleKey = '',
   last: { p: Panel; s: Style } | null = null,
-  pieces: { s: Style; bpm: number }[] = [],
+  pieces: Slot[] = [],
   road: Uint8Array | null = null, // grille d'accords en place
   up = false, // le moteur reçoit réglages et sons, même tant qu'iOS retient la sortie
   building: Promise<void> | null = null,
@@ -62,6 +71,8 @@ const events: Events = {
     const was = playing.peek();
     batch(() => {
       playing.value = s[O.ST_PLAYING] > 0;
+      paused.value = s[O.ST_PAUSED] > 0;
+      liveSlot.value = s[O.ST_STYLE];
       section.value = s[O.ST_SECTION];
       next.value = s[O.ST_NEXT];
       bar.value = s[O.ST_BAR];
@@ -255,7 +266,11 @@ export function need(ids: string[]): void {
   }
 }
 const styled = (k: string) => k.startsWith('tr:') || k === 'tempo' || k === 'meter',
-  flat = (m: Map<string, Cmd>) => [...m].filter(([k]) => styled(k)).flatMap(([, c]) => c);
+  modal = (k: string) => /^(ct|dg)\d|^tonic$/.test(k),
+  flat = (m: Map<string, Cmd>, withMaqam = false) => [...m].filter(([k]) => styled(k) || (withMaqam && modal(k))).flatMap(([, c]) => c);
+/** Réglages d'une case de morceau : ils partent avec le rythme, au premier temps, maqâm compris. */
+export const slotSetup = (p: Panel, q: Slot): number[] =>
+  flat(commands({ ...p, bpm: q.bpm, ...(q.maqam ? { maqam: q.maqam, tonic: q.tonic ?? p.tonic, custom: {} } : {}) }, q.s), !!q.maqam);
 /** Compare le panneau à ce que le moteur connaît déjà et envoie la différence. */
 export function push(p: Panel, s: Style): void {
   last = { p, s };
@@ -290,27 +305,31 @@ export function push(p: Panel, s: Style): void {
   if (out.length) link.cmds(out.flat());
   if (moved && !pieces.length) link.cmds([O.CMD_STYLE, slot, 0, 0, 0]);
   if (touched && !moved) link.setup(slot, flat(now));
-  if (touched) pieces.forEach((q, i) => link!.setup(4 + i, flat(commands({ ...p, bpm: q.bpm }, q.s))));
+  if (touched) pieces.forEach((q, i) => link!.setup(4 + i, slotSetup(p, q)));
 }
-/** Morceau à plusieurs rythmes : chacun est prêt dans sa case (4 à 7), avec ses instruments et son tempo. */
-export function loadPieces(list: { s: Style; bpm: number }[]): void {
-  pieces = list;
+/** Morceau à plusieurs rythmes : chacun est prêt dans sa case (4 à 11), avec ses instruments, son tempo et son maqâm. */
+export function loadPieces(list: Slot[]): void {
+  pieces = list.slice(0, 8);
   const p = last?.p;
   if (!link || !p || !up) return;
-  list.forEach(({ s, bpm }, i) => {
-    const q = { ...p, bpm };
-    link!.style(4 + i, pack(s));
-    link!.setup(4 + i, flat(commands(q, s)));
-    slots[4 + i] = s.id;
-    need(voicesOf(q, s));
+  pieces.forEach((q, i) => {
+    link!.style(4 + i, pack(q.s));
+    link!.setup(4 + i, slotSetup(p, q));
+    slots[4 + i] = q.s.id;
+    need(voicesOf({ ...p, bpm: q.bpm }, q.s));
   });
-  if (list.length) send([O.CMD_STYLE, 4]);
+  if (pieces.length) send([O.CMD_STYLE, 4]);
 }
-/** Fin du morceau : le rythme du panneau reprend sa place, avec ses propres sons. */
+/** Fin du morceau : le rythme et le maqâm du panneau reprennent leur place. */
 export function leavePieces(): void {
   if (!pieces.length) return;
+  const module = pieces.some((q) => q.maqam);
   pieces = [];
   send([O.CMD_CHART, 0], [O.CMD_STYLE, slot]);
+  if (module) {
+    for (const k of [...sent.keys()]) if (modal(k)) sent.delete(k);
+    if (last) push(last.p, last.s);
+  }
 }
 export const inPiece = (): boolean => pieces.length > 0;
 /** Relance un essai de chargement après une coupure réseau. */

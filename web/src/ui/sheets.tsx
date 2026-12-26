@@ -8,6 +8,8 @@ import { PART_NAMES, SoundEditor, VoicePicker } from './voices.tsx';
 import { TrackEditor } from './mixer.tsx';
 import { StyleEditor } from './editor.tsx';
 import { PieceEditor } from './pieces.tsx';
+import { Arrangeur, ChoixMaqam, ChoixRythme } from './jouer.tsx';
+import { FicheSheet } from './repertoire.tsx';
 const pct = (v: number) => Math.round(v * 100) + ' %',
   db = (v: number) => (v > 0 ? '+' : '') + v.toFixed(1).replace('.', ',') + ' dB';
 export const REVERBS = [
@@ -85,9 +87,7 @@ function Effects() {
           reset={0}
         />
       ))}
-      <p class="note wide">
-        Chaque voix a son propre envoi vers ces effets : ouvrez le réglage de la voix, ou la table de mixage pour l’accompagnement.
-      </p>
+      <p class="note wide">Chaque son a son propre envoi vers ces effets : ouvrez le réglage du son, ou le mixage pour l’accompagnement.</p>
     </div>
   );
 }
@@ -118,7 +118,7 @@ function Memory() {
       <p class="note">
         {saving.value
           ? 'Choisissez la case où garder les réglages actuels.'
-          : 'Une mémoire rappelle les voix, le rythme, le tempo, le maqâm, les effets et le mixage.'}
+          : 'Une mémoire rappelle les sons, le rythme, le tempo, le maqâm, les effets et le mixage.'}
       </p>
       <div class="slots">
         {Array.from({ length: 8 }, (_, i) => {
@@ -195,21 +195,19 @@ export function Sheets() {
   if (!s) return null;
   const [kind, arg] = s.split(':'),
     title =
-      kind === 'voice'
-        ? PART_NAMES[arg as PartId]
-        : kind === 'sound'
-          ? 'Réglage du son'
-          : kind === 'effects'
-            ? 'Effets'
-            : kind === 'memory'
-              ? 'Mémoires'
-              : kind === 'track'
-                ? 'Piste'
-                : kind === 'editor'
-                  ? 'Mon rythme'
-                  : kind === 'piece'
-                    ? 'Mon morceau'
-                    : '';
+      {
+        voice: arg === 'main' ? 'Choisir un son' : PART_NAMES[arg as PartId],
+        sound: 'Réglage du son',
+        effects: 'Effets',
+        memory: 'Mémoires',
+        track: 'Piste',
+        editor: 'Mon rythme',
+        piece: 'Mon morceau',
+        rythme: 'Choisir un rythme',
+        maqam: 'Choisir un maqâm',
+        arrangeur: 'Arrangeur',
+        fiche: 'Répertoire',
+      }[kind] ?? '';
   return (
     <section class={cx('sheet', 'sh-' + kind)} aria-label={title}>
       <header>
@@ -219,7 +217,7 @@ export function Sheets() {
             <Icon n="edit" /> Régler ce son
           </Btn>
         )}
-        {kind === 'sound' && <Btn onClick={() => (sheet.value = 'voice:' + arg)}>Changer de voix</Btn>}
+        {kind === 'sound' && <Btn onClick={() => (sheet.value = 'voice:' + arg)}>Changer de son</Btn>}
         <Btn cls="icon-btn" label="Fermer" onClick={() => (sheet.value = '')}>
           <Icon n="close" />
         </Btn>
@@ -239,6 +237,14 @@ export function Sheets() {
           <StyleEditor id={arg} />
         ) : kind === 'piece' ? (
           <PieceEditor id={arg} />
+        ) : kind === 'rythme' ? (
+          <ChoixRythme />
+        ) : kind === 'maqam' ? (
+          <ChoixMaqam />
+        ) : kind === 'arrangeur' ? (
+          <Arrangeur />
+        ) : kind === 'fiche' ? (
+          <FicheSheet id={arg} key={arg} />
         ) : null}
       </div>
     </section>

@@ -22,7 +22,7 @@ final class Safari: XCTestCase {
   func tip() { if let x = find(safari, ["xmark.circle.fill", "Fermer", "Close"], 3) { x.tap(); rest(1) } }
   /// Premier toucher de la page : l'écran central dit si le son est parti.
   func first(_ app: XCUIApplication) -> Bool {
-    let hint = app.webViews.staticTexts["Touchez le clavier pour jouer"].firstMatch
+    let hint = app.webViews.staticTexts["Touchez le clavier ou Lecture"].firstMatch
     for k in 1...3 { guard play(app) else { return false }; if within(3, { !hint.exists }) { return true }; print("ORGUE-NOTE toucher \(k) sans effet"); if app == safari { tip() } }
     return false
   }
@@ -32,6 +32,8 @@ final class Safari: XCTestCase {
     guard b.waitForExistence(timeout: seconds), let f = (try? b.snapshot())?.frame, f.width > 1 else { return false }
     app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: f.midX, dy: f.midY)).tap(); return true
   }
+  /// Un élément dont le nom commence ainsi apparaît à temps.
+  func named(_ name: String, _ seconds: Double) -> Bool { let e = web.webViews.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH %@", name)).firstMatch; return within(seconds) { e.exists } }
   func open(_ url: String) { safari.launch(); safari.open(URL(string: url)!); rest(2) }
   func find(_ app: XCUIApplication, _ names: [String], _ seconds: Double) -> XCUIElement? {
     var got: XCUIElement?
@@ -43,11 +45,11 @@ final class Safari: XCTestCase {
   func testAvant() throws {
     open("http://localhost:8113/"); XCTAssertTrue(press(safari, "Allumer", 60)); rest(6); step("avant-touche"); XCTAssertTrue(play(safari)); rest(2.5); step("fin"); shot("avant")
   }
-  /// Dans un cadre réglé comme celui de l'aperçu : premier toucher sur une touche, puis Départ.
+  /// Dans un cadre réglé comme celui de l'aperçu : premier toucher sur une touche, puis Lecture.
   func testCadre() throws {
     continueAfterFailure = true
     open("http://localhost:8111/"); XCTAssertTrue(keys(safari).waitForExistence(timeout: 60)); rest(5); tip(); shot("cadre"); step("cadre-attente"); rest(1.2)
-    step("cadre-touche"); XCTAssertTrue(first(safari)); rest(2.5); step("cadre-rythme"); XCTAssertTrue(press(safari, "Départ")); rest(3); step("fin"); shot("cadre-joue"); _ = press(safari, "Arrêt")
+    step("cadre-touche"); XCTAssertTrue(first(safari)); rest(2.5); step("cadre-rythme"); XCTAssertTrue(press(safari, "Lecture")); rest(3); step("fin"); shot("cadre-joue"); _ = press(safari, "Arrêt")
   }
   /// L'adresse publique, sans rien d'ajouté à la page : installation, jeu, puis ce que l'application dit d'elle-même dans ses réglages.
   func testAdresse() throws {
@@ -55,8 +57,13 @@ final class Safari: XCTestCase {
     continueAfterFailure = true; page = url; open(url)
     guard install() else { return }
     XCTAssertTrue(keys(web).waitForExistence(timeout: 60), "la version installée ne s'ouvre pas"); rest(5); shot("adresse-installee"); XCTAssertTrue(first(web), "le premier toucher n'ouvre pas le son")
-    XCTAssertTrue(press(web, "Départ")); rest(3); XCTAssertTrue(web.webViews.descendants(matching: .any).matching(NSPredicate(format: "label == %@", "Arrêt")).firstMatch.exists, "le rythme ne part pas"); shot("adresse-joue"); _ = press(web, "Arrêt")
-    XCTAssertTrue(press(web, "Réglages")); XCTAssertTrue(press(web, "Vérifier le son")); rest(3); shot("adresse-reglages")
+    XCTAssertTrue(press(web, "Lecture")); rest(3); XCTAssertTrue(web.webViews.descendants(matching: .any).matching(NSPredicate(format: "label == %@", "Arrêt")).firstMatch.exists, "le rythme ne part pas"); shot("adresse-joue")
+    XCTAssertTrue(press(web, "Pause"), "pas de bouton Pause"); XCTAssertTrue(named("Reprendre", 5), "la pause ne se fait pas"); XCTAssertTrue(press(web, "Reprendre")); rest(1); _ = press(web, "Arrêt")
+    // bibliothèques : un rythme écouté, une chanson, son extrait officiel venu d'Internet
+    XCTAssertTrue(press(web, "Rythmes")); XCTAssertTrue(press(web, "Écouter Fazzani")); XCTAssertTrue(named("Arrêter Fazzani", 6), "le rythme écouté ne part pas"); shot("adresse-rythmes"); _ = press(web, "Arrêt")
+    XCTAssertTrue(press(web, "Répertoire")); XCTAssertTrue(press(web, "Oum Kalthoum")); XCTAssertTrue(press(web, "Enta Omri")); XCTAssertTrue(press(web, "Écouter l’extrait officiel de l’original")); XCTAssertTrue(named("Arrêter l’extrait", 20), "l'extrait officiel ne joue pas"); rest(3); shot("adresse-chanson")
+    XCTAssertTrue(press(web, "Jouer l’accompagnement original")); XCTAssertTrue(named("Pause", 15), "l'accompagnement ne part pas"); rest(2); shot("adresse-accompagnement"); _ = press(web, "Arrêt"); _ = press(web, "Fermer")
+    XCTAssertTrue(press(web, "Plus")); XCTAssertTrue(press(web, "Réglages")); XCTAssertTrue(press(web, "Vérifier le son")); rest(3); shot("adresse-reglages")
     let said = { self.web.webViews.staticTexts.allElementsBoundByIndex.map(\.label).joined(separator: " ") }
     for t in ["La note est sortie de MyOrgue", "sans effet sur MyOrgue"] { XCTAssertTrue(said().contains(t), "les réglages ne disent pas « \(t) »") }
     XCTAssertTrue(within(60) { said().contains("banques de sons sont dans l’appareil") }, "les sons ne sont pas rangés dans le téléphone"); let s = said(); print("ORGUE-DIT \(s.prefix(420))")
@@ -75,12 +82,12 @@ final class Safari: XCTestCase {
     continueAfterFailure = true
     open(page); guard install() else { return }
     XCTAssertTrue(keys(web).waitForExistence(timeout: 60), "la version installée ne s'ouvre pas"); rest(4); shot("installee"); step("installee-attente"); rest(1.2)
-    step("installee-touche"); XCTAssertTrue(first(web)); rest(2.5); step("installee-rythme"); XCTAssertTrue(press(web, "Départ")); rest(3); shot("installee-joue"); step("sortie"); XCUIDevice.shared.press(.home); rest(2); step("installee-dehors"); rest(4)
+    step("installee-touche"); XCTAssertTrue(first(web)); rest(2.5); step("installee-rythme"); XCTAssertTrue(press(web, "Lecture")); rest(3); shot("installee-joue"); step("sortie"); XCUIDevice.shared.press(.home); rest(2); step("installee-dehors"); rest(4)
     // l'accompagnement continue-t-il écran verrouillé ?
     let lock = NSSelectorFromString("pressLockButton"); if XCUIDevice.shared.responds(to: lock) { step("bascule"); XCUIDevice.shared.perform(lock); rest(2); step("installee-verrouillee"); rest(5); step("bascule"); XCUIDevice.shared.perform(lock); rest(2); shot("verrouille"); XCUIDevice.shared.press(.home); rest(1); home.swipeUp(); rest(2) }
     web.activate(); rest(2); step("installee-arret"); XCTAssertTrue(press(web, "Arrêt")); rest(2); step("installee-retour"); XCTAssertTrue(play(web, 0.75)); rest(2.5); step("installee-fin"); shot("installee-retour"); rest(3)
     web.terminate(); FileManager.default.createFile(atPath: "/tmp/orgue-coupe", contents: Data()); rest(1); XCTAssertTrue(icon()); XCTAssertTrue(keys(web).waitForExistence(timeout: 60), "sans réseau, l'application ne s'ouvre pas"); rest(3)
-    step("coupee-touche"); XCTAssertTrue(first(web)); rest(2.5); step("coupee-rythme"); XCTAssertTrue(press(web, "Départ")); rest(3); step("fin"); shot("sans-reseau"); try? FileManager.default.removeItem(atPath: "/tmp/orgue-coupe"); _ = press(web, "Arrêt"); web.terminate()
+    step("coupee-touche"); XCTAssertTrue(first(web)); rest(2.5); step("coupee-rythme"); XCTAssertTrue(press(web, "Lecture")); rest(3); step("fin"); shot("sans-reseau"); try? FileManager.default.removeItem(atPath: "/tmp/orgue-coupe"); _ = press(web, "Arrêt"); web.terminate()
   }
   /// Dans l'onglet, sans installer : la touche est jouée tout de suite, avant la fin du chargement.
   func testOnglet() throws {
