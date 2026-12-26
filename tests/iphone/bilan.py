@@ -13,7 +13,7 @@ def span(name, page):
 def seen(name, page):
     L = [r for r in span(name, page) if r['k'] == 'etat']; G = [r for r in span(name, page) if r['k'] == 'geste']
     last = L[-1] if L else {}; return max([r['crete'] for r in L] or [0]), last, G
-STEPS = (('avant-touche', 'avant', None), ('cadre-attente', 'cadre', 'attente'), ('cadre-touche', 'cadre', 'son'), ('cadre-rythme', 'cadre', 'rythme'), ('installee-attente', 'seule', 'attente'), ('installee-touche', 'seule', 'son'), ('installee-rythme', 'seule', 'rythme'), ('installee-dehors', 'seule', 'rythme'), ('installee-verrouillee', 'seule', 'rythme'), ('installee-arret', 'seule', None), ('installee-retour', 'seule', 'son'), ('coupee-touche', 'seule', 'son'), ('coupee-rythme', 'seule', 'rythme'))
+STEPS = (('avant-touche', 'avant', None), ('cadre-attente', 'cadre', 'attente'), ('cadre-touche', 'cadre', 'son'), ('cadre-rythme', 'cadre', 'rythme'), ('installee-attente', 'seule', 'attente'), ('installee-touche', 'seule', 'son'), ('installee-rythme', 'seule', 'rythme'), ('installee-dehors', 'seule', 'rythme'), ('installee-verrouillee', 'seule', 'rythme'), ('installee-arret', 'seule', None), ('installee-retour', 'seule', 'son'), ('coupee-touche', 'seule', 'son'), ('coupee-rythme', 'seule', 'rythme'), ('onglet-touche', 'seule', 'son'))
 for name, page, what in STEPS:
     if not any(n == name for _, n in S): continue
     top, last, G = seen(name, page); info = f"crête {top:.3f}, joue {last.get('joue')}, vue {last.get('vue')}, sortie {last.get('ctx')}, réglage {last.get('reglage')}, {json.dumps(last.get('son'), ensure_ascii=False)}, gestes {[(g['g'], g.get('actif')) for g in G][:4]}"

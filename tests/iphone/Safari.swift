@@ -46,7 +46,7 @@ final class Safari: XCTestCase {
     continueAfterFailure = true
     open("http://localhost:8110/MyOrgue/"); XCTAssertTrue(safari.webViews.staticTexts["Installez MyOrgue sur l’iPhone"].waitForExistence(timeout: 60), "la page d'installation manque"); rest(2); shot("safari")
     let all = safari.webViews.staticTexts.allElementsBoundByIndex.map(\.label).joined(separator: " "), r = try! NSRegularExpression(pattern: "«\\s*([^«»]+?)\\s*»"), words = r.matches(in: all, range: NSRange(all.startIndex..., in: all)).map { String(all[Range($0.range(at: 1), in: all)!]) }
-    print("ORGUE-MOTS \(words.joined(separator: " | "))"); guard words.count >= 3, let add = follow(words) else { XCTFail("les étapes ne mènent pas au bout"); return }
+    step("page"); print("ORGUE-MOTS \(words.joined(separator: " | "))"); guard words.count >= 3, let add = follow(words) else { XCTFail("les étapes ne mènent pas au bout"); return }
     add.tap(); rest(5); shot("icone"); guard icon() else { XCTFail("pas d'icône sur l'écran d'accueil"); return }
     XCTAssertTrue(keys(web).waitForExistence(timeout: 60), "la version installée ne s'ouvre pas"); rest(4); shot("installee"); step("installee-attente"); rest(1.2)
     step("installee-touche"); XCTAssertTrue(play(web)); rest(2.5); step("installee-rythme"); XCTAssertTrue(press(web, "Départ")); rest(3); shot("installee-joue"); step("sortie"); XCUIDevice.shared.press(.home); rest(2); step("installee-dehors"); rest(4)
@@ -56,6 +56,10 @@ final class Safari: XCTestCase {
     web.terminate(); FileManager.default.createFile(atPath: "/tmp/orgue-coupe", contents: Data()); rest(1); XCTAssertTrue(icon()); XCTAssertTrue(keys(web).waitForExistence(timeout: 60), "sans réseau, l'application ne s'ouvre pas"); rest(3)
     step("coupee-touche"); XCTAssertTrue(play(web)); rest(2.5); step("coupee-rythme"); XCTAssertTrue(press(web, "Départ")); rest(3); step("fin"); shot("sans-reseau"); try? FileManager.default.removeItem(atPath: "/tmp/orgue-coupe")
   }
+  /// Dans l'onglet, sans installer : la touche est jouée tout de suite, avant la fin du chargement.
+  func testOnglet() throws {
+    open("http://localhost:8110/MyOrgue/"); step("onglet-ouvert"); XCTAssertTrue(press(safari, "Jouer ici sans installer", 40)); step("onglet-touche"); XCTAssertTrue(play(safari)); rest(4); step("fin"); shot("onglet")
+  }
   func icon() -> Bool { let i = home.icons["MyOrgue"].firstMatch; for k in 0..<6 { XCUIDevice.shared.press(.home); rest(1.5); if k > 1 { home.swipeLeft(); rest(1.5) }; if i.exists && i.isHittable { i.tap(); return true } }; return false }
   /// Trois points, Partager, Sur l'écran d'accueil, Ajouter : les mots viennent de la page.
   func follow(_ words: [String]) -> XCUIElement? {
@@ -63,7 +67,7 @@ final class Safari: XCTestCase {
       if let d = dots() { d.tap(); rest(1.5) }
       let share = safari.buttons[words[0]].firstMatch
       if share.waitForExistence(timeout: 10) {
-        share.tap(); rest(4); shot("partage"); let row = safari.cells[words[1]].firstMatch; _ = row.waitForExistence(timeout: 20)
+        step("partage"); share.tap(); rest(4); shot("partage"); let row = safari.cells[words[1]].firstMatch; _ = row.waitForExistence(timeout: 20)
         for _ in 0..<8 where !(row.exists && row.isHittable) { safari.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.8)).press(forDuration: 0.05, thenDragTo: safari.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.25))); rest(1.2) }
         if row.exists && row.isHittable { row.tap(); let add = safari.buttons[words[2]].firstMatch; if within(40, { add.exists && add.isEnabled }) { rest(1); shot("ajouter"); return add } }
       }
