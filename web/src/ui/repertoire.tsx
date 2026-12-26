@@ -226,7 +226,7 @@ function Miens() {
   );
 }
 /* ---------- fiche d'une chanson ---------- */
-const doute = (x: 'doc' | 'propose') => (x === 'doc' ? null : <em class="propose">proposé</em>);
+const doute = (x: 'doc' | 'propose', plusieurs = false) => (x === 'doc' ? null : <em class="propose">{plusieurs ? 'proposés' : 'proposé'}</em>);
 /** Bouton officiel d'Apple, demandé à côté de chaque extrait ; un bouton de texte le remplace hors connexion. */
 const BADGE = 'https://toolbox.marketingtools.apple.com/api/badges/listen-on-apple-music/badge/fr-fr?size=250x83',
   pastille = signal(true);
@@ -349,7 +349,7 @@ export function FicheSheet({ id }: { id: string }) {
       </section>
       <section>
         <h3>
-          {rythmes.length > 1 ? 'Ses rythmes' : 'Son rythme'} {doute(f.sur.rythme)}
+          {rythmes.length > 1 ? 'Ses rythmes' : 'Son rythme'} {doute(f.sur.rythme, rythmes.length > 1)}
         </h3>
         <ul class="rythmes">
           {rythmes.map((r) => {
