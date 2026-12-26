@@ -1,0 +1,9 @@
+build/
+web/dist/
+web/node_modules/
+ios/MyOrgue/web/
+ios/build/
+__pycache__/
+*.pyc
+.DS_Store
+xcuserdata/

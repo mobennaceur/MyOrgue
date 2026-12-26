@@ -1,0 +1,26 @@
+name: Essais
+# Moteur, rythmes et interface, sur chaque envoi. Machine Linux, peu coûteuse.
+on:
+  push: { branches: [main] }
+  pull_request:
+  workflow_dispatch:
+permissions: { contents: read }
+defaults: { run: { shell: bash } }
+concurrency: { group: "essais-${{ github.ref }}", cancel-in-progress: true }
+jobs:
+  essais:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24, cache: npm, cache-dependency-path: web/package-lock.json }
+      - run: sudo apt-get install -y -qq g++ && pip install --break-system-packages numpy scipy
+      - run: npm ci
+        working-directory: web
+      - name: Moteur
+        run: sh core/build.sh natif && g++ -std=c++17 -O2 -o build/essai tests/native/check.cpp -Lbuild -lorgue -Icore/include -Icore/src && LD_LIBRARY_PATH=build build/essai
+      - name: Rythmes et morceaux
+        run: node --no-warnings --test tests/web/*.test.mjs && node --no-warnings tools/exporter-styles.mjs && python3 tests/native/arrangeur.py
+      - name: Interface
+        run: cd web && npm run check && npm run build && npx playwright-core install --with-deps chromium && node ../tests/web/parcours.mjs
