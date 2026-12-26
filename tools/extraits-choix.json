@@ -1,0 +1,236 @@
+{
+ "choix": {
+  "alf_leila": [
+   1848902789
+  ],
+  "sirat_hob": [
+   623239105
+  ],
+  "hazihi_laylati": [
+   580569326
+  ],
+  "howa_sahih": [
+   580569533
+  ],
+  "lessa_faker": [
+   580576453
+  ],
+  "ahwak": [
+   844361504
+  ],
+  "sawah": [
+   843314763
+  ],
+  "tawba": [
+   844361546
+  ],
+  "hasb_wedad": [
+   843560992
+  ],
+  "gana_hawa": [
+   842598470
+  ],
+  "hawa_hawaya": [
+   842598469
+  ],
+  "zay_hawa": [
+   1098028306
+  ],
+  "mawoud": [
+   778587235
+  ],
+  "hawel": [
+   843463814
+  ],
+  "rissala": [
+   843695552
+  ],
+  "fatet": [
+   843726651
+  ],
+  "nebtedi": [
+   843224914
+  ],
+  "fengan": [
+   842534673
+  ],
+  "didi": [
+   1566382631
+  ],
+  "el_arbi": [
+   1566382642
+  ],
+  "wahrane": [
+   1444078690
+  ],
+  "nssi": [
+   1443635705
+  ],
+  "abdel_kader": [
+   1443635845
+  ],
+  "bakhta": [
+   1443635691
+  ],
+  "aicha": [
+   1444006076
+  ],
+  "chebba": [
+   1576214286
+  ],
+  "cest_la_vie": [
+   1443473542
+  ],
+  "bawaddaak": [
+   1599501244
+  ],
+  "faqadtak": [
+   1400508097
+  ],
+  "setta_sobh": [
+   1400508284
+  ],
+  "bouchret": [
+   903037731
+  ],
+  "jabal": [
+   899117581
+  ],
+  "bont_arid": [
+   1527873677
+  ],
+  "bahr_choq": [
+   1400508289
+  ],
+  "ma_yeswa": [
+   1599527637
+  ],
+  "ahebbak": [
+   1330913310
+  ],
+  "raheeb": [
+   1599571265
+  ],
+  "tayeb_galb": [
+   1599599478
+  ],
+  "rouhi": [
+   1599656540
+  ],
+  "taer_achjan": [
+   1599608429
+  ],
+  "ahibbak_leih": [
+   1599571262
+  ],
+  "abki": [
+   1599599481
+  ],
+  "astaktharak": [
+   1599599688
+  ],
+  "hobbak_gheir": [
+   1866664139
+  ],
+  "mawed_leila": [
+   1866663940
+  ],
+  "rahou": [
+   1866663943
+  ],
+  "hazzak": [
+   1866663944
+  ],
+  "ma_bqi": [
+   1866663945
+  ],
+  "mohtaj_laha": [
+   1866697819
+  ],
+  "jitak_habibi": [
+   6799910081
+  ],
+  "chakhbarak": [
+   1134145118
+  ],
+  "ahrajtni": [
+   837634443
+  ],
+  "kollek_nazar": [
+   1846589987,
+   "ae"
+  ]
+ },
+ "cherche": {
+  "enta_omri": [
+   "ام كلثوم انت عمري",
+   "Om Kalthoum Enta Omry",
+   "Oum Kalsoum Inta Omri"
+  ],
+  "atlal": [
+   "ام كلثوم الاطلال",
+   "Om Kalthoum El Atlal"
+  ],
+  "baid_annak": [
+   "ام كلثوم بعيد عنك",
+   "Om Kalthoum Baeed Anak"
+  ],
+  "enta_hob": [
+   "ام كلثوم انت الحب",
+   "Om Kalthoum Enta El Hob"
+  ],
+  "amal_hayati": [
+   "ام كلثوم امل حياتي",
+   "Om Kalthoum Amal Hayaty"
+  ],
+  "fakarouni": [
+   "ام كلثوم فكروني",
+   "Om Kalthoum Fakarony"
+  ],
+  "fat_miad": [
+   "ام كلثوم فات الميعاد",
+   "Om Kalthoum Fat El Maad"
+  ],
+  "hob_eih": [
+   "ام كلثوم حب ايه",
+   "Om Kalthoum Hob Eh"
+  ],
+  "lel_sabr": [
+   "ام كلثوم للصبر حدود",
+   "Om Kalthoum Lel Sabr Hedood"
+  ],
+  "khayyam": [
+   "ام كلثوم رباعيات الخيام",
+   "Om Kalthoum Robaeyat El Khayam"
+  ],
+  "leilet_hob": [
+   "ام كلثوم ليلة حب",
+   "Om Kalthoum Lailet Hob"
+  ],
+  "ghali": [
+   "عبدالمجيد عبدالله غالي",
+   "Abdul Majeed Abdullah Ghali"
+  ],
+  "mant_rayeg": [
+   "عبدالمجيد عبدالله مانت رايق",
+   "Abdul Majeed Abdullah Mant Rayeq"
+  ],
+  "galbi": [
+   "عبدالمجيد عبدالله قلبي يسلم عليك",
+   "Abdul Majeed Abdullah Galbi Yesalem"
+  ],
+  "leila_law": [
+   "عبدالرب ادريس ليلة لو باقي ليلة",
+   "عبدالرب ادريس ليله",
+   "Abdul Rab Idris Laila Law Baqi"
+  ],
+  "ya_zein": [
+   "عبدالرب ادريس يا زين حبك",
+   "عبدالرب ادريس"
+  ],
+  "abaatidher": [
+   "محمد عبده ابعتذر",
+   "Mohammed Abdo Abaatether"
+  ]
+ }
+}

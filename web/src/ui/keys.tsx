@@ -4,7 +4,7 @@ import { useEffect, useRef } from 'preact/hooks';
 import * as H from '../engine/host.ts';
 import * as O from '../engine/ops.ts';
 import { ARABIC, isQuarter, SOLFEGE } from '../music/maqam.ts';
-import { cents, maqam, panel, prefs, quarter, setPrefs } from '../state/store.ts';
+import { cents, maqam, panel, prefs, quarter, setPrefs, tonic as toniqueEnCours } from '../state/store.ts';
 import { cx } from './bits.tsx';
 export const LOW = 36,
   HIGH = 96;
@@ -19,6 +19,22 @@ export const catchKey = (f: ((k: number) => void) | null): void => {
   catcher = f;
 };
 export const autoKeys = (w: number): number => (w > 620 ? 36 : w > 480 ? 21 : 14);
+/** Lettres du clavier de l'ordinateur, montrées sur les touches d'un grand écran. AZERTY par défaut ; chaque frappe corrige. */
+export const lettres = signal<{ base: number; vu: boolean; noms: Record<string, string> }>({
+  base: 60,
+  vu: false,
+  noms: { KeyA: 'Q', KeyW: 'Z', KeyS: 'S', KeyE: 'E', KeyD: 'D', KeyF: 'F', KeyT: 'T', KeyG: 'G', KeyY: 'Y', KeyH: 'H', KeyU: 'U', KeyJ: 'J', KeyK: 'K', KeyO: 'O', KeyL: 'L', KeyP: 'P', Semicolon: 'M', Quote: 'ù' },
+});
+const RANGEE = ['KeyA', 'KeyW', 'KeyS', 'KeyE', 'KeyD', 'KeyF', 'KeyT', 'KeyG', 'KeyY', 'KeyH', 'KeyU', 'KeyJ', 'KeyK', 'KeyO', 'KeyL', 'KeyP', 'Semicolon', 'Quote'];
+void (navigator as any).keyboard
+  ?.getLayoutMap?.()
+  .then((m: Map<string, string>) => {
+    const noms = { ...lettres.peek().noms };
+    for (const c of RANGEE) if (m.get(c)) noms[c] = m.get(c)!.toUpperCase();
+    lettres.value = { ...lettres.peek(), noms };
+  })
+  .catch(() => {});
+const souris = matchMedia('(hover: hover) and (pointer: fine)');
 /** Largeur de l'écran, suivie pour choisir combien de touches montrer. */
 export const screenW = signal(innerWidth);
 addEventListener('resize', () => (screenW.value = innerWidth));
@@ -79,7 +95,7 @@ export function Keys() {
     x.fillStyle = '#071316';
     x.fillRect(0, 0, w, h);
     const zone = p.acmp && p.chord === 1,
-      tonic = p.tonic;
+      tonic = toniqueEnCours.value;
     for (let i = 0; i < g.n; i++) {
       const k = WHITES[g.first + i],
         X = i * g.kw,
@@ -133,6 +149,13 @@ export function Keys() {
       x.arc(cxm, h - 11, Math.min(3.4, w * 0.16), 0, 7);
       x.fill();
     }
+    const aide = (souris.matches && innerWidth > 900) || lettres.value.vu ? lettres.value.noms[RANGEE[k - lettres.value.base]] : undefined;
+    if (aide && w > 13) {
+      x.fillStyle = black ? '#9DBEBA' : '#7A6A4E';
+      x.font = `600 ${Math.min(13, w * 0.5)}px "Readex Pro Variable", sans-serif`;
+      x.textAlign = 'center';
+      x.fillText(aide, cxm, black ? h - 22 : h - 40);
+    }
     if (L === 'aucun' || black || w < 17 || (L === 'do' && pc !== 0)) return;
     x.fillStyle = '#44585B';
     x.font = `500 ${Math.min(12, w * 0.4)}px "Readex Pro Variable", sans-serif`;
@@ -177,6 +200,8 @@ export function Keys() {
     void panel.value;
     void prefs.value;
     void cents.value;
+    void lettres.value;
+    void toniqueEnCours.value;
     paintBase();
   });
   useEffect(() => {
@@ -264,7 +289,7 @@ function round(x: CanvasRenderingContext2D, a: number, b: number, w: number, h: 
 /** Réduction des 61 touches : on fait glisser la fenêtre pour choisir la partie visible. */
 export function MiniMap() {
   const ref = useRef<HTMLDivElement>(null),
-    n = prefs.value.keys || autoKeys(screenW.value - (prefs.value.ribbon ? 50 : 0)),
+    n = prefs.value.keys || autoKeys(screenW.value - (prefs.value.outils ? 50 : 0)),
     first = Math.max(0, Math.min(36 - n, whiteIndex(prefs.value.from)));
   if (n >= 36) return null;
   const set = (e: PointerEvent) => {
@@ -338,7 +363,7 @@ export function Stick() {
 export function Quarters() {
   const c = cents.value,
     on = panel.value.scale,
-    t = panel.value.tonic;
+    t = toniqueEnCours.value;
   return (
     <div class="quarters" role="group" aria-label="Quarts de ton">
       {SOLFEGE.map((n, i) => {

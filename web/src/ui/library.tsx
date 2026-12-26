@@ -5,7 +5,7 @@ import * as H from '../engine/host.ts';
 import { ask } from '../engine/ios.ts';
 import * as O from '../engine/ops.ts';
 import { maqamById, tonicName } from '../music/maqam.ts';
-import { chartOf, type Piece, PIECES, pieceSeconds, pieceStyles } from '../music/pieces.ts';
+import { chartOf, type Piece, pieceSeconds, pieceStyles } from '../music/pieces.ts';
 import { voice, VOICES } from '../music/voices.ts';
 import * as db from '../state/db.ts';
 import { choose, clean, duration, weight } from '../state/files.ts';
@@ -17,9 +17,8 @@ import { Ar, Btn, cx, Icon, Pad, Seg, Slider, Stepper, Switch } from './bits.tsx
 import { where } from './screen.tsx';
 import { saveOut } from './styles.tsx';
 import { duplicatePiece } from './pieces.tsx';
-type Tab = 'pieces' | 'files' | 'takes' | 'projects';
-const tab = signal<Tab>('pieces'),
-  filter = signal(''),
+type Tab = 'files' | 'takes' | 'projects';
+const tab = signal<Tab>('takes'),
   opened = signal('');
 const out = (p: Piece, as: 'mid' | 'wav') => () =>
   saveOut(clean(p.title) + '.' + as, async () => {
@@ -56,7 +55,7 @@ export function Timeline({ p, onPick }: { p: Piece; onPick?: (i: number) => void
     </div>
   );
 }
-function PieceRow({ p }: { p: Piece }) {
+export function PieceRow({ p }: { p: Piece }) {
   const m = maqamById(p.maqam),
     on = piece.value?.id === p.id,
     open = opened.value === p.id,
@@ -70,17 +69,16 @@ function PieceRow({ p }: { p: Piece }) {
           {p.ar && <Ar>{p.ar}</Ar>}
         </b>
         <small>
-          {p.own ? '' : 'Dans l’esprit de '}
-          {p.artist}. {m.fr} sur {tonicName(m, p.tonic)}, {p.bpm} bpm, {duration(pieceSeconds(p, own.value))}
+          {m.fr} sur {tonicName(m, p.tonic)}, {p.bpm} bpm, {duration(pieceSeconds(p, own.value))}
         </small>
       </button>
       <Pad cls="row-play" tone="jade" on={run} tap={() => (run ? stop() : void openPiece(p))} label={(run ? 'Arrêter ' : 'Jouer ') + p.title}>
         <Icon n={run ? 'stop' : 'play'} fill />
       </Pad>
-      {(open || run) && (
+      {open && (
         <div class="chosen">
           <p class="note">
-            {p.about} Rythmes : {[...new Set(st.map((x) => x.s.fr))].join(', ')}. Voix conseillée : {voice(p.lead).fr}.
+            {p.about} Rythmes : {[...new Set(st.map((x) => x.s.fr))].join(', ')}. Son conseillé : {voice(p.lead).fr}.
           </p>
           <Timeline p={p} onPick={(i) => void openPiece(p, true, i)} />
           <p class="note">Touchez une partie pour démarrer à cet endroit. Pendant le morceau, A à D, Relance et Fin restent actifs.</p>
@@ -118,39 +116,6 @@ function PieceRow({ p }: { p: Piece }) {
         </div>
       )}
     </li>
-  );
-}
-function Pieces() {
-  const all = [...ownPieces.value, ...PIECES],
-    groups = [...new Set(PIECES.map((p) => p.region))],
-    f = filter.value,
-    list = f === 'own' ? ownPieces.value : f ? all.filter((p) => p.region === f) : all;
-  return (
-    <>
-      <p class="note">
-        Accompagnements originaux écrits pour MyOrgue. Ils reprennent un maqâm, un rythme et une forme proches du répertoire cité, sans aucune mélodie
-        ni enregistrement existant. Pour jouer une chanson précise, importez son fichier MIDI.
-      </p>
-      <div class="chips scroll">
-        <Btn on={!f} onClick={() => (filter.value = '')}>
-          Tous
-        </Btn>
-        {groups.map((g) => (
-          <Btn key={g} on={f === g} onClick={() => (filter.value = g)}>
-            {g}
-          </Btn>
-        ))}
-        <Btn on={f === 'own'} onClick={() => (filter.value = 'own')}>
-          Les miens
-        </Btn>
-      </div>
-      {f === 'own' && !list.length && <p class="empty">Ouvrez un morceau et touchez « Modifier une copie » pour composer le vôtre.</p>}
-      <ul class="list">
-        {list.map((p) => (
-          <PieceRow p={p} key={p.id} />
-        ))}
-      </ul>
-    </>
   );
 }
 function useTick(on: boolean) {
@@ -493,13 +458,12 @@ export function LibraryPage() {
         value={t}
         set={(v) => (tab.value = v)}
         options={[
-          ['pieces', 'Morceaux'],
-          ['files', 'Fichiers'],
           ['takes', 'Prises'],
+          ['files', 'Fichiers'],
           ['projects', 'Projets'],
         ]}
       />
-      {t === 'pieces' ? <Pieces /> : t === 'files' ? <Files /> : t === 'takes' ? <Takes /> : <Projects />}
+      {t === 'files' ? <Files /> : t === 'takes' ? <Takes /> : <Projects />}
     </div>
   );
 }

@@ -14,6 +14,5 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
-      - run: node --no-warnings tools/extraits.mjs
-      - uses: actions/upload-artifact@v4
-        with: { name: extraits, path: build/extraits.json }
+      - run: node tools/extraits.mjs ecrit
+      - run: node tools/extraits.mjs cherche

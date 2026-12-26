@@ -8,6 +8,8 @@ import { PART_NAMES, SoundEditor, VoicePicker } from './voices.tsx';
 import { TrackEditor } from './mixer.tsx';
 import { StyleEditor } from './editor.tsx';
 import { PieceEditor } from './pieces.tsx';
+import { Arrangeur, ChoixMaqam, ChoixRythme } from './jouer.tsx';
+import { FicheSheet } from './repertoire.tsx';
 const pct = (v: number) => Math.round(v * 100) + ' %',
   db = (v: number) => (v > 0 ? '+' : '') + v.toFixed(1).replace('.', ',') + ' dB';
 export const REVERBS = [
@@ -195,21 +197,19 @@ export function Sheets() {
   if (!s) return null;
   const [kind, arg] = s.split(':'),
     title =
-      kind === 'voice'
-        ? PART_NAMES[arg as PartId]
-        : kind === 'sound'
-          ? 'Réglage du son'
-          : kind === 'effects'
-            ? 'Effets'
-            : kind === 'memory'
-              ? 'Mémoires'
-              : kind === 'track'
-                ? 'Piste'
-                : kind === 'editor'
-                  ? 'Mon rythme'
-                  : kind === 'piece'
-                    ? 'Mon morceau'
-                    : '';
+      {
+        voice: arg === 'main' ? 'Choisir un son' : PART_NAMES[arg as PartId],
+        sound: 'Réglage du son',
+        effects: 'Effets',
+        memory: 'Mémoires',
+        track: 'Piste',
+        editor: 'Mon rythme',
+        piece: 'Mon morceau',
+        rythme: 'Choisir un rythme',
+        maqam: 'Choisir un maqâm',
+        arrangeur: 'Arrangeur',
+        fiche: 'Répertoire',
+      }[kind] ?? '';
   return (
     <section class={cx('sheet', 'sh-' + kind)} aria-label={title}>
       <header>
@@ -239,6 +239,14 @@ export function Sheets() {
           <StyleEditor id={arg} />
         ) : kind === 'piece' ? (
           <PieceEditor id={arg} />
+        ) : kind === 'rythme' ? (
+          <ChoixRythme />
+        ) : kind === 'maqam' ? (
+          <ChoixMaqam />
+        ) : kind === 'arrangeur' ? (
+          <Arrangeur />
+        ) : kind === 'fiche' ? (
+          <FicheSheet id={arg} key={arg} />
         ) : null}
       </div>
     </section>

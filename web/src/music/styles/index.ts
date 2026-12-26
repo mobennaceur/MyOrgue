@@ -43,7 +43,7 @@ const CLASSEMENT: [Region, string, string, string][] = [
 ];
 const TOUS = new Map<string, Style>([...KHALIJI, ...LEVANT, ...EGYPTE, ...LIBYE, ...TUNISIE, ...RECETTES.map(fabrique)].map((s) => [s.id, s]));
 /** Frappes de base d'un rythme écrit à la main : la première mesure de sa percussion principale, sans les frappes légères. */
-const deLaMain = (s: Style): string =>
+export const deLaMain = (s: Style): string =>
   ((s.sec.A ?? '').match(/^\s*(?:tb|dt|tr|bn|mr|tl|nq|rq)\s+([^|\n]*[DT][^|\n]*)/m)?.[1] ?? '')
     .replace(/\s/g, '')
     .replace(/[a-zJ=~]/g, '.')
