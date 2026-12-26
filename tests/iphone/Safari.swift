@@ -4,7 +4,7 @@ import XCTest
 /// Le serveur d'essai note en même temps ce que la page produit ; les deux récits sont rapprochés par l'heure (voir bilan.py).
 final class Safari: XCTestCase {
   let safari = XCUIApplication(bundleIdentifier: "com.apple.mobilesafari"), home = XCUIApplication(bundleIdentifier: "com.apple.springboard"), web = XCUIApplication(bundleIdentifier: "com.apple.webapp")
-  var count = 0
+  var count = 0, page = "http://localhost:8110/MyOrgue/"
 
   func shot(_ name: String) { count += 1; let a = XCTAttachment(screenshot: XCUIScreen.main.screenshot()); a.name = String(format: "%02d-%@", count, name); a.lifetime = .keepAlways; add(a) }
   func step(_ s: String) { print("ORGUE \(Int(Date().timeIntervalSince1970 * 1000)) \(s)") }
@@ -49,13 +49,31 @@ final class Safari: XCTestCase {
     open("http://localhost:8111/"); XCTAssertTrue(keys(safari).waitForExistence(timeout: 60)); rest(5); tip(); shot("cadre"); step("cadre-attente"); rest(1.2)
     step("cadre-touche"); XCTAssertTrue(first(safari)); rest(2.5); step("cadre-rythme"); XCTAssertTrue(press(safari, "Départ")); rest(3); step("fin"); shot("cadre-joue"); _ = press(safari, "Arrêt")
   }
+  /// L'adresse publique, sans rien d'ajouté à la page : installation, jeu, puis ce que l'application dit d'elle-même dans ses réglages.
+  func testAdresse() throws {
+    guard let url = ProcessInfo.processInfo.environment["ADRESSE"], !url.isEmpty else { throw XCTSkip("aucune adresse donnée") }
+    continueAfterFailure = true; page = url; open(url)
+    guard install() else { return }
+    XCTAssertTrue(keys(web).waitForExistence(timeout: 60), "la version installée ne s'ouvre pas"); rest(5); shot("adresse-installee"); XCTAssertTrue(first(web), "le premier toucher n'ouvre pas le son")
+    XCTAssertTrue(press(web, "Départ")); rest(3); XCTAssertTrue(web.webViews.descendants(matching: .any).matching(NSPredicate(format: "label == %@", "Arrêt")).firstMatch.exists, "le rythme ne part pas"); shot("adresse-joue"); _ = press(web, "Arrêt")
+    XCTAssertTrue(press(web, "Réglages")); XCTAssertTrue(press(web, "Vérifier le son")); rest(3); shot("adresse-reglages")
+    let said = { self.web.webViews.staticTexts.allElementsBoundByIndex.map(\.label).joined(separator: " ") }
+    for t in ["La note est sortie de MyOrgue", "sans effet sur MyOrgue"] { XCTAssertTrue(said().contains(t), "les réglages ne disent pas « \(t) »") }
+    XCTAssertTrue(within(60) { said().contains("banques de sons sont dans l’appareil") }, "les sons ne sont pas rangés dans le téléphone"); let s = said(); print("ORGUE-DIT \(s.prefix(420))")
+  }
+  /// Suit les étapes de la page jusqu'à l'icône, puis l'ouvre.
+  func install() -> Bool {
+    guard safari.webViews.staticTexts["Installez MyOrgue sur l’iPhone"].waitForExistence(timeout: 90) else { XCTFail("la page d'installation manque"); return false }
+    rest(2); tip(); shot("safari")
+    let all = safari.webViews.staticTexts.allElementsBoundByIndex.map(\.label).joined(separator: " "), r = try! NSRegularExpression(pattern: "«\\s*([^«»]+?)\\s*»"), words = r.matches(in: all, range: NSRange(all.startIndex..., in: all)).map { String(all[Range($0.range(at: 1), in: all)!]) }
+    step("page"); print("ORGUE-MOTS \(words.joined(separator: " | "))"); guard words.count >= 3, let add = follow(words) else { XCTFail("les étapes ne mènent pas au bout"); return false }
+    add.tap(); rest(5); shot("icone"); guard icon() else { XCTFail("pas d'icône sur l'écran d'accueil"); return false }
+    return true
+  }
   /// À son adresse : la page d'installation, l'icône, la version installée, puis la même sans réseau.
   func testInstallation() throws {
     continueAfterFailure = true
-    open("http://localhost:8110/MyOrgue/"); XCTAssertTrue(safari.webViews.staticTexts["Installez MyOrgue sur l’iPhone"].waitForExistence(timeout: 60), "la page d'installation manque"); rest(2); tip(); shot("safari")
-    let all = safari.webViews.staticTexts.allElementsBoundByIndex.map(\.label).joined(separator: " "), r = try! NSRegularExpression(pattern: "«\\s*([^«»]+?)\\s*»"), words = r.matches(in: all, range: NSRange(all.startIndex..., in: all)).map { String(all[Range($0.range(at: 1), in: all)!]) }
-    step("page"); print("ORGUE-MOTS \(words.joined(separator: " | "))"); guard words.count >= 3, let add = follow(words) else { XCTFail("les étapes ne mènent pas au bout"); return }
-    add.tap(); rest(5); shot("icone"); guard icon() else { XCTFail("pas d'icône sur l'écran d'accueil"); return }
+    open(page); guard install() else { return }
     XCTAssertTrue(keys(web).waitForExistence(timeout: 60), "la version installée ne s'ouvre pas"); rest(4); shot("installee"); step("installee-attente"); rest(1.2)
     step("installee-touche"); XCTAssertTrue(first(web)); rest(2.5); step("installee-rythme"); XCTAssertTrue(press(web, "Départ")); rest(3); shot("installee-joue"); step("sortie"); XCUIDevice.shared.press(.home); rest(2); step("installee-dehors"); rest(4)
     // l'accompagnement continue-t-il écran verrouillé ?
@@ -79,7 +97,7 @@ final class Safari: XCTestCase {
         for _ in 0..<8 where !(row.exists && row.isHittable) { safari.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.8)).press(forDuration: 0.05, thenDragTo: safari.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.25))); rest(1.2) }
         if row.exists && row.isHittable { row.tap(); let add = safari.buttons[words[2]].firstMatch; if within(40, { add.exists && add.isEnabled }) { rest(1); shot("ajouter"); return add } }
       }
-      print("ORGUE-ARBRE \(k)\n\(safari.debugDescription)"); shot("arret-\(k)"); safari.terminate(); rest(2); open("http://localhost:8110/MyOrgue/"); rest(4)
+      print("ORGUE-ARBRE \(k)\n\(safari.debugDescription)"); shot("arret-\(k)"); safari.terminate(); rest(2); open(page); rest(4)
     }
     return nil
   }
