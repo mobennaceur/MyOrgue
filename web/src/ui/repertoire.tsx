@@ -377,8 +377,13 @@ export function FicheSheet({ id }: { id: string }) {
       </section>
       <section>
         <h3>Structure</h3>
+        {f.releve && (
+          <p>
+            <b>Sur la partition.</b> {f.releve}
+          </p>
+        )}
         <p class="note">
-          {f.plan ? 'Plan relevé dans l’analyse citée. ' : `Plan type : ${forme.fr.toLowerCase()} (${forme.ar}). ${forme.about} `}
+          {f.plan ? 'Plan relevé dans l’analyse citée. ' : `Plan de l’accompagnement, ${forme.fr.toLowerCase()} (${forme.ar}). ${forme.about} `}
           Touchez une partie pour l’entendre.
         </p>
         <ol class="structure">

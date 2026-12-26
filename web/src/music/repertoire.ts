@@ -87,7 +87,7 @@ export const REFERENCES: Record<string, string> = {
   amroussi: 'Liste des chansons d’Abdelhalim Hafez, Wikipédia en arabe, d’après El Amroussi',
   wiki: 'Article de la chanson, Wikipédia en arabe',
   afifi: 'Analyse d’Osama Afifi, Classic Arab Music',
-  aml: 'Arabic Music Library, fiche de partition',
+  aml: 'Arabic Music Library, partition et fiche',
   discogs: 'Livret d’album, Discogs 11424955',
   fnanen: 'Fiche des chansons, Fnanen',
   sos: 'Sound on Sound, enregistrement de N’ssi N’ssi',
@@ -240,8 +240,11 @@ export interface Fiche {
   src: string[];
   lead: string;
   plan?: PartieDoc[];
+  /** Ce que montre la première page de la partition. */
+  releve?: string;
 }
-type Plus = Partial<Pick<Fiche, 'annee' | 'cadre' | 'tonic' | 'plan' | 'lead'>> & { doc?: string };
+/** doc : m, r, f pour un maqâm, un rythme ou une forme documentés ; p quand la source est une partition. */
+type Plus = Partial<Pick<Fiche, 'annee' | 'cadre' | 'tonic' | 'plan' | 'lead' | 'releve'>> & { doc?: string };
 const F =
   (artiste: string, genre: Genre, src: string[], lead: string) =>
   (
@@ -274,7 +277,7 @@ const F =
         rythme: doc.includes('r') ? 'doc' : 'propose',
         forme: doc.includes('f') ? 'doc' : 'propose',
       },
-      src,
+      src: doc.includes('p') ? [...src, 'aml'] : src,
       lead,
       ...x,
     };
@@ -298,10 +301,17 @@ const BALIGH = 'Baligh Hamdi',
   BADR = 'Badr ben Abdelmohsen',
   QAMAR = 'Ayman Bahgat Qamar';
 export const FICHES: Fiche[] = [
-  ok('enta_omri', 'Enta Omri', 'إنت عمري', KAMEL, WAHAB, 'kurd', 'maqsum wahda_kebira malfouf', 'monologue', 88, { annee: 1964, doc: 'mf' }),
-  ok('alf_leila', 'Alf leila wa leila', 'ألف ليلة وليلة', MORSI, BALIGH, 'nahawand', 'maqsum wahda_kebira malfouf', 'monologue', 98, {
+  ok('enta_omri', 'Enta Omri', 'إنت عمري', KAMEL, WAHAB, 'kurd', 'maqsum wahda_kebira malfouf', 'monologue', 88, {
+    annee: 1964,
+    doc: 'mfp',
+    tonic: 9,
+    releve: 'Ouverture libre en kurd sur la : basse et qanun se répondent. Puis quatre temps, oud et qanun, et la guitare électrique joue le thème.',
+  }),
+  ok('alf_leila', 'Alf leila wa leila', 'ألف ليلة وليلة', MORSI, BALIGH, 'nahawand', 'maqsum baladi wahda_kebira', 'monologue', 98, {
     annee: 1969,
-    doc: 'mf',
+    doc: 'mfrp',
+    tonic: 7,
+    releve: 'Nahawand sur sol. Départ à 160 par minute, maqsum, puis baladi à 80. Violon solo, arrêts de l’orchestre et retour du baladi.',
   }),
   ok('atlal', 'Al Atlal', 'الأطلال', 'Ibrahim Nagi', SUNBATI, 'huzam', 'eg_sunbati wahda_kebira', 'qasida', 60, { annee: 1966, doc: 'mf' }),
   ok('baid_annak', 'Baïd annak', 'بعيد عنك', 'Maamoun el Chennawi', BALIGH, 'bayati', 'wahda wahda_kebira maqsum malfouf', 'monologue', 76, {
@@ -380,12 +390,32 @@ export const FICHES: Fiche[] = [
       { nom: 'Final', titre: 'Fin', rythme: 'wahda', sec: 'E', mesures: 2, note: 'Descente sur la tonique.' },
     ],
   }),
-  ok('sirat_hob', 'Sirat el hob', 'سيرة الحب', MORSI, BALIGH, 'huzam', 'maqsum wahda', 'taqtouqa', 84, { annee: 1964, doc: 'mf' }),
+  ok('sirat_hob', 'Sirat el hob', 'سيرة الحب', MORSI, BALIGH, 'huzam', 'maqsum wahda', 'taqtouqa', 84, {
+    annee: 1964,
+    doc: 'mfp',
+    releve:
+      'Ouverture libre en rahat el arwah, solos de violoncelle et de nay. Puis quatre temps, l’orchestre et le qanun se répondent, solo d’accordéon.',
+  }),
   ok('enta_hob', 'Enta el hob', 'إنت الحب', 'Ahmed Rami', WAHAB, 'nahawand', 'wahda maqsum', 'monologue', 72, { annee: 1965, doc: 'mf' }),
-  ok('amal_hayati', 'Amal hayati', 'أمل حياتي', KAMEL, WAHAB, 'kurd', 'maqsum wahda_kebira', 'monologue', 86, { annee: 1965, doc: 'mf' }),
-  ok('fakarouni', 'Fakarouni', 'فكروني', AMOHAMED, WAHAB, 'rast', 'maqsum wahda', 'monologue', 84, { annee: 1966, doc: 'mf' }),
+  ok('amal_hayati', 'Amal hayati', 'أمل حياتي', KAMEL, WAHAB, 'kurd', 'maqsum wahda_kebira', 'monologue', 86, {
+    annee: 1965,
+    doc: 'mfp',
+    tonic: 9,
+    releve: 'Guitare solo libre en kurd sur la, puis entrée du rythme à 100 par minute. Accordéon solo et court passage à deux temps.',
+  }),
+  ok('fakarouni', 'Fakarouni', 'فكروني', AMOHAMED, WAHAB, 'rast', 'maqsum eg_darij wahda', 'monologue', 84, {
+    annee: 1966,
+    doc: 'mfp',
+    releve:
+      'Ouverture libre en nahawand sur do, long solo de qanun, puis six temps avec guitare solo. Le maqâm rast vient de la liste de Victor Sahhab.',
+  }),
   ok('fat_miad', 'Fat el miad', 'فات الميعاد', MORSI, BALIGH, 'sikah', 'maqsum wahda_kebira', 'monologue', 82, { annee: 1967, doc: 'mf' }),
-  ok('hazihi_laylati', 'Hazihi laylati', 'هذه ليلتي', 'Georges Jurdaq', WAHAB, 'bayati', 'wahda maqsum', 'qasida', 70, { annee: 1968, doc: 'mf' }),
+  ok('hazihi_laylati', 'Hazihi laylati', 'هذه ليلتي', 'Georges Jurdaq', WAHAB, 'bayati', 'wahda maqsum', 'qasida', 70, {
+    annee: 1968,
+    doc: 'mfp',
+    tonic: 9,
+    releve: 'Ouverture sans rythme en kurd, guitare électrique à trois temps, puis bayati à quatre temps : guitare, accordéon et nay solos.',
+  }),
   ok(
     'howa_sahih',
     'Howa sahih el hawa ghallab',
@@ -399,7 +429,12 @@ export const FICHES: Fiche[] = [
     { annee: 1960, doc: 'mf', lead: 'kamanja' },
   ),
   ok('lessa_faker', 'Lessa faker', 'لسه فاكر', 'Abdel Fattah Mostafa', SUNBATI, 'ajam', 'wahda maqsum', 'taqtouqa', 72, { annee: 1960, doc: 'mf' }),
-  ok('hob_eih', 'Hob eih', 'حب إيه', AMOHAMED, BALIGH, 'bayati', 'maqsum wahda', 'taqtouqa', 84, { annee: 1960, doc: 'mf' }),
+  ok('hob_eih', 'Hob eih', 'حب إيه', AMOHAMED, BALIGH, 'bayati', 'maqsum wahda', 'taqtouqa', 84, {
+    annee: 1960,
+    doc: 'mfp',
+    tonic: 2,
+    releve: 'Ouverture libre en bayati, solos de violon, puis quatre temps. Le chant entre à la quarantième mesure.',
+  }),
   ok('lel_sabr', 'Lel sabr hodoud', 'للصبر حدود', AMOHAMED, MOUGY, 'huzam', 'maqsum wahda', 'taqtouqa', 86, { annee: 1964, doc: 'mf' }),
   ok(
     'khayyam',
@@ -415,49 +450,86 @@ export const FICHES: Fiche[] = [
   ),
   ok('leilet_hob', 'Leilet hob', 'ليلة حب', KAMEL, WAHAB, 'nahawand', 'maqsum wahda_kebira', 'monologue', 92, { annee: 1972, doc: 'mf' }),
   /* ---------- Abdelhalim Hafez ---------- */
-  ah('ahwak', 'Ahwak', 'أهواك', 'Hussein el Sayed', WAHAB, 'ajam', 'rumba maqsum', 'film', 96, {
+  ah('ahwak', 'Ahwak', 'أهواك', 'Hussein el Sayed', WAHAB, 'ajam', 'rumba maqsum', 'film', 90, {
     annee: 1957,
     cadre: 'Film Banat el yom',
     lead: 'violon',
+    tonic: 5,
+    doc: 'mp',
+    releve: 'Ouverture lente au piano, puis deux temps à 90 par minute. Un passage en hijazkar suit le refrain.',
   }),
-  ah('sawah', 'Sawah', 'سواح', HAMZA, BALIGH, 'nahawand', 'maqsum wahda', 'taqtouqa', 88, { annee: 1966 }),
-  ah('tawba', 'Ana kol ma aqoul el tawba', 'أنا كل ما أقول التوبة', 'Abdel Rahman el Abnoudi', BALIGH, 'bayati', 'fallahi maqsum', 'taqtouqa', 112, {
+  ah('sawah', 'Sawah', 'سواح', HAMZA, BALIGH, 'nahawand', 'maqsum wahda', 'taqtouqa', 88, {
+    annee: 1966,
+    tonic: 0,
+    doc: 'mp',
+    releve: 'Ouverture libre à l’accordéon, puis quatre temps mesurés jusqu’au chant.',
+  }),
+  ah('tawba', 'Ana kol ma aqoul el tawba', 'أنا كل ما أقول التوبة', 'Abdel Rahman el Abnoudi', BALIGH, 'kurd', 'eg_maqsum fallahi', 'taqtouqa', 108, {
     lead: 'mizmar',
+    tonic: 0,
+    doc: 'mp',
+    releve: 'Quatre temps, hijazkar kurd sur do. Point d’orgue du soliste, puis réponses de l’orchestre.',
   }),
-  ah(
-    'hasb_wedad',
-    'Ala hasb wedad albi',
-    'على حسب وداد قلبي',
-    'Salah Abou Salem ou Abdel Rahman el Abnoudi, selon les sources',
-    BALIGH,
-    'bayati',
-    'eg_saidi maqsum',
-    'taqtouqa',
-    104,
-    { lead: 'mizmar' },
-  ),
-  ah('gana_hawa', 'Gana el hawa', 'جانا الهوى', HAMZA, BALIGH, 'nahawand', 'maqsum malfouf', 'taqtouqa', 100, {
+  ah('hasb_wedad', 'Ala hasb wedad albi', 'على حسب وداد قلبي', 'Abdel Rahman el Abnoudi', BALIGH, 'kurd', 'malfouf eg_saidi', 'taqtouqa', 104, {
+    lead: 'mizmar',
+    tonic: 9,
+    doc: 'mp',
+    releve: 'Ouverture libre en kurd sur la, puis deux temps. Le soliste et l’orchestre se répondent avant le chant.',
+  }),
+  ah('gana_hawa', 'Gana el hawa', 'جانا الهوى', HAMZA, BALIGH, 'bayati', 'maqsum malfouf', 'taqtouqa', 100, {
     annee: 1969,
     cadre: 'Film Abi fawq el chagara',
+    tonic: 9,
+    doc: 'mp',
+    releve: 'Ouverture libre en kurd. Le rythme et le chant entrent en bayati sur la, à quatre temps.',
   }),
   ah('hawa_hawaya', 'El hawa hawaya', 'الهوى هوايا', 'Abdel Rahman el Abnoudi', BALIGH, 'bayati', 'maqsum malfouf', 'film', 104, {
     annee: 1969,
     cadre: 'Film Abi fawq el chagara',
     lead: 'accordeon',
+    tonic: 9,
+    doc: 'mrp',
+    releve: 'Ouverture sans percussion, pizzicatos de l’orchestre, puis entrée du maqsum.',
   }),
-  ah('zay_hawa', 'Zay el hawa', 'زي الهوا', HAMZA, BALIGH, 'bayati', 'maqsum wahda_kebira malfouf', 'monologue', 92, { annee: 1970, doc: 'm' }),
-  ah('mawoud', 'Mawoud', 'موعود', HAMZA, BALIGH, 'kurd', 'maqsum wahda malfouf', 'monologue', 86, { annee: 1971 }),
-  ah('hawel', 'Hawel teftekerni', 'حاول تفتكرني', HAMZA, BALIGH, 'kurd', 'maqsum wahda', 'monologue', 88, { annee: 1973 }),
-  ah('rissala', 'Rissala min taht el ma', 'رسالة من تحت الماء', 'Nizar Qabbani', MOUGY, 'nahawand', 'wahda maqsum', 'qasida', 78, {
+  ah('zay_hawa', 'Zay el hawa', 'زي الهوا', HAMZA, BALIGH, 'bayati', 'maqsum aqsaq wahda_kebira', 'monologue', 92, {
+    annee: 1970,
+    tonic: 9,
+    doc: 'mp',
+    releve: 'Ouverture libre, guitare à quatre temps, puis l’orchestre passe à neuf temps avant le chant.',
+  }),
+  ah('mawoud', 'Mawoud', 'موعود', HAMZA, BALIGH, 'nahawand', 'baladi eg_maqsum malfouf', 'monologue', 86, {
+    annee: 1971,
+    tonic: 9,
+    doc: 'mrp',
+    releve: 'Ouverture libre en nahawand sur la, guitare rythmique à quatre temps, violon solo, puis baladi.',
+  }),
+  ah('hawel', 'Hawel teftekerni', 'حاول تفتكرني', HAMZA, BALIGH, 'bayati', 'maqsum eg_darij wahda', 'monologue', 88, {
     annee: 1973,
+    tonic: 9,
+    doc: 'mp',
+    releve: 'Ouverture libre en nahawand sur ré, guitare et percussion à six temps, saxophone, puis bayati sur la.',
+  }),
+  ah('rissala', 'Rissala min taht el ma', 'رسالة من تحت الماء', 'Nizar Qabbani', MOUGY, 'ajam', 'wahda maqsum', 'qasida', 78, {
+    annee: 1973,
+    lead: 'org_cairo',
+    tonic: 7,
+    doc: 'mp',
+    releve: 'Longue ouverture libre en ajam sur sol : solos d’orgue et de guitare, réponses de l’orchestre.',
+  }),
+  ah('fok_echouk', 'Fok echouk', 'فوق الشوك', 'Ali Mahdi', WAHAB, 'bayati', 'maqsum wahda', 'taqtouqa', 92, {
     lead: 'violon',
+    doc: 'mrp',
+    releve: 'Ouverture libre en bayati, puis entrée mesurée sur le maqsum.',
   }),
   ah('fatet', 'Fatet ganbena', 'فاتت جنبنا', 'Hussein el Sayed', WAHAB, 'nahawand', 'maqsum jerk', 'monologue', 100, {}),
   ah('nebtedi', 'Nebtedi menin el hekaya', 'نبتدي منين الحكاية', HAMZA, WAHAB, 'nahawand', 'maqsum wahda_kebira', 'monologue', 90, { annee: 1975 }),
-  ah('fengan', 'Qariat el fengan', 'قارئة الفنجان', 'Nizar Qabbani', MOUGY, 'nahawand', 'wahda maqsum jerk', 'qasida', 76, {
+  ah('fengan', 'Qariat el fengan', 'قارئة الفنجان', 'Nizar Qabbani', MOUGY, 'nahawand', 'rumba malfouf wahda', 'qasida', 92, {
     annee: 1976,
     cadre: 'Dernière chanson créée sur scène',
     lead: 'violon',
+    tonic: 0,
+    doc: 'mrp',
+    releve: 'Ouverture libre, orchestre à deux temps, solo d’orgue libre, puis rumba.',
   }),
   /* ---------- Khaled ---------- */
   kd('didi', 'Didi', 'دي دي', 'Khaled', 'Khaled', 'nahawand', 'scene_rai', 'rai', 100, { annee: 1992, cadre: 'Album Khaled' }),
@@ -468,10 +540,13 @@ export const FICHES: Fiche[] = [
     lead: 'guitare',
   }),
   kd('nssi', 'N’ssi N’ssi', 'نسي نسي', 'Khaled', 'Khaled', 'nahawand', 'scene_rai', 'rai', 102, { annee: 1993, cadre: 'Album N’ssi N’ssi' }),
-  kd('abdel_kader', 'Abdel Kader', 'عبد القادر', 'Traditionnel', 'Traditionnel', 'bayati', 'scene_rai', 'rai', 98, {
+  kd('abdel_kader', 'Abdel Kader', 'عبد القادر', 'Traditionnel, Boualem el Djilani', 'Traditionnel', 'nahawand', 'karachi scene_rai', 'rai', 112, {
     annee: 1993,
-    cadre: 'Album N’ssi N’ssi, puis 1, 2, 3 Soleils',
-    lead: 'violon',
+    cadre: 'Album N’ssi N’ssi',
+    lead: 'oud',
+    tonic: 0,
+    doc: 'mrp',
+    releve: 'Deux temps. L’oud joue le thème sur le karachi, puis l’orchestre, et le chœur répond au chant.',
   }),
   kd('bakhta', 'Bakhta', 'بختة', 'Abdelkader el Khaldi', 'Blaoui Houari', 'nahawand', 'valse', 'ballade', 124, {
     annee: 1993,
@@ -499,9 +574,27 @@ export const FICHES: Fiche[] = [
     annee: 2002,
     lead: 'violon',
   }),
+  hj('bouchret', 'Bouchret kheir', 'بشرة خير', QAMAR, 'Amr Mostafa', 'kurd', 'eg_maqsum eg_saidi', 'film', 112, {
+    annee: 2014,
+    lead: 'accordeon',
+    tonic: 2,
+    doc: 'mp',
+    releve: 'Quatre temps, kurd sur ré. Le chant commence aussitôt, phrases courtes que le chœur peut reprendre.',
+  }),
+  hj('ahebbak', 'Ahebbak', 'أحبك', 'Ahmed Essanea', 'Hussain Al Jassmi', 'kurd', 'khaliji_rumba', 'ballade', 74, {
+    annee: 2017,
+    tonic: 9,
+    doc: 'mp',
+    releve: 'Quatre temps, kurd sur la, cordes doublées dès le début, chant à la dixième mesure.',
+  }),
+  hj('ser_saada', 'Serr essaada', 'سر السعادة', 'Nasreddine Nagui', 'Ahmed Farahat', 'kurd', 'jerk', 'ballade', 92, {
+    tonic: 9,
+    lead: 'piano',
+    doc: 'mp',
+    releve: 'Quatre temps, kurd sur la, huit mesures d’ouverture puis le chant en triolets.',
+  }),
   hj('faqadtak', 'Faqadtak', 'فقدتك', 'Fayçal el Yami', 'Hussain Al Jassmi', 'kurd', 'khaliji_rumba', 'ballade', 72, { lead: 'nay' }),
   hj('setta_sobh', 'Setta el sobh', 'ستة الصبح', QAMAR, 'Walid Saad', 'nahawand', 'eg_maqsum', 'ballade', 84, { lead: 'violon' }),
-  hj('bouchret', 'Bouchret kheir', 'بشرة خير', QAMAR, 'Amr Mostafa', 'ajam', 'eg_maqsum eg_saidi', 'film', 112, { annee: 2014, lead: 'accordeon' }),
   hj('jabal', 'El jabal', 'الجبل', 'Ali el Khawwar', 'Fahd el Nasser', 'rast', 'kh_dodek kh_ayyala', 'khaliji', 76, { annee: 2011 }),
   hj('bont_arid', 'Bel bont el arid', 'بالبنط العريض', QAMAR, 'Hussain Al Jassmi', 'bayati', 'eg_maqsum', 'film', 104, {
     annee: 2020,
@@ -509,35 +602,82 @@ export const FICHES: Fiche[] = [
   }),
   hj('bahr_choq', 'Bahr el choq', 'بحر الشوق', '', '', 'bayati', 'khaliji_arabi khaliji_rumba', 'khaliji', 90, {}),
   hj('ma_yeswa', 'Ma yeswa', 'ما يسوى', '', '', 'kurd', 'khaliji_rumba', 'ballade', 76, { annee: 2004 }),
-  hj('ahebbak', 'Ahebbak', 'أحبك', '', '', 'nahawand', 'khaliji_rumba', 'ballade', 74, { annee: 2017 }),
   /* ---------- Abdelmajid Abdallah ---------- */
-  am('raheeb', 'Raheeb', 'رهيب', 'Sami el Jamaan', 'Saleh el Chehri', 'bayati', 'khaliji_arabi kh_adani', 'khaliji', 92, {
-    annee: 1995,
-    cadre: 'Album Raheeb',
-  }),
-  am('tayeb_galb', 'Ya tayeb el galb', 'يا طيب القلب', 'Salem el Khalidi', SAIF, 'kurd', 'khaliji_rumba', 'khaliji', 76, {
+  am('ya_tayeb', 'Ya tayeb el galb', 'يا طيب القلب', 'Salem el Khalidi', SAIF, 'kurd', 'khaliji_rumba', 'khaliji', 76, {
     annee: 1997,
     cadre: 'Album Tayeb el galb',
+    lead: 'oud',
+    tonic: 4,
+    doc: 'mp',
+    releve: 'Quatre temps, kurd sur mi. Arpèges de piano et réponses d’oud, puis orgue et piano alternent avant le chant.',
   }),
-  am('ghali', 'Ghali', 'غالي', 'Salem el Khalidi', SAIF, 'nahawand', 'khaliji_rumba khaliji_arabi', 'khaliji', 78, { annee: 1999 }),
-  am('mant_rayeg', 'Mant rayeg', 'مانت رايق', 'Assir el Chog', 'Abdelmajid Abdallah', 'bayati', 'kh_adani', 'khaliji', 98, { annee: 1997 }),
-  am('rouhi', 'Rouhi tehibbak', 'روحي تحبك', 'Mohamed el Qorni', SAIF, 'rast', 'khaliji_arabi', 'khaliji', 90, {
+  am('raheeb', 'Raheeb', 'رهيب', 'Sami el Jamaan', 'Saleh el Chehri', 'kurd', 'khaliji_arabi kh_adani', 'khaliji', 92, {
+    annee: 1995,
+    cadre: 'Album Raheeb',
+    doc: 'mp',
+  }),
+  am('mant_rayeg', 'Mant rayeg', 'مانت رايق', 'Assir el Chog', 'Abdelmajid Abdallah', 'kurd', 'khaliji_arabi', 'khaliji', 94, {
+    annee: 1997,
+    cadre: 'Album Rayeg',
+    tonic: 2,
+    doc: 'mp',
+    releve: 'Quatre temps, kurd sur ré. Les cordes répondent à chaque phrase du chant.',
+  }),
+  am('rouhi', 'Rouhi tehibbak', 'روحي تحبك', 'Mohamed el Qorni', 'Saleh el Chehri', 'nahawand', 'khaliji_arabi', 'khaliji', 90, {
     annee: 1997,
     cadre: 'Album Rouhi tehibbak',
+    tonic: 7,
+    doc: 'mp',
+    releve: 'Quatre temps, nahawand sur sol. Soliste et orchestre alternent sur une basse de cordes.',
   }),
+  am('ahibbak_leih', 'Ahibbak leih', 'أحبك ليه', 'Mohamed el Qorni', 'Aseel Abou Bakr', 'kurd', 'khaliji_rumba', 'ballade', 72, {
+    annee: 1995,
+    cadre: 'Album Raheeb',
+    tonic: 2,
+    doc: 'mp',
+    releve: 'Quatre temps, kurd sur ré. Douze mesures sans percussion, puis entrée du rythme et solo d’oud.',
+  }),
+  am('ensan_akthar', 'Ensan akthar', 'إنسان أكثر', 'Turki', 'Tarek Mohamed', 'kurd', 'khaliji', 'ballade', 96, {
+    annee: 2006,
+    cadre: 'Album Ensan akthar',
+    lead: 'guitare',
+    tonic: 2,
+    doc: 'mp',
+    releve: 'Deux temps, kurd sur ré. Solo de guitare, puis orgue et cordes.',
+  }),
+  am('antehel', 'Antehel chakhsitek', 'انتحل شخصيتك', 'Qaws', 'Sahm', 'kurd', 'khaliji_rumba', 'ballade', 74, {
+    annee: 2016,
+    tonic: 2,
+    doc: 'mp',
+    releve: 'Kurd sur ré. Quatre mesures d’ouverture, puis le chant.',
+  }),
+  am('metghayer', 'Metghayer alay', 'متغير علي', 'Abdallah el Asmari', 'Saleh el Chehri', 'kurd', 'khaliji_rumba', 'ballade', 72, {
+    lead: 'piano',
+    tonic: 4,
+    doc: 'mp',
+    releve: 'Quatre temps, kurd sur mi. Solo de piano, repris par les cordes.',
+  }),
+  am('an_el_awan', 'An el awan', 'آن الأوان', 'Mohamed Abdallah el Fayçal', 'Khaled el Cheikh', 'bayati', 'kh_darij', 'ballade', 72, {
+    annee: 1988,
+    cadre: 'Album An el awan',
+    lead: 'oud',
+    tonic: 0,
+    doc: 'mp',
+    releve: 'Six temps, bayati. L’oud joue seul, l’orchestre répond en notes longues puis en pizzicatos.',
+  }),
+  am('abki', 'Abki ala ma jarali', 'أبكي على ما جرالي', '', 'Tareq Abdel Hakim', 'bayati', 'kh_adani', 'khaliji', 96, {
+    annee: 1997,
+    cadre: 'Album Tayeb el galb',
+    lead: 'oud',
+    tonic: 7,
+    doc: 'mp',
+    releve: 'Quatre temps, bayati. Oud et percussion seuls, puis soliste et orchestre ; le chœur reprend le chant.',
+  }),
+  am('ghali', 'Ghali', 'غالي', 'Salem el Khalidi', SAIF, 'nahawand', 'khaliji_rumba khaliji_arabi', 'khaliji', 78, { annee: 1999 }),
   am('taer_achjan', 'Taer el achjan', 'طائر الأشجان', 'Yahya Haddad', 'Khaled el Cheikh', 'hijaz', 'khaliji_rumba sawt', 'ballade', 72, {
     annee: 1988,
     cadre: 'Album An el awan',
     lead: 'nay',
-  }),
-  am('ahibbak_leih', 'Ahibbak leih', 'أحبك ليه', 'Mohamed el Qorni', 'Aseel Abou Bakr', 'rast', 'kh_charh', 'khaliji', 62, {
-    annee: 1995,
-    cadre: 'Album Raheeb',
-  }),
-  am('abki', 'Abki ala ma jarali', 'أبكي على ما جرالي', '', 'Tareq Abdel Hakim', 'hijaz', 'kh_dana kh_adani', 'khaliji', 62, {
-    annee: 1997,
-    cadre: 'Album Tayeb el galb',
-    lead: 'oud',
   }),
   am('galbi', 'Galbi yesallem aleik', 'قلبي يسلم عليك', 'Sami el Jamaan', SAIF, 'nahawand', 'khaliji_rumba', 'khaliji', 76, { annee: 1999 }),
   am('astaktharak', 'Astaktharak', 'أستكثرك', 'Khaled el Fayçal', 'Émir Abdelmajid', 'kurd', 'khaliji_rumba', 'ballade', 70, {
@@ -545,19 +685,54 @@ export const FICHES: Fiche[] = [
     cadre: 'Album La terhali',
   }),
   /* ---------- Abd Errab Idris ---------- */
-  ai('leila_law', 'Leila law baqi leila', 'ليلة لو باقي ليلة', BADR, LUI, 'ajam', 'khaliji_rumba', 'ballade', 72, { tonic: 7, doc: 'm' }),
-  ai('ya_zein', 'Ya zein hobbak', 'يا زين حبك', '', LUI, 'bayati', 'kh_adani khaliji_arabi', 'khaliji', 100, { annee: 2000 }),
+  ai('leila_law', 'Leila law baqi leila', 'ليلة لو باقي ليلة', BADR, LUI, 'ajam', 'khaliji_rumba', 'ballade', 72, {
+    tonic: 7,
+    doc: 'mp',
+    releve: 'Quatre temps, ajam sur sol. Soliste et orchestre alternent, une montée des cordes amène le rythme.',
+  }),
+  ai('ma_aqdar', 'Ma aqdar wennabi awaddaak', 'ما أقدر والنبي أودعك', 'Abderrahman el Amoudi', LUI, 'hijaz', 'kh_adani', 'khaliji', 92, {
+    annee: 1989,
+    cadre: 'Album Tabna wel taab raha',
+    tonic: 7,
+    doc: 'mp',
+    releve: 'Quatre temps, hijaz sur sol. Soliste et orchestre se partagent chaque phrase.',
+  }),
+  ai('hananik', 'Hananik', 'حنانيك', 'Hussein el Bar', 'Mohamed Joumaa Khan', 'nahawand', 'khaliji_rumba', 'ballade', 72, {
+    annee: 1989,
+    cadre: 'Chanson du Hadramaout, album Tabna wel taab raha',
+    tonic: 2,
+    doc: 'mp',
+    releve: 'Quatre temps, nahawand sur ré. Vingt mesures d’ouverture sur le thème du chant.',
+  }),
+  ai('kollek_nazar', 'Kollek nazar', 'كلك نظر', 'Badr Boursli', LUI, 'rast', 'khaliji_rumba', 'khaliji', 76, {
+    annee: 1986,
+    cadre: 'Chantée par Mohammed Abdo',
+    doc: 'mp',
+  }),
+  ai('min_yegoul', 'Min yegoul ezzein', 'من يقول الزين', '', LUI, 'bayati', 'khaliji_arabi', 'khaliji', 92, {
+    cadre: 'Chantée par Mohammed Abdo',
+    doc: 'mp',
+  }),
+  ai('chakhbarak', 'Chakhbarak', 'شخبارك', 'Abdellatif el Bannay', LUI, 'kurd', 'khaliji_rumba', 'ballade', 74, {
+    annee: 1998,
+    cadre: 'Chantée par Abdelkarim Abdelkader',
+    tonic: 4,
+    doc: 'mp',
+    releve: 'Quatre temps, kurd sur mi. Cordes accentuées sous un thème en notes longues.',
+  }),
+  ai('radd_ezziyara', 'Radd ezziyara', 'رد الزيارة', '', LUI, 'nahawand', 'khaliji_rumba', 'ballade', 72, {
+    cadre: 'Chantée par Abdelkarim Abdelkader',
+    doc: 'mp',
+  }),
+  ai('gharib', 'Gharib', 'غريب', '', LUI, 'ajam', 'khaliji_rumba', 'ballade', 72, { cadre: 'Chantée par Abdelkarim Abdelkader', doc: 'mp' }),
+  ai('morni', 'Morni', 'مرني', '', LUI, 'kurd', 'khaliji_rumba', 'ballade', 74, { cadre: 'Chantée par Abdelkarim Abdelkader', doc: 'mp' }),
   ai('ya_haboub', 'Ya haboub', 'يا حبوب', '', '', 'rast', 'khaliji_rumba', 'khaliji', 80, { annee: 1988, cadre: 'Album Ya haboub' }),
   ai('rah_ezzein', 'Rah ezzein', 'راح الزين', '', '', 'bayati', 'kh_adani', 'khaliji', 92, { annee: 1989, cadre: 'Album Tabna wel taab raha' }),
-  ai('hananik', 'Hananik', 'حنانيك', '', '', 'kurd', 'khaliji_rumba', 'ballade', 72, { annee: 1989, cadre: 'Album Tabna wel taab raha' }),
   ai('ghali_idris', 'Ghali ghali', 'غالي غالي', '', '', 'hijaz', 'khaliji_rumba', 'khaliji', 78, { annee: 1989, cadre: 'Album Tabna wel taab raha' }),
   ai('rih_sawahel', 'Rih essawahel', 'ريح السواحل', '', '', 'bayati', 'kh_charh', 'khaliji', 62, { annee: 1988, cadre: 'Album Ya haboub' }),
   ai('motaeba', 'Motaeba', 'متعبة', '', '', 'nahawand', 'khaliji_rumba', 'ballade', 70, { annee: 2025 }),
   ai('hobbak_gheir', 'Hobbak gheir', 'حبك غير', '', '', 'nahawand', 'khaliji_rumba', 'khaliji', 76, { annee: 2004, cadre: 'Album 2004' }),
   ai('mawed_leila', 'Mawed el leila', 'موعد الليلة', '', '', 'bayati', 'khaliji_arabi', 'khaliji', 90, { annee: 2004, cadre: 'Album 2004' }),
-  ai('rahou', 'Rahou', 'راحوا', '', '', 'kurd', 'khaliji_rumba', 'ballade', 72, { annee: 2004, cadre: 'Album 2004' }),
-  ai('hazzak', 'Hazzak w nasibak', 'حظك ونصيبك', '', '', 'rast', 'kh_charh', 'khaliji', 62, { annee: 2004, cadre: 'Album 2004' }),
-  ai('ma_bqi', 'Ma bqi li chay', 'ما بقي لي شي', '', '', 'hijaz', 'khaliji_rumba', 'ballade', 74, { annee: 2004, cadre: 'Album 2004' }),
   ai('mohtaj_laha', 'Mohtaj laha', 'محتاج لها', 'Badr Boursli', LUI, 'bayati', 'khaliji_rumba', 'ballade', 72, {
     annee: 1972,
     cadre: 'Chantée par Mohammed Abdo',
@@ -565,15 +740,7 @@ export const FICHES: Fiche[] = [
   ai('jitak_habibi', 'Jitak habibi', 'جيتك حبيبي', 'Youssef Nasser', LUI, 'rast', 'khaliji_arabi', 'khaliji', 90, {
     cadre: 'Chantée par Mohammed Abdo',
   }),
-  ai('kollek_nazar', 'Kollek nazar', 'كلك نظر', 'Badr Boursli', LUI, 'hijaz', 'khaliji_rumba', 'khaliji', 76, {
-    annee: 1986,
-    cadre: 'Chantée par Mohammed Abdo',
-  }),
   ai('abaatidher', 'Abaatidher', 'أبعتذر', BADR, LUI, 'nahawand', 'khaliji_rumba', 'ballade', 72, { cadre: 'Chantée par Mohammed Abdo' }),
-  ai('chakhbarak', 'Chakhbarak', 'شخبارك', 'Abdellatif el Bannay', LUI, 'kurd', 'khaliji_rumba', 'ballade', 74, {
-    annee: 1998,
-    cadre: 'Chantée par Abdelkarim Abdelkader',
-  }),
   ai('ahrajtni', 'Ahrajtni', 'أحرجتني', 'Mansour el Chadi', LUI, 'nahawand', 'khaliji_rumba', 'ballade', 72, {
     annee: 1980,
     cadre: 'Chantée par Talal Maddah',
