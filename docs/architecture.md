@@ -6,7 +6,7 @@ Au premier examen, le dépôt ne contenait que le fichier `README.md`, avec une 
 
 ## Pourquoi un moteur en C++ et un seul écran
 
-Un clavier d'accompagnement doit répondre en quelques millisecondes et ne jamais couper. Sur iPhone, Safari n'offre ni clavier MIDI, ni son en arrière-plan, et son retard dépend du navigateur. Une application native n'a pas ces limites, mais demande une signature Apple. Le projet garde donc les deux, avec un moteur commun : une correction profite aux deux versions, et un rythme sonne de la même façon partout.
+Un clavier d'accompagnement doit répondre en quelques millisecondes et ne jamais couper. Sur iPhone, Safari n'accepte pas de clavier MIDI et son retard dépend du navigateur. Une application native n'a pas ces limites, mais demande une signature Apple. Le projet garde donc les deux, avec un moteur commun : une correction profite aux deux versions, et un rythme sonne de la même façon partout.
 
 L'écran est une page web dans les deux cas. Dans l'application native, elle est servie depuis le paquet, sans Internet, et ne calcule aucun son : elle envoie des ordres au moteur C++.
 
@@ -26,6 +26,9 @@ L'écran est une page web dans les deux cas. Dans l'application native, elle est
 ## Liaison avec l'iPhone
 
 - **Safari** : le moteur tourne dans un AudioWorklet. Un second fil décompresse les sons et rend les exports.
+  - **Premier toucher.** iOS n'ouvre la sortie audio que pendant un toucher. Le moteur et les sons sont donc préparés avant, sortie fermée, et chaque toucher de l'écran passe d'abord par `touch()` (`engine/host.ts`). Ce qui a été touché pendant l'attente se joue à l'ouverture.
+  - **Bouton Silence.** iOS coupe une page web quand ce bouton est mis, sauf si elle se déclare comme lecteur de musique. Ce réglage reste sans effet dans une page encadrée, comme l'aperçu : dix secondes de silence jouées en boucle le remplacent (`engine/web.ts`).
+  - **Coupures.** Après un appel ou un changement de sortie, l'horloge audio est vérifiée. Si elle est arrêtée, la sortie est refaite et le panneau rejoué.
 - **Application** : `Instrument.swift` branche le moteur sur AVAudioEngine et gère les interruptions, le casque et les interfaces audio. `Claviers.swift` envoie les notes MIDI directement au moteur, sans passer par l'écran. `Panneau.swift` relie la page au moteur.
 
 ## Quarts de ton

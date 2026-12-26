@@ -1,6 +1,6 @@
 """Écrit ios/MyOrgue.xcodeproj. À relancer seulement si un fichier source est ajouté ou retiré."""
 import hashlib, os
-R=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..'); V='1.0.0'; ID='com.mobennaceur.myorgue'
+R=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..'); V='1.1.0'; ID='com.mobennaceur.myorgue'
 i=lambda *a: hashlib.md5('/'.join(a).encode()).hexdigest()[:24].upper()
 SWIFT=['App.swift','Claviers.swift','Instrument.swift','Panneau.swift']; CPP=['bank.cpp','engine.cpp','voice.cpp']; HEAD=['bank.h','dsp.h','engine.h','theory.h','voice.h']
 o=[]; w=o.append

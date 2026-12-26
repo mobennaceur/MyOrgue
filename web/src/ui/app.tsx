@@ -1,5 +1,5 @@
 import { render } from 'preact';
-import { useSignalEffect } from '@preact/signals';
+import { effect, signal, useSignalEffect } from '@preact/signals';
 import { useEffect } from 'preact/hooks';
 import * as H from '../engine/host.ts';
 import { isApp } from '../engine/ios.ts';
@@ -88,7 +88,6 @@ function Dock() {
     </div>
   );
 }
-import { signal } from '@preact/signals';
 const sus = signal(false);
 function App() {
   const V = VIEW[page.value],
@@ -106,7 +105,10 @@ function App() {
       .then(() => {
         settle();
         // l'application native a le droit de jouer tout de suite ; dans Safari, tout est prêt et le premier toucher ouvre le son
-        if (!isApp()) return void H.prepare().catch(() => {});
+        if (!isApp())
+          return void effect(() => {
+            if (!installing.value) void H.prepare().catch(() => {});
+          });
         const t = location.search.includes('essai');
         void H.start().then(() => {
           if (t) void essai();
@@ -228,7 +230,8 @@ addEventListener('keyup', (e) => {
 });
 if (alone()) document.documentElement.dataset.alone = '';
 // iOS n'ouvre la sortie audio que dans un toucher : chacun d'eux passe donc d'abord par le moteur
-for (const g of ['pointerup', 'touchend', 'mousedown', 'click', 'keydown']) addEventListener(g, H.touch, { capture: true, passive: true });
+for (const g of ['pointerup', 'touchend', 'mousedown', 'click', 'keydown'])
+  addEventListener(g, () => installing.peek() || H.touch(), { capture: true, passive: true });
 for (const g of ['gesturestart', 'gesturechange', 'dblclick']) document.addEventListener(g, (e) => e.preventDefault(), { passive: false });
 /** Lecture seule, pour les essais automatiques. */
 (window as any).__orgue = {

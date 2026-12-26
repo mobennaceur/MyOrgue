@@ -186,9 +186,9 @@ function flush(): void {
       link?.cmds([O.CMD_KEY_DOWN, f.k, f.v, 0, 0]);
       setTimeout(() => down.has(f.k) || link?.cmds([O.CMD_KEY_UP, f.k, 0, 0, 0]), 420);
     },
-    end = performance.now() + 5000,
+    end = performance.now() + 8000,
     wait = () => {
-      if (!loading.peek().length) play();
+      if (!last || have.has(voice(last.p.parts.main.v).n)) play();
       else if (performance.now() < end) setTimeout(wait, 40);
     };
   wait();

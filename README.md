@@ -6,10 +6,13 @@ Le son vient d'un moteur unique écrit en C++. L'application iPhone l'utilise en
 
 ## Jouer sur l'iPhone
 
-Deux voies existent, décrites pas à pas dans [docs/installation-iphone.md](docs/installation-iphone.md).
+1. Ouvrir https://mobennaceur.github.io/MyOrgue/ dans Safari.
+2. Suivre les trois étapes affichées pour poser MyOrgue sur l'écran d'accueil.
+3. L'ouvrir avec son icône et toucher le clavier : le son part au premier toucher, même si l'iPhone est en mode Silence.
 
-- **Application native** : meilleure latence, claviers MIDI en USB et en Bluetooth, son en arrière-plan. Il faut la signer avec un identifiant Apple.
-- **Version Safari** : rien à signer, mais ni clavier MIDI ni son quand l'écran est verrouillé.
+Rien à signer, aucun compte. Les sons se rangent dans le téléphone, puis l'instrument joue sans connexion. À partir d'iOS 18.4, l'accompagnement continue écran verrouillé.
+
+Il existe aussi une **application native**, à signer avec un identifiant Apple. Elle ajoute les claviers MIDI en USB et en Bluetooth et réduit le retard. Les deux voies sont décrites dans [docs/installation-iphone.md](docs/installation-iphone.md).
 
 ## Ce que fait l'instrument
 
@@ -25,7 +28,7 @@ Deux voies existent, décrites pas à pas dans [docs/installation-iphone.md](doc
 
 ## Ce qui reste à valider
 
-- Le code de l'iPhone est compilé et essayé sur un iPhone simulé par GitHub Actions. Personne ne l'a encore essayé sur un vrai téléphone.
+- La version Safari et l'application native sont essayées sur un iPhone simulé par GitHub Actions. Le retard réel, le Bluetooth et les appels restent à vérifier sur un vrai téléphone.
 - Les sons ont été contrôlés par la mesure (hauteur, niveau, saturation), pas à l'oreille.
 - Onze rythmes sont marqués « à valider à l'oreille » : aucune notation publiée n'a été trouvée. Douze autres ont un mètre documenté, mais des frappes reconstituées. Le détail est dans [docs/rythmes.md](docs/rythmes.md).
 - L'oud, le qanun, le buzuq, le saz et les vents orientaux sont des modèles calculés, faute d'enregistrements libres. Une banque SoundFont peut les remplacer, dans Réglages.
@@ -55,7 +58,9 @@ node --no-warnings --test tests/web/musique.test.mjs     # rythmes, maqâms, MID
 node --no-warnings tools/exporter-styles.mjs
 python3 tests/native/arrangeur.py                        # enchaînements, accords, tous les rythmes
 python3 tests/native/morceaux.py                         # les 24 morceaux, en entier
+node tests/web/premier.mjs                               # premier toucher, son coupé puis rendu par le téléphone
 node tests/web/parcours.mjs                              # l'application dans un navigateur
+tests/iphone/safari.sh build web/dist                    # sur un Mac : Safari, installation, écran verrouillé, sans réseau
 ```
 
 `web/public/orgue.wasm` est le moteur compilé pour le navigateur. Il est gardé dans le dépôt pour qu'un Mac puisse construire l'application sans outil supplémentaire. Après une modification de `core/`, on le refait avec `sh core/build.sh web` (Linux, clang, wasi-libc et binaryen).

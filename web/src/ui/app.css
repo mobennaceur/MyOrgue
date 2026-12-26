@@ -2412,3 +2412,12 @@ div.wide > * + * {
     transition: none;
   }
 }
+/* Petit iPhone couché : les compteurs gardent leur nom lisible entre deux boutons plus étroits. */
+@media (orientation: landscape) and (max-width: 720px) {
+  .steppers .stepper {
+    grid-template-columns: 27px minmax(0, 1fr) 27px;
+  }
+  .steppers .stepper-mid small {
+    font-size: 10px;
+  }
+}
