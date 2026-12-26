@@ -26,11 +26,18 @@ final class Safari: XCTestCase {
     for k in 1...3 { guard play(app) else { return false }; if within(3, { !hint.exists }) { return true }; print("ORGUE-NOTE toucher \(k) sans effet"); if app == safari { tip() } }
     return false
   }
-  /// Un bouton à deux états n'est pas un « button » pour iOS : il est cherché par son nom, quel que soit son genre.
-  func press(_ app: XCUIApplication, _ name: String, _ seconds: Double = 15) -> Bool {
-    let b = app.webViews.descendants(matching: .any).matching(NSPredicate(format: "label == %@ AND elementType != %d", name, XCUIElement.ElementType.staticText.rawValue)).firstMatch
-    guard b.waitForExistence(timeout: seconds), let f = (try? b.snapshot())?.frame, f.width > 1 else { return false }
-    app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: f.midX, dy: f.midY)).tap(); return true
+  /// Un bouton à deux états n'est pas un « button » pour iOS : il est cherché par son nom, quel que soit son genre. Un groupe peut porter le même nom : le plus petit élément est le bouton.
+  func place(_ app: XCUIApplication, _ name: String) -> CGRect? {
+    app.webViews.descendants(matching: .any).matching(NSPredicate(format: "label == %@ AND elementType != %d", name, XCUIElement.ElementType.staticText.rawValue)).allElementsBoundByIndex
+      .compactMap { (try? $0.snapshot())?.frame }.filter { $0.width > 1 && $0.height > 1 }.min { $0.width * $0.height < $1.width * $1.height }
+  }
+  /// `bas` : l'élément peut être plus bas dans la page, elle est alors remontée comme le ferait un doigt.
+  func press(_ app: XCUIApplication, _ name: String, _ seconds: Double = 15, bas: Bool = false) -> Bool {
+    var f: CGRect?
+    guard within(seconds, { f = self.place(app, name); return f != nil }) else { print("ORGUE-NOTE absent : \(name)"); shot("absent"); return false }
+    let h = app.frame.height
+    if bas { for _ in 0..<8 where f!.midY > h - 190 { app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.62)).press(forDuration: 0.05, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.3))); rest(1); f = place(app, name) ?? f } }
+    app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: f!.midX, dy: f!.midY)).tap(); return true
   }
   /// Un élément dont le nom commence ainsi apparaît à temps.
   func named(_ name: String, _ seconds: Double) -> Bool { let e = web.webViews.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH %@", name)).firstMatch; return within(seconds) { e.exists } }
@@ -63,7 +70,7 @@ final class Safari: XCTestCase {
     XCTAssertTrue(press(web, "Rythmes")); XCTAssertTrue(press(web, "Écouter Fazzani")); XCTAssertTrue(named("Arrêter Fazzani", 6), "le rythme écouté ne part pas"); shot("adresse-rythmes"); _ = press(web, "Arrêt")
     XCTAssertTrue(press(web, "Répertoire")); XCTAssertTrue(press(web, "Oum Kalthoum")); XCTAssertTrue(press(web, "Enta Omri")); XCTAssertTrue(press(web, "Écouter l’extrait officiel de l’original")); XCTAssertTrue(named("Arrêter l’extrait", 20), "l'extrait officiel ne joue pas"); rest(3); shot("adresse-chanson")
     XCTAssertTrue(press(web, "Jouer l’accompagnement original")); XCTAssertTrue(named("Pause", 15), "l'accompagnement ne part pas"); rest(2); shot("adresse-accompagnement"); _ = press(web, "Arrêt"); _ = press(web, "Fermer")
-    XCTAssertTrue(press(web, "Plus")); XCTAssertTrue(press(web, "Réglages")); XCTAssertTrue(press(web, "Vérifier le son")); rest(3); shot("adresse-reglages")
+    XCTAssertTrue(press(web, "Plus")); XCTAssertTrue(press(web, "Réglages", bas: true)); XCTAssertTrue(press(web, "Vérifier le son", bas: true)); rest(3); shot("adresse-reglages")
     let said = { self.web.webViews.staticTexts.allElementsBoundByIndex.map(\.label).joined(separator: " ") }
     for t in ["La note est sortie de MyOrgue", "sans effet sur MyOrgue"] { XCTAssertTrue(said().contains(t), "les réglages ne disent pas « \(t) »") }
     XCTAssertTrue(within(60) { said().contains("banques de sons sont dans l’appareil") }, "les sons ne sont pas rangés dans le téléphone"); let s = said(); print("ORGUE-DIT \(s.prefix(420))")
