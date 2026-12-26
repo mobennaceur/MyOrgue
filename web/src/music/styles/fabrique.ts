@@ -352,6 +352,26 @@ export function fabrique(r: Recette): Style {
     vars: r.vars,
   };
 }
+/** Mélodies originales posées sur un rythme, pour les accompagnements du répertoire : les cordes en C, la réponse en D. */
+export function phrasesDe(st: Style, cle: string): Partial<Record<Sec, string>> {
+  const m = metrique(st),
+    f = net(st.base ?? ''),
+    b = f && f.length % m.n === 0 ? mesures(f, m.n) : ['D' + '.'.repeat(m.n - 1)],
+    N = longueur({ ...st, f: b.join('') }),
+    h = graine(cle),
+    chant = CHANTS[h % CHANTS.length],
+    rep = REPONSES[(h >>> 5) % REPONSES.length].split(' '),
+    lent = (st.bpm[2] * st.beat) / 480 < 96 ? '~' : '',
+    debut = m.n - Math.max(m.spb, Math.floor(m.n / 2 / m.spb) * m.spb),
+    de = (i: number) => {
+      const x = Math.floor((i * 4) / N);
+      return chant.slice(x, Math.max(x + 1, Math.floor(((i + 1) * 4) / N))).flatMap((y) => y.split(' '));
+    };
+  return {
+    C: `st ${joint(Array.from({ length: N }, (_, i) => chante(de(i), b[i % b.length], m, lent)))}`,
+    D: `ld ${joint(Array.from({ length: N }, (_, i) => (i % 2 || N === 1 ? chante(rep, b[i % b.length], m, '~', debut) : `r:${m.n}`)))}`,
+  };
+}
 /** Une variante du rythme : autres frappes, autre basse, même orchestre. */
 export function varier(st: Style, v: Variante): Style {
   const m = metrique(st),

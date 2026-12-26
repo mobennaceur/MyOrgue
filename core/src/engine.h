@@ -4,7 +4,7 @@
 #include "voice.h"
 #include <atomic>
 namespace orgue {
-constexpr int VOICES = 112, PROGS = 512, STYLES = 8, PPQ = 480, TRACKS = 10, BASE_TRACKS = 10;
+constexpr int VOICES = 112, PROGS = 512, STYLES = 12, PPQ = 480, TRACKS = 10, BASE_TRACKS = 10;
 
 // ---------- style ----------
 struct Event {

@@ -21,11 +21,14 @@ export interface Piece {
   maqam: string;
   tonic: number;
   bpm: number;
-  styles: { base: string; bpm?: number; phrases?: Partial<Record<Sec, string>>; prog?: Partial<Record<Track, string>> }[];
+  /** maqam, tonic : le rythme amène son propre maqâm, pour les morceaux qui modulent. */
+  styles: { base: string; bpm?: number; maqam?: string; tonic?: number; phrases?: Partial<Record<Sec, string>>; prog?: Partial<Record<Track, string>> }[];
   plan: PlanPart[];
   lead: string;
   about: string;
   own?: boolean;
+  /** Fiche du répertoire dont le morceau suit le plan. */
+  fiche?: string;
 }
 const P = (x: string): PlanPart[] =>
   x
@@ -710,7 +713,7 @@ export const PIECES: Piece[] = [
   },
 ];
 /** Rythmes propres au morceau : le rythme d'origine, avec ses phrases et ses instruments. */
-export function pieceStyles(p: Piece, own: Style[] = []): { s: Style; bpm: number }[] {
+export function pieceStyles(p: Piece, own: Style[] = []): { s: Style; bpm: number; maqam?: string; tonic?: number }[] {
   return p.styles.map((x, i) => {
     const b = styleById(x.base, own),
       sec = { ...b.sec };
@@ -718,6 +721,8 @@ export function pieceStyles(p: Piece, own: Style[] = []): { s: Style; bpm: numbe
     return {
       s: { ...b, id: `m:${p.id}:${i}`, de: b.id, fr: b.fr, sec, prog: { ...b.prog, ...x.prog }, bpm: [b.bpm[0], b.bpm[1], x.bpm ?? p.bpm] },
       bpm: x.bpm ?? p.bpm,
+      maqam: x.maqam,
+      tonic: x.tonic,
     };
   });
 }
