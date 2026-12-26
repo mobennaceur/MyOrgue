@@ -522,7 +522,7 @@ void Engine::nextBar() {
     if (style[wantStyle]) {
       useStyle(wantStyle);
       y = st();
-      setSection(pending >= 0 ? pending : mainSec, false);
+      setSection(pending >= 0 ? pending : (afterFill >= 0 ? afterFill : mainSec), false);
       pending = -1;
       afterFill = -1;
     }

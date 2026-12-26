@@ -93,7 +93,7 @@ export const say = (m: string, ms = 2600): void => {
 };
 // ----- mise en route et sauvegarde -----
 export async function boot(): Promise<void> {
-  const [p, o, op, r, pr, od, f] = await Promise.all([
+  const [p, o, op, r, pr, od, f, ob] = await Promise.all([
     db.get('panel'),
     db.get<Style[]>('styles'),
     db.get<Piece[]>('pieces'),
@@ -101,11 +101,16 @@ export async function boot(): Promise<void> {
     db.get<Prefs>('prefs'),
     db.get<OudMode>('oud'),
     db.get<string[]>('favs'),
+    db.get<Before | null>('oudBefore'),
   ]);
   batch(() => {
     own.value = (o ?? []).filter(sound);
     ownPieces.value = op ?? [];
-    if (p) panel.value = restore(p);
+    if (p) {
+      const q = restore(p);
+      if (ob) unapply(q, ob);
+      panel.value = q;
+    }
     if (r) regs.value = [...r.map((x) => x && { ...x, panel: restore(x.panel) }), ...new Array(32).fill(null)].slice(0, 32);
     if (pr) prefs.value = { ...prefs.value, ...pr };
     if (od) oud.value = { ...oud.value, ...od, parts: { ...oud.value.parts, ...od.parts } };
@@ -134,6 +139,8 @@ export async function boot(): Promise<void> {
   later('favs', () => favs.value);
   effect(() => H.push(panel.value, style.value));
   H.listeners.stopped.add(() => {
+    if (H.recentStart()) return;
+    if (page.peek() !== 'oud') oudLeave();
     if (H.inPiece())
       setTimeout(() => {
         if (!H.playing.peek()) H.leavePieces();
@@ -186,6 +193,7 @@ export function tap(): void {
   if (taps.length > 2) tempo(60000 / ((taps[taps.length - 1] - taps[0]) / (taps.length - 1)));
 }
 export function pickStyle(id: string): void {
+  if (!oudOn()) before = null;
   const s = findStyle(id);
   piece.value = null;
   if (H.inPiece()) H.leavePieces();
@@ -335,6 +343,22 @@ export function replay(): void {
 }
 // ----- mode Oud -----
 export const oudPath = computed(() => oud.value.path || maqam.value.path.join(''));
+type Before = { mute: Record<string, boolean>; perc: number; drone: boolean };
+let before: Before | null = null;
+const unapply = (p: Panel, b: Before) => {
+  for (const t of TRACKS) p.tracks[t] = { ...p.tracks[t], mute: b.mute[t] ?? false };
+  p.perc = b.perc;
+  p.drone = b.drone;
+};
+/** Entrée dans le mode Oud : le mixage en cours est mis de côté, il reviendra à la sortie. */
+export function oudEnter(): void {
+  if (!before) {
+    const p = panel.peek();
+    before = { mute: Object.fromEntries(TRACKS.map((t) => [t, p.tracks[t].mute])), perc: p.perc, drone: p.drone };
+    void db.set('oudBefore', before);
+  }
+  oudApply();
+}
 export function oudApply(): void {
   const o = oud.peek();
   edit((p) => {
@@ -358,6 +382,7 @@ export function oudChart(): void {
   H.send([O.CMD_CHART, 2]);
 }
 export function oudStart(): void {
+  oudEnter();
   piece.value = null;
   if (H.inPiece()) H.leavePieces();
   oudApply();
@@ -382,14 +407,14 @@ export const setOud = (x: Partial<OudMode>): void => {
   oudApply();
   if (H.playing.peek() && ('path' in x || 'follow' in x || 'grow' in x)) oudChart();
 };
-/** Fin du mode Oud : les pistes coupées pour laisser la place à l'oud reviennent. */
+/** Sortie du mode Oud : percussions, bourdon et pistes coupées retrouvent leur état d'avant. */
 export function oudLeave(): void {
+  if (!before) return;
+  const b = before;
+  before = null;
+  void db.set('oudBefore', null);
   H.send([O.CMD_CHART, 0]);
-  edit((p) => {
-    for (const t of TRACKS) p.tracks[t].mute = false;
-    p.drone = false;
-    p.perc = 2;
-  });
+  edit((p) => unapply(p, b));
 }
 export const toggleFav = (id: string): void => {
   favs.value = favs.peek().includes(id) ? favs.peek().filter((x) => x !== id) : [id, ...favs.peek()];

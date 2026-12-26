@@ -199,7 +199,14 @@ await p.locator('.page').getByRole('button', { name: 'Morceaux', exact: true }).
 await go('Jouer Fête au village');
 await wait(900);
 ok('un accompagnement de la bibliothèque joue', (await st(ST.PLAYING)) === 1 && /Introduction/.test(await p.locator('.screen').innerText()));
-await p.getByRole('button', { name: 'Arrêter Fête au village' }).click();
+await go('Jouer Printemps revenu');
+await wait(6200);
+ok(
+  'un morceau en remplace un autre sans perdre son plan',
+  (await st(0)) === 1 && (await st(19)) >= 2 && /Printemps revenu/.test(await p.locator('.screen').innerText()),
+  `mesure ${await st(19)}`,
+);
+await p.getByRole('button', { name: 'Arrêter Printemps revenu' }).click();
 await wait(300);
 await page('Accompagnement pour l’oud');
 await go('Lancer l’accompagnement');
@@ -209,6 +216,14 @@ await go('Sans');
 await wait(100);
 ok('sans percussion', (await p.evaluate(() => window.__orgue.panel().perc)) === 0);
 await go('Arrêter l’accompagnement');
+await wait(300);
+await page('Panneau principal');
+await wait(200);
+ok(
+  'en quittant le mode Oud, les percussions reviennent',
+  (await p.evaluate(() => window.__orgue.panel())).perc === 2 && !(await p.evaluate(() => window.__orgue.panel().tracks.oud.mute)),
+);
+
 // ----- export hors ligne -----
 await page('Rythmes');
 await p.getByRole('button', { name: /^Oriental et Levant/ }).click();

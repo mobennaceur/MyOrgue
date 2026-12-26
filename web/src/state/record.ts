@@ -173,13 +173,15 @@ export async function bounce(
   p.count = 0;
   busy.value = { label, p: 0 };
   try {
-    const ids = [...new Set(styles.flatMap(({ s }) => voicesOf(p, s)))].filter((id) => voice(id).family !== 'perso'),
-      voices = await Promise.all(
-        ids.map(async (id) => {
-          const v = voice(id);
-          return { prog: v.n, params: new Float32Array(v.p), pack: v.pack ? await fetchAsset(`bank/${v.pack}.obk`) : undefined };
-        }),
-      );
+    const all = [...new Set(styles.flatMap(({ s }) => voicesOf(p, s)))],
+      ids = all.filter((id) => voice(id).family !== 'perso');
+    if (ids.length < all.length) say('Les sons de vos banques importées ne sont pas repris dans cet export.', 5000);
+    const voices = await Promise.all(
+      ids.map(async (id) => {
+        const v = voice(id);
+        return { prog: v.n, params: new Float32Array(v.p), pack: v.pack ? await fetchAsset(`bank/${v.pack}.obk`) : undefined };
+      }),
+    );
     const job = {
       rate,
       seconds: seconds + 8,

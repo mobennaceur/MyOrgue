@@ -127,7 +127,11 @@ export async function start(): Promise<void> {
 export async function check(): Promise<void> {
   if (power.peek() === 'on' && link && !(await link.wake().catch(() => false))) power.value = 'asleep';
 }
+let started = -1e9;
+/** Un départ vient d'être demandé : l'arrêt annoncé juste après concerne le morceau précédent. */
+export const recentStart = (): boolean => performance.now() - started < 400;
 export const send = (...c: number[][]): void => {
+  if (c.some((x) => x[0] === O.CMD_START)) started = performance.now();
   if (link && power.peek() === 'on') link.cmds(c.flatMap((x) => [x[0], x[1] ?? 0, x[2] ?? 0, x[3] ?? 0, x[4] ?? 0]));
 };
 export const keyDown = (k: number, v: number): void => send([O.CMD_KEY_DOWN, k, v]);

@@ -16,6 +16,7 @@ import {
   maqam,
   oud,
   oudApply,
+  oudEnter,
   oudIntensity,
   oudLeave,
   oudPath,
@@ -73,7 +74,7 @@ export function OudPage() {
     void awake(on);
   }, [on]);
   useEffect(() => {
-    oudApply();
+    oudEnter();
     return () => {
       void awake(false);
       if (!H.playing.peek()) oudLeave();
