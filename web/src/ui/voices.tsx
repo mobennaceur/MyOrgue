@@ -60,6 +60,7 @@ export function KeyboardPage() {
         on={learning.value}
         onClick={() => {
           learning.value = true;
+          setPrefs({ dock: true, dockWide: true });
           say('Touchez la première note de la main droite.');
           catchKey((k) => {
             learning.value = false;

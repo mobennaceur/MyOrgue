@@ -38,7 +38,7 @@ Deux voies existent, décrites pas à pas dans [docs/installation-iphone.md](doc
 - `bank/` : la fabrication des banques de sons à partir des sources libres.
 - `tests/` et `tools/` : essais, mesures et construction.
 
-L'architecture est expliquée dans [docs/architecture.md](docs/architecture.md), l'origine des sons dans [docs/sons-et-licences.md](docs/sons-et-licences.md).
+L'architecture est expliquée dans [docs/architecture.md](docs/architecture.md), l'origine des sons dans [docs/sons-et-licences.md](docs/sons-et-licences.md) et l'état de chaque phase dans [docs/bilan.md](docs/bilan.md).
 
 ## Travailler sur le code
 

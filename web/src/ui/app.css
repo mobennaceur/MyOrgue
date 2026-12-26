@@ -1234,6 +1234,9 @@ h3 {
 .wide {
   grid-column: 1 / -1;
 }
+div.wide > * + * {
+  margin-top: 9px;
+}
 .grid-ed h3 {
   margin-top: 10px;
 }

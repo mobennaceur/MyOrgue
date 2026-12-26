@@ -493,9 +493,9 @@ export function LibraryPage() {
         value={t}
         set={(v) => (tab.value = v)}
         options={[
-          ['pieces', 'Accompagnements'],
-          ['files', 'Mes fichiers'],
-          ['takes', 'Mes prises'],
+          ['pieces', 'Morceaux'],
+          ['files', 'Fichiers'],
+          ['takes', 'Prises'],
           ['projects', 'Projets'],
         ]}
       />

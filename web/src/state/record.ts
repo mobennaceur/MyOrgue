@@ -103,7 +103,7 @@ export async function stopRec(): Promise<void> {
       blob: wav,
     });
     await refresh();
-    say('Prise enregistrée. Elle est dans Morceaux, onglet Mes prises.');
+    say('Prise enregistrée. Elle est dans Morceaux, onglet Prises.');
   } catch (e) {
     say(String((e as Error).message), 6000);
   }

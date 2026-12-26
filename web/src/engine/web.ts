@@ -49,7 +49,7 @@ export class WebLink implements Link {
     }
     const AC = window.AudioContext ?? (window as any).webkitAudioContext;
     if (!AC?.prototype || !('audioWorklet' in AC.prototype))
-      throw new Error('Ce navigateur ne propose pas le traitement audio nécessaire. Mettez iOS à jour (14.5 ou plus récent).');
+      throw new Error('Ce navigateur ne propose pas le traitement audio nécessaire. Mettez iOS à jour (16.4 ou plus récent).');
     const ctx: AudioContext = (this.ctx = new AC({ latencyHint: 'interactive' })),
       resume = ctx.resume().catch(() => {});
     const [bytes] = await Promise.all([

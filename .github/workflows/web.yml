@@ -6,7 +6,18 @@ on:
 permissions: { contents: read, pages: write, id-token: write }
 concurrency: { group: pages, cancel-in-progress: true }
 jobs:
+  pages: # sans GitHub Pages, rien à publier : le travail s'arrête ici, sans erreur
+    runs-on: ubuntu-latest
+    outputs: { pret: "${{ steps.p.outputs.pret }}" }
+    steps:
+      - id: p
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          if gh api "repos/$GITHUB_REPOSITORY/pages" > /dev/null 2>&1; then echo "pret=oui" >> "$GITHUB_OUTPUT"
+          else echo "::notice::GitHub Pages n'est pas activé : Settings, Pages, Source, GitHub Actions. Relancez ensuite ce travail."; fi
   publier:
+    needs: pages
+    if: needs.pages.outputs.pret == 'oui'
     runs-on: ubuntu-latest
     environment: { name: github-pages, url: "${{ steps.d.outputs.page_url || steps.encore.outputs.page_url }}" }
     steps:

@@ -5,8 +5,9 @@ import * as H from '../engine/host.ts';
 import { isApp } from '../engine/ios.ts';
 import * as O from '../engine/ops.ts';
 import { essai } from '../state/essai.ts';
+import { voice } from '../music/voices.ts';
 import { refresh } from '../state/record.ts';
-import { boot, cents, edit, page, type Page, panel, prefs, ready, setPrefs, sheet, toast } from '../state/store.ts';
+import { boot, cents, edit, page, type Page, panel, prefs, ready, say, setPrefs, sheet, toast } from '../state/store.ts';
 import { Ar, cx, Icon, Pad } from './bits.tsx';
 import { Keys, MiniMap, Quarters, screenW, Stick } from './keys.tsx';
 import { MainPage } from './main.tsx';
@@ -95,11 +96,12 @@ function Dock() {
             <Pad
               cls="mini-pad"
               on={p.firdash}
-              tap={() =>
+              tap={() => {
+                if (!p.firdash && !voice(p.parts.main.v).p[O.PG_PLUCK]) say('Le firdash agit sur l’oud, le qanun, le buzuq et le saz.');
                 edit((q) => {
                   q.firdash = !q.firdash;
-                })
-              }
+                });
+              }}
               label="Firdash, trémolo des instruments à plectre"
             >
               Fird.

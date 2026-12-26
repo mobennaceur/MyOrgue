@@ -14,6 +14,9 @@ class Orgue extends AudioWorkletProcessor {
   every: number;
   tape = false;
   dead = false;
+  // vues réutilisées : en créer deux par bloc ferait travailler le ramasse-miettes dans le fil audio
+  vl = new Float32Array(0);
+  vr = new Float32Array(0);
   constructor(o: AudioWorkletNodeOptions) {
     super();
     const c = (this.core = new Core(o.processorOptions.wasm, sampleRate));
@@ -103,8 +106,12 @@ class Orgue extends AudioWorkletProcessor {
       [L, R] = out[0],
       n = L.length;
     c.x.render(c.e, this.l, this.r, n);
-    L.set(c.f32(this.l, n));
-    (R ?? L).set(c.f32(this.r, n));
+    if (this.vl.buffer !== c.x.memory.buffer || this.vl.length !== n) {
+      this.vl = c.f32(this.l, n);
+      this.vr = c.f32(this.r, n);
+    }
+    L.set(this.vl);
+    R?.set(this.vr);
     const q = this.loads[0];
     if (q) {
       const k = Math.min(SLICE, q.buf.byteLength - q.at);

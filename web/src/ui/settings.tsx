@@ -161,6 +161,7 @@ export function SettingsPage() {
         >
           Redémarrer le moteur audio
         </Btn>
+        <Btn onClick={() => H.send([O.CMD_ALL_OFF])}>Couper toutes les notes</Btn>
       </div>
       <h2>Métronome</h2>
       <Switch
