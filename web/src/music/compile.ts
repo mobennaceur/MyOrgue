@@ -1,6 +1,6 @@
 /* Traduit l'écriture compacte des rythmes en séquences de notes pour le moteur, et en fichiers MIDI standard.
    Percussions : une lettre par pas. Mélodies : « degré:durée » en pas, degrés du maqâm comptés depuis la fondamentale de l'accord (ou depuis la tonique après @). */
-export type Region = 'khaliji' | 'levant' | 'egypte' | 'libye' | 'tunisie' | 'maghreb' | 'perso';
+export type Region = 'tunisie' | 'charki' | 'liban' | 'cham' | 'egypte' | 'khaliji' | 'libye' | 'perso';
 /** doc : frappes notées dans une source ; metre : mètre et tempo documentés, frappes reconstituées ; oreille : version d'auteur à valider par un musicien. */
 export type Source = 'doc' | 'metre' | 'oreille' | 'perso';
 export const TRACKS = ['drums', 'perc', 'bass', 'oud', 'strings', 'pads', 'lead', 'chords', 'piano', 'back'] as const;
@@ -26,6 +26,12 @@ export interface Style {
   sec: Partial<Record<Sec, string>>;
   meter: string;
   light?: string;
+  /** Rythme d'origine, pour un rythme propre à un morceau. */
+  de?: string;
+  /** Sous-famille, frappes de base et variantes (voir styles/fabrique.ts). */
+  genre?: string;
+  base?: string;
+  vars?: { id: string; fr: string; ar?: string; f: string; plus?: string }[];
 }
 export interface Note {
   t: number;

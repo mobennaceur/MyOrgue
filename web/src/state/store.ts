@@ -55,7 +55,7 @@ export const prefs = signal<Prefs>({
   from: 48,
   tapVel: true,
   ribbon: true,
-  region: 'levant',
+  region: 'tunisie',
   oudDb: 0,
 });
 export const oud = signal<OudMode>({

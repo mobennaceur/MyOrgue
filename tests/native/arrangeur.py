@@ -33,6 +33,12 @@ for i in range(5): o.run(bar(s)*(1 if i else .5)); seen.append((int(S(ST_SECTION
 ok('parcours : sections, degrés, relance',[x[1] for x in seen[:4]]==[0,0,3,4] and seen[2][0]==SEC_FILL_A and seen[3][0]==SEC_B,seen); ok('le parcours finit par la fin',seen[4][0]==SEC_ENDING); o.cmd(CMD_STOP); o.cmd(CMD_CHART,0); o.run(.5)
 o.cmd(CMD_DRONE,1,4,.6); o.run(.5); ok('bourdon',o.run(.5).std()>.003); o.cmd(CMD_DRONE,0); o.run(1.5)
 o.cmd(CMD_SECTION,SEC_D); o.rec(); o.cmd(CMD_START); o.run(bar(s)*2); n1=len(notes(OP_PERC)); o.cmd(CMD_PERC_THIN,.7,.7); o.run(bar(s)*2); n2=len(notes(OP_PERC)); ok('percussion légère : moins de frappes',n2<n1*.7,f'{n1} puis {n2}'); o.cmd(CMD_PERC_THIN,0,1); o.cmd(CMD_STOP); o.run(.5)
+# --- pause : la musique s'arrête à l'endroit exact et repart au même endroit
+s=style(o,'maqsum'); B=bar(s); o.cmd(CMD_ROOT,0); o.cmd(CMD_SECTION,SEC_C); o.cmd(CMD_START); o.run(B*1.6); a=(S(ST_SECTION),S(ST_BAR),S(ST_BEAT)); o.cmd(CMD_PAUSE,1); o.run(1.5); y=o.run(.5); b=(S(ST_SECTION),S(ST_BAR),S(ST_BEAT))
+ok('pause : position figée',S(ST_PAUSED)==1 and S(ST_PLAYING)==1 and a[:2]==b[:2] and abs(a[2]-b[2])<.06,f'temps {a[2]:.2f} puis {b[2]:.2f}'); ok('pause : silence',y.std()<.002,f'{y.std():.5f}')
+o.cmd(CMD_PART_PROG,OP_MAIN,next(v['n'] for v in VO if v['id']=='violon')); o.cmd(CMD_KEY_DOWN,72,.8); y=o.run(.4); ok('pause : le clavier joue encore',y.std()>.004); o.cmd(CMD_KEY_UP,72); o.run(.6)
+o.rec(); o.cmd(CMD_REC,1); o.cmd(CMD_PAUSE,0); o.run(.05); r=notes(); ok('reprise : les notes tenues reviennent',S(ST_PAUSED)==0 and len(r[r[:,2]>=2])>0); o.run(B*.4); ok('reprise : la mesure se termine puis la suivante part',S(ST_BAR)==(a[1]+1)%4)
+o.cmd(CMD_PAUSE,1); o.run(.2); o.cmd(CMD_START); o.run(.05); ok('le bouton de départ reprend aussi',S(ST_PAUSED)==0); o.cmd(CMD_PAUSE,1); o.cmd(CMD_STOP); o.run(.05); ok('arrêt depuis la pause',S(ST_PLAYING)==0 and S(ST_PAUSED)==0); o.run(.3)
 # --- tous les rythmes, toutes les sections
 o.cmd(CMD_REC,0); pk=0; mute=[]
 for id in ST:
@@ -45,5 +51,5 @@ for id in ST:
         else: o.cmd(CMD_SECTION,SEC_A); o.cmd(CMD_AUTOFILL,1); o.cmd(CMD_START); o.run(.05); o.cmd(CMD_SECTION,i); o.run(bar(s) if i==SEC_ENDING else .02)
         y=o.run(min(3,bar(s)*n*.9)); pk=max(pk,np.abs(y).max()); mute+= [f'{id}:{i}'] if y.std()<.004 or int(S(ST_SECTION))==-1 else []
     o.cmd(CMD_STOP); o.run(.05)
-ok('cinquante-deux rythmes, chaque section sonne',not mute,mute); ok('jamais de saturation',pk<1,f'crête {pk:.3f}')
+ok(f'{len(ST)} rythmes, chaque section sonne',not mute,mute); ok('jamais de saturation',pk<1,f'crête {pk:.3f}')
 print('arrangeur : tout est bon' if not bad else f'{bad} essai(s) raté(s)'); sys.exit(bad>0)

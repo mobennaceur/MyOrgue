@@ -500,7 +500,7 @@ export const PIECES: Piece[] = [
     about: 'Chaabi électrifié : guitare, batterie, oud en contretemps.',
     styles: [
       {
-        base: 'dz_rai',
+        base: 'scene_rai',
         prog: { chords: 'guitare', lead: 'syn_lead', strings: 'cordes' },
         phrases: { C: 'ld@ 1:2 1:1 2:1 3:2 4:2 3:4 2:4 | 3:2 3:1 2:1 1:2 2:2 1:4 r:4 | 4:2 4:1 3:1 4:2 5:2 4:4 3:4 | 3:2 2:2 1:2 7,:2 1:8' },
       },
@@ -530,7 +530,7 @@ export const PIECES: Piece[] = [
     about: 'Raï lumineux : accordéon, cuivres et basse synthé.',
     styles: [
       {
-        base: 'dz_rai',
+        base: 'scene_rai',
         phrases: { C: 'ld@ 5:2 5:1 6:1 5:2 4:2 3:2 4:2 5:4 | 4:2 4:1 5:1 4:2 3:2 2:2 3:2 4:4 | 3:2 3:1 4:1 3:2 2:2 1:4 5:4 | 2:2 3:2 2:2 7,:2 1:8' },
       },
     ],
@@ -557,7 +557,7 @@ export const PIECES: Piece[] = [
     bpm: 108,
     lead: 'accordeon',
     about: 'Raï de fête, départ en allaoui.',
-    styles: [{ base: 'dz_allaoui' }, { base: 'dz_rai', bpm: 108 }],
+    styles: [{ base: 'scene_rai' }, { base: 'scene_rai', bpm: 108 }],
     plan: P(`
       Introduction 0 B 11111111
       Introduction 0 D* 1111
@@ -716,7 +716,7 @@ export function pieceStyles(p: Piece, own: Style[] = []): { s: Style; bpm: numbe
       sec = { ...b.sec };
     for (const [k, v] of Object.entries(x.phrases ?? {})) sec[k as Sec] = (sec[k as Sec] ?? '+A') + '\n' + v;
     return {
-      s: { ...b, id: `m:${p.id}:${i}`, fr: b.fr, sec, prog: { ...b.prog, ...x.prog }, bpm: [b.bpm[0], b.bpm[1], x.bpm ?? p.bpm] },
+      s: { ...b, id: `m:${p.id}:${i}`, de: b.id, fr: b.fr, sec, prog: { ...b.prog, ...x.prog }, bpm: [b.bpm[0], b.bpm[1], x.bpm ?? p.bpm] },
       bpm: x.bpm ?? p.bpm,
     };
   });

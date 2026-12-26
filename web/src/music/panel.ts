@@ -57,7 +57,7 @@ export function styleVoices(s: Style): Record<Track, string> {
 }
 /** Niveau d'une piste pour ce rythme : réglage commun, correction mesurée, puis réglage propre au rythme. */
 export const trackLevel = (s: Style, t: Track): number =>
-  Math.min(1, LEVEL[t] * ((niveaux as Record<string, Partial<Record<Track, number>>>)[s.id]?.[t] ?? 1) * (s.vol?.[t] ?? 1));
+  Math.min(1, LEVEL[t] * ((niveaux as Record<string, Partial<Record<Track, number>>>)[(s.de ?? s.id).split('~')[0]]?.[t] ?? 1) * (s.vol?.[t] ?? 1));
 export function styleCommands(s: Style): Cmd[] {
   const V = styleVoices(s);
   return TRACKS.flatMap(

@@ -53,6 +53,7 @@ enum OrgueCmd {
   CMD_COUNT_IN,
   CMD_HUMAN,
   CMD_METER,
+  CMD_PAUSE /* 1 : suspend l'accompagnement à l'endroit exact ; 0 : reprend */,
   /* jeu */
   CMD_KEY_DOWN = 30,
   CMD_KEY_UP,
@@ -213,6 +214,7 @@ enum OrgueState {
   ST_BASS,
   ST_COUNTING,
   ST_SONG_BPM,
+  ST_PAUSED,
   ST_KEYS = 28 /* 4 mots de 24 bits : touches enfoncées */,
   ST_CH = 34 /* crête des 14 pistes */,
   ST_COUNT = 64
