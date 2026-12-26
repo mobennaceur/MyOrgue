@@ -7,8 +7,17 @@ export const clean = (s: string): string =>
     .replace(/\s+/g, ' ')
     .trim()
     .slice(0, 60) || 'MyOrgue';
+/** Aperçu dans une page tierce : le navigateur y interdit téléchargement et partage. */
+const framed = (() => {
+  try {
+    return window.top !== window;
+  } catch {
+    return true;
+  }
+})();
 /** Doit partir d'un toucher : iOS refuse le partage sinon. */
 export async function give(name: string, b: Blob): Promise<'partage' | 'fichier'> {
+  if (framed) throw new Error('cet aperçu ne peut pas créer de fichier. Installez MyOrgue sur l’iPhone pour exporter.');
   if (isApp()) {
     await ask('share', name, await sendBlob(await b.arrayBuffer()));
     return 'partage';

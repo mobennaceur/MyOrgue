@@ -9,13 +9,16 @@ l.sort(key=lambda t:(t[0],'Pro' in t[1],t[1])); print(l[-1][2])")
 xcrun simctl boot "$ID" || true
 xcrun simctl bootstatus "$ID" -b | tail -1
 xcrun simctl install "$ID" "$APP"
-xcrun simctl launch --stdout="$OUT/sortie.txt" --stderr="$OUT/erreurs.txt" "$ID" com.mobennaceur.myorgue -essai
+# Un téléphone simulé tout neuf refuse d'ouvrir une application tant qu'il finit de s'installer.
+for i in $(seq 1 14); do xcrun simctl launch "$ID" com.mobennaceur.myorgue -essai && break; [ "$i" = 14 ] && { echo "::error::l'iPhone simulé n'a pas ouvert l'application"; exit 1; }; sleep 12; done
 D=$(xcrun simctl get_app_container "$ID" com.mobennaceur.myorgue data)/Documents
 sleep 8; xcrun simctl io "$ID" screenshot "$OUT/1-panneau.png" || true
 for i in $(seq 1 60); do [ -f "$D/essai.json" ] && break; sleep 2; done
-cat "$D/essai.json" 2>/dev/null | tee "$OUT/essai.json" || { xcrun simctl io "$ID" screenshot "$OUT/echec.png"; tail -30 "$OUT/erreurs.txt"; echo "::error::l'application n'a pas rendu son compte"; exit 1; }
+cat "$D/essai.json" 2>/dev/null | tee "$OUT/essai.json" || { xcrun simctl io "$ID" screenshot "$OUT/echec.png"; xcrun simctl spawn "$ID" log show --last 4m --predicate 'process == "MyOrgue"' --style compact 2>/dev/null | grep -iE "error|fault|denied" | tail -20; echo "::error::l'application n'a pas rendu son compte"; exit 1; }
 echo; sleep 1
 for n in rythmes maqam oud morceaux mixage; do sleep 2; xcrun simctl io "$ID" screenshot "$OUT/2-$n.png" || true; done
+# Sur demande, les images passent aussi dans le journal, pour être relues sans télécharger l'archive.
+if [ -n "$IMAGES" ]; then for f in "$OUT"/*.png; do sips -Z 760 -s format jpeg -s formatOptions 55 "$f" --out /tmp/i.jpg > /dev/null 2>&1 && { echo "IMAGE $(basename "$f")"; base64 -b 4000 -i /tmp/i.jpg; echo "FIN IMAGE"; }; done; fi
 python3 - "$OUT/essai.json" <<'P'
 import json,sys
 r=json.load(open(sys.argv[1])); bad=[]

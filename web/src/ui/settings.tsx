@@ -293,7 +293,7 @@ export function SettingsPage() {
       </ul>
       <h2>Sauvegarde</h2>
       <div class="chips">
-        <Btn onClick={() => void backup()}>
+        <Btn onClick={() => void backup().catch((e) => say(String(e.message), 5000))}>
           <Icon n="share" /> Exporter mes réglages
         </Btn>
         <Btn onClick={() => void recall()}>Rétablir une sauvegarde</Btn>

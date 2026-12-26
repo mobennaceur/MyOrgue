@@ -467,7 +467,12 @@ function Projects() {
             <button type="button" class="fav" aria-label={'Mettre à jour ' + i.name} onClick={() => void saveProject(i.name, i.id)}>
               <Icon n="save" />
             </button>
-            <button type="button" class="fav" aria-label={'Partager ' + i.name} onClick={() => void shareProject(i)}>
+            <button
+              type="button"
+              class="fav"
+              aria-label={'Partager ' + i.name}
+              onClick={() => void shareProject(i).catch((e) => say(String(e.message), 5000))}
+            >
               <Icon n="share" />
             </button>
             <button type="button" class="fav" aria-label={'Supprimer ' + i.name} onClick={() => void db.drop(i.id).then(refresh)}>
