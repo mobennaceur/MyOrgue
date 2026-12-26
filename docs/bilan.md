@@ -6,11 +6,11 @@ Ce bilan distingue ce qui fonctionne, ce qui a été mesuré et ce que personne 
 
 Rythmes : six familles dans l'ordre demandé, puis la Libye. 151 rythmes et 63 variantes, chacun avec son nom arabe, sa mesure, ses frappes affichées et son écoute. La famille algérienne est retirée.
 
-Répertoire : six artistes, 76 chansons, classées par artiste, style, rythme et maqâm. 71 ont un extrait officiel de 30 secondes. Chacune a son plan, ses rythmes et un accompagnement original qui s'ouvre dans l'éditeur.
+Répertoire : six artistes, 83 chansons, classées par artiste, style, rythme et maqâm. 78 ont un extrait officiel de 30 secondes. 51 maqâms, 8 rythmes et 36 ouvertures sont relevés dans des sources publiées, surtout les partitions d'Arabic Music Library. Chacune a son plan, ses rythmes et un accompagnement original qui s'ouvre dans l'éditeur.
 
 Orgue : un seul écran de jeu, trois réglages (rythme, son, maqâm), un tempo, Lecture, Pause et Arrêt. Les fonctions avancées sont dans Plus. Disposition propre au téléphone droit, au téléphone couché et à l'ordinateur.
 
-Contrôlé : les 151 rythmes, les 63 variantes et les 76 chansons lancés un par un dans la page, avec mesure du son ; 90 commandes essayées de bout en bout, téléphone et ordinateur ; les 100 accompagnements rendus en entier, toutes les notes dans leur maqâm.
+Contrôlé : les 151 rythmes, les 63 variantes et les 83 chansons lancés un par un dans la page, avec mesure du son ; 90 commandes essayées de bout en bout, téléphone et ordinateur ; tous les accompagnements rendus par le moteur, toutes les notes dans leur maqâm.
 
 Limite : l'oreille d'un musicien reste nécessaire pour les rythmes « à valider » et les fiches « proposées ».
 
@@ -82,9 +82,9 @@ Limite : la reconnaissance d'accords lit le clavier, pas le son de l'oud au micr
 
 ## 7. Bibliothèque et import
 
-Terminé : 100 accompagnements originaux, éditeur de morceaux avec modulations, import MIDI avec choix des instruments et quarts de ton, import audio avec boucle.
+Terminé : 107 accompagnements originaux, éditeur de morceaux avec modulations, import MIDI avec choix des instruments et quarts de ton, import audio avec boucle.
 
-Contrôlé : les 100 accompagnements joués du début à la fin, toutes les notes dans leur maqâm. Un fichier MIDI et un fichier audio importés puis joués.
+Contrôlé : tous les accompagnements joués par le moteur, toutes les notes dans leur maqâm. Un fichier MIDI et un fichier audio importés puis joués.
 
 Limite : aucun enregistrement existant n'est fourni. L'original s'écoute par l'extrait officiel d'Apple, avec une connexion.
 

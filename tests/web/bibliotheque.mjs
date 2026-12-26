@@ -12,6 +12,12 @@ const ok = (n, c, i = '') => {
   p = await open(b, s.url, 'max', err),
   onglet = (n) => p.locator('.tabs').getByRole('button', { name: n, exact: true }).click(),
   panneau = () => p.evaluate(() => window.__orgue.panel());
+// le bouton officiel d'Apple vient d'Internet : une image vide le remplace ici
+await p
+  .context()
+  .route(/toolbox\.marketingtools\.apple\.com/, (r) =>
+    r.fulfill({ status: 200, contentType: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg" width="140" height="40"/>' }),
+  );
 await power(p);
 await ecoute(p);
 // ----- rythmes -----

@@ -369,16 +369,6 @@
   "extrait": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/93/a5/72/93a572c4-f366-0f58-bbef-5d057de7887d/mzaf_16225527428218438149.plus.aac.p.m4a",
   "page": "https://music.apple.com/fr/album/%D8%B1%D9%87%D9%8A%D8%A8/1599571261?i=1599571265"
  },
- "tayeb_galb": {
-  "id": 1599599478,
-  "pays": "fr",
-  "artiste": "عبد المجيد عبد الله",
-  "titre": "Ya Tayeb Lqalb",
-  "album": "Tayeb Lqalb",
-  "duree": 348,
-  "extrait": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/f5/aa/3f/f5aa3f8f-af01-7cad-6afb-674cad704878/mzaf_7329190544718972970.plus.aac.p.m4a",
-  "page": "https://music.apple.com/fr/album/ya-tayeb-lqalb/1599599375?i=1599599478"
- },
  "rouhi": {
   "id": 1599656540,
   "pays": "fr",
@@ -448,36 +438,6 @@
   "duree": 244,
   "extrait": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/52/98/57/52985762-fad2-4550-3dc8-5d0e112ecefc/mzaf_905528535038850027.plus.aac.p.m4a",
   "page": "https://music.apple.com/fr/album/%D9%85%D9%88%D8%B9%D8%AF-%D8%A7%D9%84%D9%84%D9%8A%D9%84%D8%A9/1866663939?i=1866663940"
- },
- "rahou": {
-  "id": 1866663943,
-  "pays": "fr",
-  "artiste": "عبدالرب ادريس",
-  "titre": "راحو",
-  "album": "2004",
-  "duree": 274,
-  "extrait": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/28/c0/78/28c0783f-d9e2-7211-3ca7-5d8cc4751747/mzaf_6690863729208899782.plus.aac.p.m4a",
-  "page": "https://music.apple.com/fr/album/%D8%B1%D8%A7%D8%AD%D9%88/1866663939?i=1866663943"
- },
- "hazzak": {
-  "id": 1866663944,
-  "pays": "fr",
-  "artiste": "عبدالرب ادريس",
-  "titre": "حظك ونصيبك",
-  "album": "2004",
-  "duree": 275,
-  "extrait": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c7/0b/f3/c70bf3ec-45a1-5f76-9148-49797867f26d/mzaf_13720774827786225105.plus.aac.p.m4a",
-  "page": "https://music.apple.com/fr/album/%D8%AD%D8%B8%D9%83-%D9%88%D9%86%D8%B5%D9%8A%D8%A8%D9%83/1866663939?i=1866663944"
- },
- "ma_bqi": {
-  "id": 1866663945,
-  "pays": "fr",
-  "artiste": "عبدالرب ادريس",
-  "titre": "ما بقي لي شي",
-  "album": "2004",
-  "duree": 238,
-  "extrait": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/e2/22/02/e22202bc-5be6-0b8e-89ca-2544dceb2477/mzaf_16369196162321673131.plus.aac.p.m4a",
-  "page": "https://music.apple.com/fr/album/%D9%85%D8%A7-%D8%A8%D9%82%D9%8A-%D9%84%D9%8A-%D8%B4%D9%8A/1866663939?i=1866663945"
  },
  "mohtaj_laha": {
   "id": 1866697819,
@@ -698,6 +658,116 @@
   "duree": 659,
   "extrait": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/c5/ba/1b/c5ba1b6f-443c-bcb2-cf07-ed849f3f387b/mzaf_14322642630201810617.plus.aac.p.m4a",
   "page": "https://music.apple.com/fr/album/%D8%B1%D9%8A%D8%AD-%D8%A7%D9%84%D8%B3%D9%88%D8%A7%D8%AD%D9%84/1170899289?i=1170899371"
+ },
+ "ya_tayeb": {
+  "id": 1599599478,
+  "pays": "fr",
+  "artiste": "عبد المجيد عبد الله",
+  "titre": "Ya Tayeb Lqalb",
+  "album": "Tayeb Lqalb",
+  "duree": 348,
+  "extrait": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/f5/aa/3f/f5aa3f8f-af01-7cad-6afb-674cad704878/mzaf_7329190544718972970.plus.aac.p.m4a",
+  "page": "https://music.apple.com/fr/album/ya-tayeb-lqalb/1599599375?i=1599599478"
+ },
+ "ma_aqdar": {
+  "id": 1170899132,
+  "pays": "fr",
+  "artiste": "عبد الرب ادريس",
+  "titre": "ما اقدر و النبي أودعك",
+  "album": "تعبنا و التعب راحة",
+  "duree": 525,
+  "extrait": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/78/77/af/7877afec-f277-3d25-0e23-0a3798177e7d/mzaf_4216751546106485976.plus.aac.p.m4a",
+  "page": "https://music.apple.com/fr/album/%D9%85%D8%A7-%D8%A7%D9%82%D8%AF%D8%B1-%D9%88-%D8%A7%D9%84%D9%86%D8%A8%D9%8A-%D8%A3%D9%88%D8%AF%D8%B9%D9%83/1170899124?i=1170899132"
+ },
+ "ensan_akthar": {
+  "id": 1599516007,
+  "pays": "fr",
+  "artiste": "عبد المجيد عبد الله",
+  "titre": "Ensan Aktar",
+  "album": "Ensan Aktar",
+  "duree": 278,
+  "extrait": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ab/0d/48/ab0d48b2-7613-b70d-fb4d-f0e49bd4ee02/mzaf_8194951404616144054.plus.aac.p.m4a",
+  "page": "https://music.apple.com/fr/album/ensan-aktar/1599515719?i=1599516007"
+ },
+ "antehel": {
+  "id": 1169392220,
+  "pays": "fr",
+  "artiste": "عبد المجيد عبد الله",
+  "titre": "انتحل شخصيتك",
+  "album": "انتحل شخصيتك - Single",
+  "duree": 283,
+  "extrait": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/7e/2c/ee/7e2ceee1-b6f2-e37a-79f5-1769831d1573/mzaf_2717790244941234452.plus.aac.p.m4a",
+  "page": "https://music.apple.com/fr/album/%D8%A7%D9%86%D8%AA%D8%AD%D9%84-%D8%B4%D8%AE%D8%B5%D9%8A%D8%AA%D9%83/1169392163?i=1169392220"
+ },
+ "ser_saada": {
+  "id": 1562892348,
+  "pays": "fr",
+  "artiste": "حسين الجسمي",
+  "titre": "سر السعادة ( ماونتن ڤيو)",
+  "album": "سر السعادة ( ماونتن ڤيو) - Single",
+  "duree": 230,
+  "extrait": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview114/v4/b6/ba/71/b6ba71ec-2913-3b07-1a21-9e5b1acbe06b/mzaf_8553183666553219175.plus.aac.p.m4a",
+  "page": "https://music.apple.com/fr/album/%D8%B3%D8%B1-%D8%A7%D9%84%D8%B3%D8%B9%D8%A7%D8%AF%D8%A9-%D9%85%D8%A7%D9%88%D9%86%D8%AA%D9%86-%DA%A4%D9%8A%D9%88/1562892346?i=1562892348"
+ },
+ "metghayer": {
+  "id": 1599614686,
+  "pays": "fr",
+  "artiste": "عبد المجيد عبد الله",
+  "titre": "MitghayerAlai",
+  "album": "Inta Al Aziz",
+  "duree": 349,
+  "extrait": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview116/v4/2f/38/01/2f38012a-d9ce-b19d-3056-60c7edac0a14/mzaf_17125371487897152814.plus.aac.p.m4a",
+  "page": "https://music.apple.com/fr/album/mitghayeralai/1599613924?i=1599614686"
+ },
+ "an_el_awan": {
+  "id": 1599608594,
+  "pays": "fr",
+  "artiste": "عبد المجيد عبد الله",
+  "titre": "آن الاوان",
+  "album": "آن الأوان",
+  "duree": 383,
+  "extrait": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview126/v4/c9/84/6a/c9846af0-da2c-6623-e719-65ebef464921/mzaf_2006041611803294561.plus.aac.p.m4a",
+  "page": "https://music.apple.com/fr/album/%D8%A2%D9%86-%D8%A7%D9%84%D8%A7%D9%88%D8%A7%D9%86/1599608411?i=1599608594"
+ },
+ "fok_echouk": {
+  "id": 842655010,
+  "pays": "fr",
+  "artiste": "Abdel Halim Hafez",
+  "titre": "Fok El Shook",
+  "album": "Abd El Halim Hafez",
+  "duree": 765,
+  "extrait": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/0b/2f/ca/0b2fca1e-373e-e9cc-6bf5-7ca112094ae0/mzaf_14774929918838365964.plus.aac.p.m4a",
+  "page": "https://music.apple.com/fr/album/fok-el-shook/842654995?i=842655010"
+ },
+ "min_yegoul": {
+  "id": 1866922803,
+  "pays": "fr",
+  "artiste": "محمد عبده",
+  "titre": "من يقول الزين",
+  "album": "من يقول الزين - EP",
+  "duree": 730,
+  "extrait": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/a0/43/b7/a043b7ae-a207-547d-ae77-efd15cf52e47/mzaf_9932156370603674909.plus.aac.p.m4a",
+  "page": "https://music.apple.com/fr/album/%D9%85%D9%86-%D9%8A%D9%82%D9%88%D9%84-%D8%A7%D9%84%D8%B2%D9%8A%D9%86/1866922802?i=1866922803"
+ },
+ "radd_ezziyara": {
+  "id": 1134164923,
+  "pays": "fr",
+  "artiste": "عبدالكريم عبدالقادر",
+  "titre": "رد الزيارة",
+  "album": "من بين الناس",
+  "duree": 270,
+  "extrait": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/b1/be/f1/b1bef166-f885-b9e4-bb5d-b1292169d109/mzaf_13021930427831148681.plus.aac.p.m4a",
+  "page": "https://music.apple.com/fr/album/%D8%B1%D8%AF-%D8%A7%D9%84%D8%B2%D9%8A%D8%A7%D8%B1%D8%A9/1134161155?i=1134164923"
+ },
+ "gharib": {
+  "id": 1136390704,
+  "pays": "fr",
+  "artiste": "عبدالكريم عبدالقادر",
+  "titre": "غريب",
+  "album": "تأخرتي",
+  "duree": 1085,
+  "extrait": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/76/45/bb/7645bb36-0481-315a-4760-636b4b5936e2/mzaf_5720300764195084669.plus.aac.p.m4a",
+  "page": "https://music.apple.com/fr/album/%D8%BA%D8%B1%D9%8A%D8%A8/1136390094?i=1136390704"
  },
  "kollek_nazar": {
   "id": 1846589987,

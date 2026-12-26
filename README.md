@@ -1,6 +1,6 @@
 # MyOrgue
 
-Clavier arrangeur oriental pour téléphone et ordinateur : 61 touches, quarts de ton réels, 151 rythmes arabes en sept familles, un répertoire de 76 chansons à étudier et 21 maqâms.
+Clavier arrangeur oriental pour téléphone et ordinateur : 61 touches, quarts de ton réels, 151 rythmes arabes en sept familles, un répertoire de 83 chansons à étudier et 21 maqâms.
 
 Le son vient d'un moteur unique écrit en C++. L'application iPhone l'utilise en natif, la version Safari l'utilise en WebAssembly. L'écran est le même dans les deux cas.
 
@@ -33,14 +33,14 @@ Sur un ordinateur, la rangée Q à M joue les notes, Espace lance et met en paus
 
 **Mode Oud.** Accompagnement en boucle avec cinq intensités, trois niveaux de percussions, bourdon, parcours de degrés modifiable et reconnaissance d'accords.
 
-**Création.** Cent accompagnements originaux, dont un par chanson du répertoire, import de fichiers MIDI et audio, prises en WAV et en MIDI, projets, éditeurs de rythmes et de morceaux.
+**Création.** Plus de cent accompagnements originaux, dont un par chanson du répertoire, import de fichiers MIDI et audio, prises en WAV et en MIDI, projets, éditeurs de rythmes et de morceaux.
 
 ## Ce qui reste à valider
 
 - La version Safari et l'application native sont essayées sur un iPhone simulé par GitHub Actions. Le retard réel, le Bluetooth et les appels restent à vérifier sur un vrai téléphone.
 - Les sons ont été contrôlés par la mesure (hauteur, niveau, saturation), pas à l'oreille.
 - Dix rythmes sont marqués « à valider à l'oreille » : aucune notation publiée n'a été trouvée. Quinze autres ont un mètre documenté, mais des frappes reconstituées. Le détail est dans [docs/rythmes.md](docs/rythmes.md).
-- Dans le répertoire, un rythme ou un maqâm sans source est marqué « proposé » et se corrige en bas de la fiche. Le détail est dans [docs/repertoire.md](docs/repertoire.md).
+- Dans le répertoire, 51 maqâms sur 83 viennent d'une source publiée, mais 8 rythmes seulement. Les autres sont marqués « proposé » et se corrigent en bas de la fiche. Le détail est dans [docs/repertoire.md](docs/repertoire.md).
 - L'oud, le qanun, le buzuq, le saz et les vents orientaux sont des modèles calculés, faute d'enregistrements libres. Une banque SoundFont peut les remplacer, dans Réglages.
 
 ## Organisation du dépôt
@@ -67,7 +67,7 @@ sh core/build.sh natif                                   # moteur pour l'ordinat
 node --no-warnings --test tests/web/musique.test.mjs     # rythmes, maqâms, MIDI, moteur WebAssembly
 node --no-warnings tools/exporter-styles.mjs
 python3 tests/native/arrangeur.py                        # enchaînements, accords, tous les rythmes
-python3 tests/native/morceaux.py                         # les 100 accompagnements, en entier
+python3 tests/native/morceaux.py                         # tous les accompagnements, en entier
 node tests/web/premier.mjs                               # premier toucher, son coupé puis rendu par le téléphone
 node tests/web/parcours.mjs                              # chaque commande de l'application, dans un navigateur
 node tests/web/bibliotheque.mjs                          # chaque rythme, chaque variante et chaque chanson, écoutés un par un
