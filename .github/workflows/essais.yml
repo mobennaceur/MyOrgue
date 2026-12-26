@@ -23,7 +23,7 @@ jobs:
       - name: Rythmes et morceaux
         run: node --no-warnings --test tests/web/*.test.mjs && node --no-warnings tools/exporter-styles.mjs && python3 tests/native/arrangeur.py
       - name: Interface
-        run: cd web && npm run check && npm run build && npx playwright-core install --with-deps chromium && node ../tests/web/parcours.mjs
+        run: cd web && npm run check && npm run build && npx playwright-core install --with-deps chromium && node ../tests/web/premier.mjs && node ../tests/web/parcours.mjs
       - name: Interface dans WebKit, le moteur de Safari
         continue-on-error: true
         run: cd web && npx playwright-core install --with-deps webkit && node ../tests/web/webkit.mjs

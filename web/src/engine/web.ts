@@ -1,6 +1,7 @@
 /* Moteur dans le navigateur : AudioWorklet pour le son, fil de travail pour la décompression. */
 import * as O from './ops.ts';
 import { assets, type Events, fetchAsset, forget, type Link } from './link.ts';
+import { wavHeader } from '../music/midi.ts';
 import { type RenderJob } from './worker.ts';
 let worker: Worker | null = null,
   seq = 0;
@@ -30,33 +31,62 @@ export async function task<T>(msg: object, move: Transferable[] = [], progress?:
 }
 export const renderOffline = (job: RenderJob, progress?: (p: number) => void) =>
   task<{ pcm: Int16Array<ArrayBuffer>; notes: Float32Array }>({ t: 'render', job }, [], progress);
+const nav = navigator as any;
+/** iPhone et iPad, y compris l'iPad qui se présente comme un Mac. */
+export const onIOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+let hush: HTMLAudioElement | null = null;
+/**
+ * Fait passer MyOrgue pour un lecteur de musique. Sans cela, le bouton Silence de l'iPhone coupe le son d'une page.
+ * Le réglage prévu par iOS reste sans effet dans une page encadrée, comme l'aperçu : dix secondes de silence jouées en boucle le remplacent.
+ */
+function loud(): void {
+  try {
+    if (nav.audioSession) nav.audioSession.type = 'playback';
+  } catch {
+    /* réglage absent sur ce navigateur */
+  }
+  if (!onIOS || nav.audioSession?.type === 'playback') return;
+  if (!hush) {
+    hush = new Audio(URL.createObjectURL(new Blob([wavHeader(80000, 8000), new Uint8Array(320000)], { type: 'audio/wav' })));
+    hush.loop = true;
+    document.addEventListener('visibilitychange', () => (document.hidden ? hush!.pause() : void hush!.play().catch(() => {})));
+  }
+  if (hush.paused) hush.play().catch(() => {});
+}
+/** Ce qui protège du bouton Silence, pour le contrôle du son des réglages. */
+export const shield = (): 'réglage' | 'boucle' | 'aucune' =>
+  nav.audioSession?.type === 'playback' ? 'réglage' : hush && !hush.paused ? 'boucle' : 'aucune';
+const nap = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
 export class WebLink implements Link {
   kind = 'web' as const;
   rate = 48000;
   latency = 0;
+  stuck = false;
   on: Events;
-  ctx: AudioContext | null = null;
+  ctx: AudioContext | null;
   node: AudioWorkletNode | null = null;
   private asks = new Map<number, (v: any) => void>();
   constructor(on: Events) {
     this.on = on;
-  }
-  async open() {
-    try {
-      (navigator as any).audioSession && ((navigator as any).audioSession.type = 'playback');
-    } catch {
-      /* réglage absent sur ce navigateur */
-    }
     const AC = window.AudioContext ?? (window as any).webkitAudioContext;
     if (!AC?.prototype || !('audioWorklet' in AC.prototype))
       throw new Error('Ce navigateur ne propose pas le traitement audio nécessaire. Mettez iOS à jour (16.4 ou plus récent).');
-    const ctx: AudioContext = (this.ctx = new AC({ latencyHint: 'interactive' })),
-      resume = ctx.resume().catch(() => {});
-    const [bytes] = await Promise.all([
-      fetchAsset('orgue.wasm'),
-      ctx.audioWorklet.addModule(assets('worklet.js')),
-      Promise.race([resume, new Promise((r) => setTimeout(r, 1500))]),
-    ]);
+    this.ctx = new AC({ latencyHint: 'interactive' });
+  }
+  unlock() {
+    const c = this.ctx;
+    if (!c) return;
+    // même si la sortie est déjà ouverte : iOS peut l'avoir ouverte seul, et le bouton Silence la couperait
+    if (shield() === 'aucune') loud();
+    if (c.state !== 'running') c.resume().catch(() => {});
+  }
+  rest() {
+    void this.ctx?.suspend().catch(() => {});
+  }
+  async open() {
+    const ctx = this.ctx!,
+      [bytes] = await Promise.all([fetchAsset('orgue.wasm'), ctx.audioWorklet.addModule(assets('worklet.js'))]);
+    if (this.ctx !== ctx) throw new Error('Le moteur audio a été fermé.');
     this.rate = ctx.sampleRate;
     const node = (this.node = new AudioWorkletNode(ctx, 'orgue', {
       numberOfInputs: 0,
@@ -69,7 +99,8 @@ export class WebLink implements Link {
       node.onprocessorerror = () => {
         clearTimeout(t);
         no(new Error('Le moteur audio n’a pas démarré.'));
-        this.on.error('Le moteur audio s’est arrêté.');
+        this.stuck = true;
+        this.on.error('Le moteur audio s’est arrêté. Touchez l’écran pour le relancer.');
         this.on.lost();
       };
       node.port.onmessage = (m) => {
@@ -80,9 +111,8 @@ export class WebLink implements Link {
       };
     });
     node.connect(ctx.destination);
-    this.latency = (ctx.baseLatency ?? 0) + ((ctx as any).outputLatency ?? 0);
     ctx.onstatechange = () => {
-      if (ctx.state !== 'running' && this.ctx === ctx) this.on.lost();
+      if (this.ctx === ctx) ctx.state === 'running' ? this.on.back() : this.on.lost();
     };
   }
   private receive(m: any) {
@@ -109,15 +139,23 @@ export class WebLink implements Link {
       c.close().catch(() => {});
     }
   }
-  /** Après un passage en arrière-plan, iOS peut laisser un contexte « en marche » mais muet : on vérifie que l'horloge avance. */
+  /** Après un appel ou un passage en arrière-plan, iOS peut laisser une sortie « en marche » mais muette : on vérifie que l'horloge avance. */
   async wake() {
     const c = this.ctx;
-    if (!c) return false;
-    if (c.state !== 'running') await Promise.race([c.resume().catch(() => {}), new Promise((r) => setTimeout(r, 600))]);
+    if (!c || this.stuck) return false;
+    if (c.state !== 'running') await Promise.race([c.resume().catch(() => {}), nap(1200)]);
     if ((c.state as string) !== 'running') return false;
-    const t = c.currentTime;
-    await new Promise((r) => setTimeout(r, 260));
-    return c.currentTime > t;
+    const t = c.currentTime,
+      end = performance.now() + 3000;
+    while (c.currentTime === t) {
+      if (performance.now() > end) {
+        this.stuck = true;
+        return false;
+      }
+      await nap(10);
+    }
+    this.latency = (c.baseLatency ?? 0) + ((c as any).outputLatency ?? 0);
+    return true;
   }
   private send(m: any, move: Transferable[] = []) {
     this.node?.port.postMessage(m, move);

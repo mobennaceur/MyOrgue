@@ -4,7 +4,7 @@ import { useEffect, useRef } from 'preact/hooks';
 import * as H from '../engine/host.ts';
 import * as O from '../engine/ops.ts';
 import { ARABIC, isQuarter, SOLFEGE } from '../music/maqam.ts';
-import { cents, maqam, panel, prefs, quarter, say, setPrefs } from '../state/store.ts';
+import { cents, maqam, panel, prefs, quarter, setPrefs } from '../state/store.ts';
 import { cx } from './bits.tsx';
 export const LOW = 36,
   HIGH = 96;
@@ -211,10 +211,6 @@ export function Keys() {
           const f = catcher;
           catcher = null;
           f(k);
-          return;
-        }
-        if (H.power.peek() !== 'on') {
-          say('Allumez l’instrument pour jouer.');
           return;
         }
         held.set(e.pointerId, k);

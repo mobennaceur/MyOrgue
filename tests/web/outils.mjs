@@ -55,6 +55,20 @@ export const launch = () =>
     executablePath: found(),
     args: ['--autoplay-policy=no-user-gesture-required', '--no-sandbox', '--mute-audio'],
   });
+/** Reproduit la règle d'iOS : la sortie audio naît fermée et ne s'ouvre que pendant un toucher. */
+export const likeIOS = () => {
+  const AC = window.AudioContext;
+  window.AudioContext = class extends AC {
+    constructor(o) {
+      super(o);
+      (window.__ctx ??= []).push(this);
+      void super.suspend();
+    }
+    resume() {
+      return navigator.userActivation.isActive ? super.resume() : new Promise(() => {});
+    }
+  };
+};
 export const PHONE = {
   portrait: { width: 390, height: 844 },
   paysage: { width: 844, height: 390 },
@@ -62,8 +76,11 @@ export const PHONE = {
   max: { width: 440, height: 956 },
   tablette: { width: 1180, height: 820 },
 };
-export async function open(browser, url, size = 'portrait', errors = []) {
+export const IPHONE =
+  'Mozilla/5.0 (iPhone; CPU iPhone OS 26_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.5 Mobile/15E148 Safari/604.1';
+export async function open(browser, url, size = 'portrait', errors = [], init = null, userAgent = undefined) {
   const c = await browser.newContext({
+      userAgent,
       viewport: PHONE[size],
       deviceScaleFactor: 2,
       hasTouch: true,
@@ -72,6 +89,7 @@ export async function open(browser, url, size = 'portrait', errors = []) {
       acceptDownloads: true,
     }),
     p = await c.newPage();
+  if (init) await p.addInitScript(init);
   p.on('pageerror', (e) => errors.push('page : ' + e.message));
   p.on('console', (m) => {
     if (m.type() === 'error') errors.push('console : ' + m.text());
@@ -79,8 +97,9 @@ export async function open(browser, url, size = 'portrait', errors = []) {
   await p.goto(url);
   return p;
 }
+/** Le premier toucher ouvre le son ; il se fait ici sur l'écran central, qui ne joue rien. */
 export const power = async (p) => {
-  await p.getByRole('button', { name: 'Allumer' }).click();
-  await p.locator('.power').waitFor({ state: 'detached', timeout: 20000 });
-  await p.waitForFunction(() => !/Chargement/.test(document.body.innerText), null, { timeout: 40000 });
+  await p.waitForFunction(() => window.__orgue?.son().pret, null, { timeout: 40000 });
+  await p.locator('.screen .dial').click();
+  await p.waitForFunction(() => window.__orgue.son().marche === 'on', null, { timeout: 20000 });
 };

@@ -1,20 +1,27 @@
 name: Version Safari
-# Publie l'application sur GitHub Pages. Il faut d'abord choisir « GitHub Actions » dans Settings, Pages.
+# Publie l'application sur GitHub Pages, à l'adresse https://mobennaceur.github.io/MyOrgue/.
+# Deux réglages à faire une fois sur GitHub : rendre le dépôt public, puis choisir « GitHub Actions » dans Settings, Pages.
+# L'ouverture du dépôt lance ce travail, qui attend le second réglage et publie aussitôt.
 on:
   push: { branches: [main], paths: ['web/**', 'tools/construire-web.mjs', '.github/workflows/web.yml'] }
+  public:
   workflow_dispatch:
 permissions: { contents: read, pages: write, id-token: write }
 concurrency: { group: pages, cancel-in-progress: true }
 jobs:
-  pages: # sans GitHub Pages, rien à publier : le travail s'arrête ici, sans erreur
+  pages:
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     outputs: { pret: "${{ steps.p.outputs.pret }}" }
     steps:
       - id: p
-        env: { GH_TOKEN: "${{ github.token }}" }
+        env: { GH_TOKEN: "${{ github.token }}", ESSAIS: "${{ github.event.repository.private && '1' || '110' }}" }
         run: |
-          if gh api "repos/$GITHUB_REPOSITORY/pages" > /dev/null 2>&1; then echo "pret=oui" >> "$GITHUB_OUTPUT"
-          else echo "::notice::GitHub Pages n'est pas activé : Settings, Pages, Source, GitHub Actions. Relancez ensuite ce travail."; fi
+          for i in $(seq 1 "$ESSAIS"); do # quarante minutes d'attente sur un dépôt public, où elles sont gratuites
+            if [ "$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .build_type 2>/dev/null)" = workflow ]; then echo "pret=oui" >> "$GITHUB_OUTPUT"; exit 0; fi
+            [ "$i" = "$ESSAIS" ] || sleep 20
+          done
+          echo "::notice::GitHub Pages n'est pas réglé : Settings, Pages, Source, GitHub Actions. Relancez ensuite ce travail."
   publier:
     needs: pages
     if: needs.pages.outputs.pret == 'oui'

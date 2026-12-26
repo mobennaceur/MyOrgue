@@ -14,6 +14,7 @@ class Orgue extends AudioWorkletProcessor {
   every: number;
   tape = false;
   dead = false;
+  live = false; // vrai dès que la sortie audio tourne ; iOS la retient jusqu'au premier toucher
   // vues réutilisées : en créer deux par bloc ferait travailler le ramasse-miettes dans le fil audio
   vl = new Float32Array(0);
   vr = new Float32Array(0);
@@ -26,8 +27,29 @@ class Orgue extends AudioWorkletProcessor {
     this.rec = c.x.alloc(24 * 1024);
     this.tap = c.x.alloc(4 * 8192);
     this.every = Math.max(1, Math.round((sampleRate * 0.028) / 128));
-    this.port.onmessage = (m) => this.on(m.data);
+    this.port.onmessage = (m) => {
+      this.on(m.data);
+      if (!this.live) this.settle();
+    };
     this.port.postMessage({ ready: 1 });
+  }
+  /** Sortie encore fermée : le moteur avance à vide pour ranger réglages et sons. Le premier toucher les trouve prêts. */
+  settle() {
+    while (this.loads.length) this.load(1 << 30);
+    this.core.x.render(this.core.e, this.l, this.r, 128);
+  }
+  /** Copie une partie de la banque en attente, puis la confie au moteur quand elle est entière. */
+  load(most: number) {
+    const c = this.core,
+      q = this.loads[0];
+    if (!q) return;
+    const k = Math.min(most, q.buf.byteLength - q.at);
+    c.u8(q.p + q.at, k).set(new Uint8Array(q.buf, q.at, k));
+    q.at += k;
+    if (q.at < q.buf.byteLength) return;
+    this.loads.shift();
+    const v = c.x.pack(c.e, q.prog, q.p, q.buf.byteLength, c.put(q.params));
+    this.port.postMessage({ loaded: q.prog, v });
   }
   on(m: any) {
     const c = this.core,
@@ -105,6 +127,7 @@ class Orgue extends AudioWorkletProcessor {
     const c = this.core,
       [L, R] = out[0],
       n = L.length;
+    this.live = true;
     c.x.render(c.e, this.l, this.r, n);
     if (this.vl.buffer !== c.x.memory.buffer || this.vl.length !== n) {
       this.vl = c.f32(this.l, n);
@@ -112,17 +135,7 @@ class Orgue extends AudioWorkletProcessor {
     }
     L.set(this.vl);
     R?.set(this.vr);
-    const q = this.loads[0];
-    if (q) {
-      const k = Math.min(SLICE, q.buf.byteLength - q.at);
-      c.u8(q.p + q.at, k).set(new Uint8Array(q.buf, q.at, k));
-      q.at += k;
-      if (q.at >= q.buf.byteLength) {
-        this.loads.shift();
-        const v = c.x.pack(c.e, q.prog, q.p, q.buf.byteLength, c.put(q.params));
-        this.port.postMessage({ loaded: q.prog, v });
-      }
-    }
+    this.load(SLICE);
     if (++this.tick >= this.every) {
       this.tick = 0;
       const s = c.f32(this.st, 64).slice();

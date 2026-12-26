@@ -3,36 +3,44 @@ import { signal } from '@preact/signals';
 import { useEffect, useState } from 'preact/hooks';
 import * as H from '../engine/host.ts';
 import { ask, isApp } from '../engine/ios.ts';
-import { assets } from '../engine/link.ts';
 import * as O from '../engine/ops.ts';
-import { VOICES } from '../music/voices.ts';
+import { onIOS, shield } from '../engine/web.ts';
 import * as db from '../state/db.ts';
 import { choose, clean, give, weight } from '../state/files.ts';
+import { alone, framed, inSafari, keepSounds, kept } from '../state/place.ts';
 import { dropBank, importBank } from '../state/projects.ts';
 import { refresh, takes } from '../state/record.ts';
 import { edit, favs, oud, own, ownPieces, panel, prefs, regs, say } from '../state/store.ts';
 import { restore } from '../state/panel.ts';
 import { scales } from './maqam.tsx';
 import { Btn, Icon, Seg, Slider, Switch } from './bits.tsx';
-export const VERSION = '1.0.0';
-const packs = [...new Set(VOICES.map((v) => v.pack).filter(Boolean))] as string[],
-  got = signal(-1);
+import { installing } from './install.tsx';
+export const VERSION = '1.1.0';
+const saving = signal(false);
 /** Range toutes les banques de sons dans l'appareil pour jouer sans connexion. */
 async function offline() {
-  got.value = 0;
-  try {
-    for (const p of packs) {
-      const r = await fetch(assets(`bank/${p}.obk`));
-      if (!r.ok) throw new Error(String(r.status));
-      await r.arrayBuffer();
-      got.value++;
-    }
-    await navigator.storage?.persist?.();
-    say('Tous les sons sont dans l’iPhone.');
-  } catch {
-    say('Téléchargement interrompu. Vérifiez la connexion puis recommencez.', 5000);
-    got.value = -1;
+  saving.value = true;
+  if (!(await keepSounds())) say('Impossible ici : ouvrez MyOrgue dans Safari ou depuis son icône.', 5000);
+  setTimeout(() => (saving.value = false), 20000);
+}
+const checked = signal('');
+/** Joue une note et relit ce qui sort : permet de savoir si le silence vient de MyOrgue ou du téléphone. */
+async function hearing() {
+  checked.value = 'Une note joue…';
+  let top = 0;
+  H.keyDown(69, 0.9);
+  for (let i = 0; i < 60; i++) {
+    await new Promise((r) => setTimeout(r, 20));
+    top = Math.max(top, H.raw[O.ST_PEAK_L], H.raw[O.ST_PEAK_R]);
   }
+  H.keyUp(69);
+  const dB = Math.round(20 * Math.log10(Math.max(top, 1e-4)));
+  checked.value =
+    H.power.peek() !== 'on'
+      ? 'L’iPhone n’a pas ouvert sa sortie audio. Touchez « Redémarrer le moteur audio », puis recommencez.'
+      : dB < -55
+        ? 'Le moteur tourne mais la note est muette. Vérifiez le volume et la voix dans Mixage.'
+        : `La note est sortie de MyOrgue à ${String(dB).replace('-', '−')} dB. Si vous ne l’avez pas entendue, montez le volume de l’iPhone et regardez si un casque ou une enceinte Bluetooth est connecté.`;
 }
 const webMidi = signal<string[] | null>(null);
 async function connectMidi() {
@@ -120,8 +128,22 @@ function Live() {
     <dl class="facts-list">
       <div>
         <dt>Moteur</dt>
-        <dd>{H.power.value === 'on' ? (isApp() ? 'natif, en marche' : 'navigateur, en marche') : 'à l’arrêt'}</dd>
+        <dd>
+          {H.power.value === 'on'
+            ? isApp()
+              ? 'natif, en marche'
+              : 'navigateur, en marche'
+            : H.power.value === 'asleep'
+              ? 'en pause'
+              : 'attend un toucher'}
+        </dd>
       </div>
+      {onIOS && !isApp() && (
+        <div>
+          <dt>Bouton Silence</dt>
+          <dd>{shield() === 'aucune' ? 'peut couper le son' : 'sans effet sur MyOrgue'}</dd>
+        </div>
+      )}
       <div>
         <dt>Fréquence</dt>
         <dd>{(H.rate.value / 1000).toFixed(1).replace('.', ',')} kHz</dd>
@@ -143,6 +165,7 @@ function Live() {
 }
 export function SettingsPage() {
   const p = panel.value,
+    k = kept.value,
     banks = takes.value.filter((x) => x.kind === 'bank'),
     [room, setRoom] = useState('');
   useEffect(() => {
@@ -153,16 +176,22 @@ export function SettingsPage() {
       <h2>Son</h2>
       <Live />
       <div class="chips">
+        <Btn onClick={() => void hearing()}>Vérifier le son</Btn>
+        <Btn onClick={() => H.send([O.CMD_ALL_OFF])}>Couper toutes les notes</Btn>
         <Btn
           onClick={() => {
-            H.link?.close();
-            H.power.value = 'asleep';
+            H.restart();
+            say('Moteur audio redémarré');
           }}
         >
           Redémarrer le moteur audio
         </Btn>
-        <Btn onClick={() => H.send([O.CMD_ALL_OFF])}>Couper toutes les notes</Btn>
       </div>
+      {checked.value && (
+        <p class="note" role="status">
+          {checked.value}
+        </p>
+      )}
       <h2>Métronome</h2>
       <Switch
         on={p.metro}
@@ -257,16 +286,28 @@ export function SettingsPage() {
           même dépôt.
         </p>
       )}
-      <h2>Jouer sans connexion</h2>
+      <h2>Sur l’iPhone, sans connexion</h2>
       {isApp() ? (
         <p class="note">Tous les sons sont dans l’application. Internet n’est jamais nécessaire.</p>
+      ) : framed ? (
+        <p class="note">Cet aperçu a besoin d’Internet. La version installée joue sans connexion.</p>
       ) : (
         <>
-          <p class="note">Chaque son est gardé dès sa première utilisation. Téléchargez tout en une fois avant de partir : environ 9 Mo.</p>
-          <Btn on={got.value === packs.length} onClick={() => void offline()} off={got.value >= 0 && got.value < packs.length}>
-            <Icon n="save" />{' '}
-            {got.value < 0 ? 'Télécharger tous les sons' : got.value < packs.length ? `${got.value} sur ${packs.length}` : 'Tous les sons sont là'}
-          </Btn>
+          <p class="note">
+            {k && k.n === k.of
+              ? `Les ${k.of} banques de sons sont dans l’appareil : MyOrgue joue sans connexion.`
+              : alone()
+                ? 'Les sons se rangent dans l’iPhone après l’ouverture, environ 9 Mo en tout.'
+                : 'Chaque son est gardé dès sa première utilisation. Rangez-les tous avant de partir : environ 9 Mo.'}
+          </p>
+          <div class="chips">
+            {!(k && k.n === k.of) && (
+              <Btn onClick={() => void offline()} off={saving.value && !k}>
+                <Icon n="save" /> {k ? `${k.n} sur ${k.of}` : 'Ranger tous les sons'}
+              </Btn>
+            )}
+            {inSafari() && <Btn onClick={() => (installing.value = true)}>Installer sur l’écran d’accueil</Btn>}
+          </div>
         </>
       )}
       {room && (
@@ -316,7 +357,7 @@ export function SettingsPage() {
       <ul class="plain">
         <li>Les instruments modélisés n’ont pas la richesse d’un enregistrement : une banque SoundFont d’oud ou de qanun peut les remplacer.</li>
         <li>Les rythmes marqués « à valider à l’oreille » sont des versions d’auteur, faute de notation publiée.</li>
-        {!isApp() && <li>Sur iPhone, Safari coupe le son quand l’écran se verrouille ou que l’application passe à l’arrière-plan.</li>}
+        {!isApp() && <li>Écran verrouillé, l’accompagnement continue à partir d’iOS 18.4. Avant cette version, iOS coupe le son.</li>}
         <li>
           L’export MIDI porte les quarts de ton par la molette de hauteur : deux notes tenues ensemble sur un même canal partagent le même écart.
         </li>

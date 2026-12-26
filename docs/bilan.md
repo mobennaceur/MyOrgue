@@ -1,6 +1,26 @@
 # Bilan par phase
 
-Ce bilan distingue ce qui fonctionne, ce qui a été mesuré et ce que personne n'a encore vérifié. Trois contrôles manquent partout : un vrai iPhone, un vrai clavier MIDI, et l'oreille d'un musicien.
+Ce bilan distingue ce qui fonctionne, ce qui a été mesuré et ce que personne n'a encore vérifié. Trois contrôles manquent : un vrai iPhone pour la version 1.1, un vrai clavier MIDI, et l'oreille d'un musicien.
+
+## Version 1.1, 26 décembre 2026
+
+Défaut signalé : aucun son dans l'aperçu ouvert sur un iPhone.
+
+Cause trouvée : le bouton Silence du téléphone. MyOrgue demandait à iOS de l'ignorer, mais Safari ne tient pas compte de cette demande dans une page encadrée. Sur l'iPhone simulé, le moteur de la version 1.0 jouait bien et iOS rangeait le son dans la catégorie « ambiance », celle que le bouton Silence coupe.
+
+Correction : une boucle silencieuse fait passer la page pour un lecteur de musique. Le même essai montre ensuite la catégorie « lecture », que le bouton ne coupe pas.
+
+Ajouté avec cette correction :
+
+- le son part au premier toucher, il n'y a plus de bouton Allumer ;
+- page d'installation dans Safari, avec les mots du téléphone ;
+- sons rangés dans l'iPhone au premier lancement, nouvelle version annoncée ;
+- accompagnement qui continue écran verrouillé, à partir d'iOS 18.4 ;
+- contrôle du son dans les réglages.
+
+Contrôlé dans Safari sur un iPhone simulé (iOS 26.5, en français) : premier toucher, rythme, installation en suivant les étapes affichées, plein écran, écran verrouillé, puis réouverture sans réseau.
+
+Limite : un iPhone simulé n'a pas de bouton Silence. La catégorie audio posée par iOS est relue, l'effet du bouton reste à confirmer sur un vrai téléphone.
 
 ## 1. Architecture et interface
 
@@ -64,8 +84,8 @@ Limite : le MIDI ne sait pas donner deux écarts différents à deux notes tenue
 
 ## 9. iPhone
 
-Terminé : application native, claviers MIDI en USB et en Bluetooth, arrière-plan, interruptions, changement de sortie audio, version Safari utilisable sans connexion.
+Terminé : version Safari installable sur l'écran d'accueil et utilisable sans connexion ; application native avec claviers MIDI en USB et en Bluetooth, arrière-plan, interruptions et changement de sortie audio.
 
-Contrôlé : compilation pour iPhone et essai sur un iPhone simulé, où l'application s'allume, joue, enregistre et exporte.
+Contrôlé sur un iPhone simulé : la version Safari s'installe, joue, continue écran verrouillé et rouvre sans réseau ; l'application native s'allume, joue, enregistre et exporte.
 
-Limite : l'application n'a été installée sur aucun vrai téléphone. Le retard réel, le Bluetooth MIDI et le comportement pendant un appel restent à vérifier.
+Limite : l'application native n'a été installée sur aucun vrai téléphone. Le retard réel, le Bluetooth MIDI et le comportement pendant un appel restent à vérifier.

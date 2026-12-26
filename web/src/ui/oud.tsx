@@ -1,7 +1,6 @@
 /* Mode Oud : l'accompagnement tourne seul pendant que vous jouez. */
 import { useEffect } from 'preact/hooks';
 import * as H from '../engine/host.ts';
-import { ask, isApp } from '../engine/ios.ts';
 import * as O from '../engine/ops.ts';
 import { MAQAMS, noteName, SOLFEGE, tonicName, tune } from '../music/maqam.ts';
 import { compile } from '../music/compile.ts';
@@ -46,19 +45,6 @@ const PICKS = ['wahda', 'wahda_kebira', 'maqsum', 'masmoudi', 'eg_samai', 'balad
     ['lead', 'Contrechant'],
   ] as const,
   INTENSITY = ['Murmure', 'Calme', 'Présent', 'Ample', 'Plein orchestre'];
-let lock: { release(): Promise<void> } | null = null;
-const awake = async (on: boolean) => {
-  try {
-    if (isApp()) return void (await ask('awake', on));
-    if (on && !lock) lock = await (navigator as any).wakeLock?.request('screen');
-    else if (!on && lock) {
-      await lock.release();
-      lock = null;
-    }
-  } catch {
-    lock = null;
-  }
-};
 export function OudPage() {
   const p = panel.value,
     o = oud.value,
@@ -71,12 +57,8 @@ export function OudPage() {
     deg = H.degree.value,
     name = (d: number) => noteName((p.tonic + t.deg[d]) % 12, p.scale ? cents.value[(p.tonic + t.deg[d]) % 12] : 0);
   useEffect(() => {
-    void awake(on);
-  }, [on]);
-  useEffect(() => {
     oudEnter();
     return () => {
-      void awake(false);
       if (!H.playing.peek()) oudLeave();
     };
   }, []);

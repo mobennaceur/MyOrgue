@@ -1,25 +1,36 @@
 # Installer MyOrgue sur l'iPhone
 
-## Quelle version choisir
+## Depuis Safari, sans compte ni signature
 
-L'application native est la bonne pour jouer sérieusement : retard réduit, claviers MIDI en USB et en Bluetooth, son qui continue écran verrouillé. La version Safari sert à essayer tout de suite ou à jouer sans rien signer.
+Adresse : https://mobennaceur.github.io/MyOrgue/
 
-## Version Safari
+1. Ouvrir l'adresse dans Safari.
+2. Toucher les trois points à côté de l'adresse, puis **Partager**. Avant iOS 26, le bouton de partage est directement visible.
+3. Faire monter la liste, choisir **Sur l'écran d'accueil**, puis **Ajouter**.
+4. Ouvrir MyOrgue avec son icône et toucher le clavier.
 
-GitHub doit publier la page une première fois.
+La page affiche ces étapes avec les mots du téléphone. L'installer avant de faire ses réglages : la version installée a sa propre mémoire, ce qui est réglé dans l'onglet de Safari n'y passe pas.
 
-1. Sur GitHub, ouvrir le dépôt, puis **Settings**, **Pages**.
-2. Sous **Source**, choisir **GitHub Actions**. Avec un compte gratuit, le dépôt doit être public pour que ce choix existe : **Settings**, **General**, tout en bas, **Change visibility**.
-3. Ouvrir **Actions**, **Version Safari**, puis **Run workflow**.
-4. Sur l'iPhone, ouvrir dans Safari l'adresse affichée à la fin, de la forme `https://mobennaceur.github.io/MyOrgue/`.
-5. Toucher **Partager**, puis **Sur l'écran d'accueil**.
-6. Ouvrir MyOrgue depuis l'écran d'accueil, toucher **Allumer**, puis dans **Réglages** toucher **Télécharger tous les sons** pour jouer sans connexion.
+Au premier lancement, laisser l'application ouverte une minute avec Internet : les sons se rangent dans l'iPhone, environ 9 Mo. **Réglages**, **Sur l'iPhone, sans connexion** indique quand tout est là. Les nouvelles versions arrivent seules et s'annoncent par un message.
 
-Limites imposées par iOS : pas de clavier MIDI, son coupé quand l'écran se verrouille ou que l'on change d'application.
+Ce que cette version ne fait pas : recevoir un clavier MIDI, que Safari refuse sur iPhone. Avant iOS 18.4, le son s'arrête aussi quand l'écran se verrouille.
+
+### Si rien ne s'entend
+
+**Réglages**, **Vérifier le son** joue une note et dit si elle est bien sortie de MyOrgue. Le bouton Silence de l'iPhone n'a pas d'effet sur l'instrument. Un casque ou une enceinte Bluetooth restés connectés peuvent recevoir le son à la place du téléphone.
+
+### Ouvrir l'adresse la première fois
+
+L'adresse existe dès que deux réglages sont faits sur GitHub :
+
+1. **Settings**, **General**, tout en bas, **Change visibility** : rendre le dépôt public. Un compte gratuit ne publie pas de page depuis un dépôt privé.
+2. **Settings**, **Pages**, **Source** : choisir **GitHub Actions**.
+
+La publication part toute seule après le second réglage. Pour la relancer : **Actions**, **Version Safari**, **Run workflow**.
 
 ## Application native, avec un Mac
 
-Il faut Xcode 16 ou plus récent et Node.js 22 ou plus récent.
+Elle ajoute les claviers MIDI en USB et en Bluetooth et réduit le retard. Il faut Xcode 16 ou plus récent et Node.js 22 ou plus récent.
 
 1. Dans le Terminal :
 

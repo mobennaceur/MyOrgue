@@ -1,4 +1,4 @@
-/* Relie le panneau au moteur : n'envoie que ce qui change, charge les sons à la demande et sait tout rejouer si iOS coupe le moteur. */
+/* Relie le panneau au moteur : le prépare avant le premier toucher, n'envoie que ce qui change, charge les sons à la demande et sait tout rejouer si iOS coupe le moteur. */
 import { batch, signal } from '@preact/signals';
 import { pack, type Style } from '../music/compile.ts';
 import { voice, voiceByN } from '../music/voices.ts';
@@ -7,6 +7,7 @@ import { AppLink, isApp } from './ios.ts';
 import { type Events, type Link } from './link.ts';
 import * as O from './ops.ts';
 import { WebLink } from './web.ts';
+/** off : aucun toucher encore. asleep : iOS a coupé le son, un toucher le rend. */
 export type Power = 'off' | 'starting' | 'on' | 'asleep';
 export const power = signal<Power>('off'),
   problem = signal(''),
@@ -39,7 +40,14 @@ const sent = new Map<string, Cmd>(),
 let slot = 0,
   styleKey = '',
   last: { p: Panel; s: Style } | null = null,
-  pieces: { s: Style; bpm: number }[] = [];
+  pieces: { s: Style; bpm: number }[] = [],
+  road: Uint8Array | null = null, // grille d'accords en place
+  up = false, // le moteur reçoit réglages et sons, même tant qu'iOS retient la sortie
+  building: Promise<void> | null = null,
+  rising: Promise<void> | null = null,
+  first: { k: number; v: number; at: number } | null = null;
+const early: number[] = [], // commandes données avant que le son sorte
+  down = new Map<number, number>(); // touches tenues pendant l'attente
 export const listeners = {
   notes: new Set<(n: Float32Array) => void>(),
   tape: new Set<(a: Int16Array) => void>(),
@@ -88,18 +96,17 @@ const events: Events = {
   lost() {
     if (power.peek() === 'on') power.value = 'asleep';
   },
+  back() {
+    if (power.peek() === 'asleep') void start();
+  },
 };
-/** À appeler depuis un toucher : iOS n'autorise le son qu'à ce moment-là. */
-export async function start(): Promise<void> {
-  if (power.peek() === 'starting') return;
-  const woke = link && power.peek() === 'asleep' ? await link.wake().catch(() => false) : false;
-  if (woke) {
-    power.value = 'on';
-    return;
-  }
+function drop(): void {
   link?.close();
-  power.value = 'starting';
-  problem.value = '';
+  link = null;
+  up = false;
+}
+async function build(): Promise<void> {
+  if (up) return;
   sent.clear();
   have.clear();
   asked.clear();
@@ -107,37 +114,122 @@ export async function start(): Promise<void> {
   slot = 0;
   styleKey = '';
   loading.value = [];
+  const l: Link = (link ??= isApp() ? new AppLink(events) : new WebLink(events));
   try {
-    const l: Link = isApp() ? new AppLink(events) : new WebLink(events);
-    link = l;
     await l.open();
-    latency.value = l.latency;
+    if (link !== l) throw new Error();
     rate.value = l.rate;
-    power.value = 'on';
+    up = true;
     if (last) push(last.p, last.s);
     if (pieces.length) loadPieces(pieces);
+    if (road) l.chart(road);
     for (const f of listeners.ready) await f();
   } catch (e) {
-    link?.close();
-    link = null;
+    if (link && link !== l) return build(); // remplacé entre-temps par un neuf
+    drop();
+    throw e;
+  }
+}
+/** Charge le moteur et les sons sans attendre de toucher : le premier donne alors tout de suite une note. */
+export const prepare = (): Promise<void> => (building ??= build().finally(() => (building = null)));
+/** Le moteur a reçu ses réglages : il ne manque plus que le toucher. */
+export const primed = (): boolean => up;
+/** Le moteur, prêt à recevoir un fichier ou une banque. */
+export async function engine(): Promise<Link> {
+  if (!up) await prepare();
+  if (!link) throw new Error('le moteur audio n’est pas prêt');
+  return link;
+}
+/** Chaque toucher de l'écran passe d'abord ici, dans le toucher même : c'est le seul moment où iOS ouvre la sortie audio. */
+export function touch(): void {
+  if (power.peek() === 'on') return link?.unlock?.();
+  try {
+    if (link?.stuck) drop();
+    if (!isApp()) (link ??= new WebLink(events)).unlock!();
+  } catch (e) {
+    problem.value = String((e as Error).message ?? e);
+    return;
+  }
+  void start();
+}
+/** Met le son en marche et vérifie qu'il sort. */
+export const start = (): Promise<void> => (rising ??= rise().finally(() => (rising = null)));
+async function rise(): Promise<void> {
+  const was = power.peek();
+  power.value = 'starting';
+  try {
+    await prepare();
+    if (await link!.wake()) {
+      latency.value = link!.latency;
+      if (was !== 'on') problem.value = '';
+      power.value = 'on';
+      flush();
+      return;
+    }
+    power.value = was === 'starting' ? 'off' : was;
+    if (link?.stuck) problem.value = 'iOS n’a pas ouvert la sortie audio. Touchez encore une fois.';
+  } catch (e) {
     power.value = 'off';
     problem.value = String((e as Error).message ?? e);
   }
 }
+/** Le son vient de s'ouvrir : ce qui a été touché pendant l'attente se joue maintenant. */
+function flush(): void {
+  const q = early.splice(0),
+    f = first;
+  first = null;
+  for (let i = 0; i < q.length; i += 5) if (q[i] === O.CMD_START) started = performance.now();
+  link!.cmds(q);
+  for (const [k, v] of down) link!.cmds([O.CMD_KEY_DOWN, k, v, 0, 0]);
+  if (!f || down.size || performance.now() - f.at > 6000) return;
+  const play = () => {
+      link?.cmds([O.CMD_KEY_DOWN, f.k, f.v, 0, 0]);
+      setTimeout(() => down.has(f.k) || link?.cmds([O.CMD_KEY_UP, f.k, 0, 0, 0]), 420);
+    },
+    end = performance.now() + 8000,
+    wait = () => {
+      if (!last || have.has(voice(last.p.parts.main.v).n)) play();
+      else if (performance.now() < end) setTimeout(wait, 40);
+    };
+  wait();
+}
+/** Remplace le moteur par un neuf ; réglages et sons reviennent seuls. À appeler depuis un toucher. */
+export function restart(): void {
+  drop();
+  power.value = 'off';
+  touch();
+}
+/** Au retour dans l'application : iOS a pu couper la sortie sans le dire. */
 export async function check(): Promise<void> {
-  if (power.peek() === 'on' && link && !(await link.wake().catch(() => false))) power.value = 'asleep';
+  if (rising || !up || power.peek() === 'off') return;
+  if (!(await link!.wake().catch(() => false))) power.value = 'asleep';
+  else if (power.peek() !== 'on') await start();
 }
 let started = -1e9;
 /** Un départ vient d'être demandé : l'arrêt annoncé juste après concerne le morceau précédent. */
 export const recentStart = (): boolean => performance.now() - started < 400;
 export const send = (...c: number[][]): void => {
   if (c.some((x) => x[0] === O.CMD_START)) started = performance.now();
-  if (link && power.peek() === 'on') link.cmds(c.flatMap((x) => [x[0], x[1] ?? 0, x[2] ?? 0, x[3] ?? 0, x[4] ?? 0]));
+  const flat = c.flatMap((x) => [x[0], x[1] ?? 0, x[2] ?? 0, x[3] ?? 0, x[4] ?? 0]);
+  if (link && power.peek() === 'on') return link.cmds(flat);
+  early.push(...flat);
+  if (early.length > 1500) early.splice(0, early.length - 1500);
 };
-export const keyDown = (k: number, v: number): void => send([O.CMD_KEY_DOWN, k, v]);
-export const keyUp = (k: number): void => send([O.CMD_KEY_UP, k]);
+export function keyDown(k: number, v: number): void {
+  if (power.peek() === 'on') return send([O.CMD_KEY_DOWN, k, v]);
+  down.set(k, v);
+  first = { k, v, at: performance.now() };
+}
+export function keyUp(k: number): void {
+  down.delete(k);
+  if (power.peek() === 'on') send([O.CMD_KEY_UP, k]);
+}
+export function chart(b: Uint8Array): void {
+  road = b;
+  if (up) link!.chart(b);
+}
 export function need(ids: string[]): void {
-  if (!link || power.peek() !== 'on') return;
+  if (!link || !up) return;
   for (const id of ids) {
     if (asked.has(id)) continue;
     const v = voice(id);
@@ -164,7 +256,7 @@ const styled = (k: string) => k.startsWith('tr:') || k === 'tempo' || k === 'met
 /** Compare le panneau à ce que le moteur connaît déjà et envoie la différence. */
 export function push(p: Panel, s: Style): void {
   last = { p, s };
-  if (!link || power.peek() !== 'on') return;
+  if (!link || !up) return;
   const now = commands(p, s),
     key = s.id + '|' + JSON.stringify(s.region === 'perso' ? s.sec : 0) + s.num + s.beat,
     out: Cmd[] = [],
@@ -201,7 +293,7 @@ export function push(p: Panel, s: Style): void {
 export function loadPieces(list: { s: Style; bpm: number }[]): void {
   pieces = list;
   const p = last?.p;
-  if (!link || !p || power.peek() !== 'on') return;
+  if (!link || !p || !up) return;
   list.forEach(({ s, bpm }, i) => {
     const q = { ...p, bpm };
     link!.style(4 + i, pack(s));
