@@ -45,7 +45,10 @@ final class Safari: XCTestCase {
   }
   /// Un élément dont le nom commence ainsi apparaît à temps.
   func named(_ name: String, _ seconds: Double) -> Bool { let e = web.webViews.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH %@", name)).firstMatch; return within(seconds) { e.exists } }
-  func open(_ url: String) { safari.launch(); safari.open(URL(string: url)!); rest(2) }
+  /// À son tout premier lancement, Safari peut garder sa page de démarrage et oublier l'adresse : elle lui est redonnée.
+  func open(_ url: String) {
+    for k in 1...3 { safari.launch(); safari.open(URL(string: url)!); rest(2); if within(20, { self.safari.webViews.firstMatch.exists }) { return }; print("ORGUE-NOTE adresse redonnée à Safari (\(k))"); safari.terminate(); rest(1) }
+  }
   func find(_ app: XCUIApplication, _ names: [String], _ seconds: Double) -> XCUIElement? {
     var got: XCUIElement?
     _ = within(seconds) { for n in names { if let e = app.descendants(matching: .any).matching(NSPredicate(format: "identifier == %@ OR label == %@", n, n)).allElementsBoundByIndex.first(where: { $0.exists && $0.isHittable }) { got = e; return true } }; return false }
