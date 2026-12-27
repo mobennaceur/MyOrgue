@@ -5,9 +5,9 @@ from batteries import force_attaque
 
 FS = 44100
 # touche -> (instrument, frappe)
-CARTE = {0: ('darbouka', 'doum'), 1: ('darbouka', 'tek'), 2: ('darbouka', 'ka'), 3: ('darbouka', 'claque'), 4: ('darbouka', 'doum étouffé'), 6: ('dohola', 'doum'), 7: ('dohola', 'tek'), 8: ('darbouka tunisienne', 'doum'), 9: ('darbouka tunisienne', 'tek'), 10: ('darbouka tunisienne', 'ka'),
+CARTE = {0: ('darbouka', 'doum'), 1: ('darbouka', 'tek'), 2: ('darbouka', 'ka'), 3: ('darbouka', 'claque'), 4: ('darbouka', 'doum étouffé'), 6: ('dohola', 'doum'), 7: ('dohola', 'tek'), 8: ('darbouka tunisienne', 'doum'), 9: ('darbouka tunisienne', 'tek'), 10: ('darbouka tunisienne', 'ka'), 11: ('darbouka tunisienne', 'claque'),
          12: ('riq', 'doum'), 13: ('riq', 'tek'), 14: ('riq', 'ka'), 15: ('riq', 'cymbalettes'), 16: ('riq', 'cymbalettes douces'), 17: ('riq', 'roulement'), 20: ('daf', 'doum'), 21: ('daf', 'tek'), 22: ('daf', 'ka'), 23: ('mazhar', 'doum'), 24: ('mazhar', 'tek'),
-         26: ('bendir', 'doum'), 27: ('bendir', 'tek'), 28: ('bendir', 'ka'), 30: ('tabl baladi', 'doum'), 31: ('tabl baladi', 'baguette'), 32: ('tabl baladi', 'baguette douce'), 84: ('sagat', 'ouvert'), 85: ('sagat', 'fermé'), 86: ('claquements', 'groupe'), 87: ('claquements', 'seul'), 88: ('claquements', 'serrés'),
+         26: ('bendir', 'doum'), 27: ('bendir', 'tek'), 28: ('bendir', 'ka'), 29: ('bendir', 'claque'), 30: ('tabl baladi', 'doum'), 31: ('tabl baladi', 'baguette'), 32: ('tabl baladi', 'baguette douce'), 84: ('sagat', 'ouvert'), 85: ('sagat', 'fermé'), 86: ('claquements', 'groupe'), 87: ('claquements', 'seul'), 88: ('claquements', 'serrés'),
          90: ('mirwas', 'doum'), 91: ('mirwas', 'tek'), 92: ('mirwas', 'ka'), 94: ('tar khaliji', 'doum'), 95: ('tar khaliji', 'tek'), 96: ('tar khaliji', 'ka'), 98: ('tabl bahri', 'doum'), 99: ('tabl bahri', 'tek'), 100: ('qraqeb', 'ouvert'), 101: ('qraqeb', 'fermé'), 104: ('naqqarat', 'grave'), 105: ('naqqarat', 'aigu'), 106: ('shaker', 'aller'), 107: ('shaker', 'retour'),
          109: ('taarija', 'doum'), 110: ('taarija', 'tek')}
 
@@ -85,7 +85,8 @@ def orientales(SRC):
         b = un(p, -6.6)
         doigt = coupe_bas(un(p), FS, 1400)
         dm.append(marie((a, 1), (b, .62), (doigt, .3)))
-    dm = vise(dm, (-30, -1.6, -8, -15, -17, -18, -18, -21, -30))
+    # les partiels de la peau, entre 400 et 2000 Hz, portent le doum sur un petit haut-parleur
+    dm = vise(dm, (-30, -1.7, -8, -13.5, -13.5, -15, -17.5, -22, -31), .8)
     poser(P, 0, [(0, 66, dm[:3]), (67, 127, dm[3:7])], 0, seuil=-50, maxi=.6)
     tk = [marie((un(p), 1), (coupe_bas(bord(10 + i % 3, 1 + i % 4), FS, 2600), .5)) for i, p in enumerate(tak)]
     tk = vise(tk, (-60, -48, -20, -8, -6, -5, -7, -9, -15))
@@ -99,17 +100,27 @@ def orientales(SRC):
     poser(P, 4, [(0, 127, [amortit(y, FS, .025, .11) for y in dm[:3]])], -1, maxi=.2)
     # ---------- dohola : la grande darbouka, une quinte plus bas ----------
     dh = [marie((amortit(met(84, -6.5)[i % 3], FS, .12, .5), 1), (un(doom[i + 4], -12), .5), (coupe_bas(un(doom[i]), FS, 900), .16)) for i in range(3)]
-    dh = vise(dh, (-14, -1.4, -10, -18, -20, -22, -24, -28, -36))
+    dh = vise(dh, (-14, -1.8, -9, -14, -14, -16, -19, -24, -34), .8)
     poser(P, 6, [(0, 127, dh)], .5, pan=-.12, seuil=-50, maxi=.7, bas=32)
     poser(P, 7, [(0, 127, [clair(un(p, -5, .3), 2200, 5) for p in tak[:3]])], -4, pan=-.12, maxi=.35)
-    # ---------- darbouka tunisienne en terre cuite : plus petite, plus haute, peau de chèvre ----------
-    dt = [marie((un(p, -1.6), 1), (coupe_bas(un(p, 1), FS, 1500), .22)) for p in doom[:6]]
-    dt = vise(dt, (-50, -9, -1.6, -13, -14, -15, -17, -20, -28))
-    poser(P, 8, [(0, 66, dt[:2]), (67, 127, dt[2:6])], -.5, maxi=.45)
-    t2 = [marie((un(p, 2.6), 1), (coupe_bas(bord(9 + i % 4, 1 + i % 4), FS, 2600), .45)) for i, p in enumerate(tak)]
-    t2 = vise(t2, (-60, -50, -22, -9, -7, -4.5, -6, -8, -14))
-    poser(P, 9, [(0, 60, t2[4:]), (61, 127, t2[:4])], -2, pan=.04, maxi=.35)
-    poser(P, 10, [(0, 127, [clair(un(p, 1.8, .16), 2600, 6) for p in tak[1:5]])], -4.5, pan=-.05, maxi=.2)
+    # ---------- darbouka tunisienne en terre cuite ----------
+    # accordée sur les démonstrations de Nasreddine Chebli : doum à 116 Hz avec ses partiels à 600 et 1150 Hz, tak clair sans aucun grave
+    vers2 = lambda L, c: [passe(y, h) for h in [filtre_vers(np.mean([profil(attaque(z, FS), FS) for z in L], 0), c, FS, 1, 15)] for y in L]
+    regle = lambda L, c: vers2(vers2(L, c), c)
+    modes = lambda y, g: cloche(cloche(cloche(y, FS, 618, 7, g), FS, 1144, 8, g), FS, 1888, 9, g * .7)
+    allonge = lambda y, pente, maxi: y * 10 ** (np.clip(np.arange(len(y)) / FS - .02, 0, maxi) * pente / 20)
+    # le doum : grave d'un vrai doum, sans son claquement, et partiels d'une frappe claire qui sonnent aussi longtemps que chez Chebli (attaque 3 dB sous celle du tak)
+    corps = lambda i: entree(allonge(coupe_bas(un(tak[i % len(tak)], 4.2), FS, 330, 4), 110, .35), FS, .006)
+    dt = regle([marie((coupe_haut(un(p, -2.37), FS, 320, 4), 1), (corps(i), .3), (coupe_bas(bord(9 + i % 3, 1 + i % 4), FS, 2400, 3), .02)) for i, p in enumerate(doom[:8])], (-41, -2.2, -11.2, -10.5, -8.6, -12, -16.3, -21, -33))
+    dt = [modes(y, 2) for y in dt]
+    poser(P, 8, [(0, 70, dt[:3]), (71, 127, dt[3:7])], -1.5, maxi=.6)
+    t2 = regle([marie((coupe_bas(un(p, 4.5), FS, 340, 4), 1), (coupe_bas(bord(10 + i % 3, 1 + i % 4), FS, 2600, 3), .12)) for i, p in enumerate(tak)], (-50, -42, -42, -16.5, -3, -4.5, -10.5, -17, -30))
+    t2 = [allonge(modes(y, 4), 85, .3) for y in t2]
+    poser(P, 9, [(0, 70, t2[4:]), (71, 127, t2[:4])], -1.5, pan=.04, maxi=.36)
+    k2 = regle([marie((coupe_bas(un(p, 4.1, .17), FS, 320, 4), 1), (coupe_bas(bord(6 + i % 3, 1 + i % 4), FS, 2600, 3), .1)) for i, p in enumerate(tak[1:6])], (-50, -40, -30, -10, -4.5, -5, -10, -16, -30))
+    poser(P, 10, [(0, 127, [modes(y, 3) for y in k2])], -4, pan=-.05, maxi=.2)
+    c2 = regle([marie((coupe_bas(un(p, 3.6), FS, 260, 4), 1), (coupe_bas(bord(12, 1 + i % 4), FS, 2000, 3), .4)) for i, p in enumerate(pa)], (-50, -45, -30, -12, -4.8, -4.6, -7, -11, -20))
+    poser(P, 11, [(0, 127, c2[:5])], -.5, pan=.02, maxi=.3)
     # ---------- riq : frappes réelles, cymbalettes réelles ----------
     rq = lambda k: [un(p) for p in liste(f'{R}percussion/{k:03d}_{k:03d}_*')]
     cy5 = liste(I + 'Tambourine 5 - Legacy/tamb3_rr*.wav')
@@ -148,23 +159,26 @@ def orientales(SRC):
         J = json.load(open(SRC + '/naked.json'))
         timbre = [attaque(coupe_bas(une(lire(SRC + '/naked/' + x['mics']['bot'][0])[0]), FS, 1500), FS) for x in J if x['key'] == 38 and x['lo'] in (28, 53)][:5]
     gres = lambda i, t: amortit(timbre[i % len(timbre)], FS, .02, t)
-    bd = [un(liste(f'{R}percussion/101_*')[0])] + [transpose(y, d) for y, d in zip(dl, (1.2, 1.4))]
-    poser(P, 26, [(0, 127, vise([marie((clair(amortit(y, FS, .1, .7), 1500, 5), 1), (gres(i, .5), .24)) for i, y in enumerate(bd)], (-38, -1, -14, -18, -19, -21, -24, -28, -36)))], 0, pan=-.16, seuil=-44, maxi=.75)
-    bt = [un(liste(f'{R}percussion/102_*')[0])] + [transpose(y, 1) for y in sh]
-    poser(P, 27, [(0, 127, vise([marie((clair(amortit(y, FS, .05, .4), 1800, 8), 1), (gres(i + 2, .3), .4)) for i, y in enumerate(bt)], (-45, -18, -12, -7, -6, -7, -10, -13, -20), .8))], -3, pan=-.16, seuil=-46, maxi=.45)
+    bd = regle([marie((clair(amortit(y, FS, .1, .7), 1500, 5), 1), (gres(i, .4), .42)) for i, y in enumerate([un(liste(f'{R}percussion/101_*')[0])] + [transpose(y, d) for y, d in zip(dl, (1.2, 1.4))])], (-38, -1.5, -11, -13.5, -13.5, -15, -17, -21, -29))
+    poser(P, 26, [(0, 127, bd)], 0, pan=-.16, seuil=-44, maxi=.75)
+    bt = regle([marie((clair(amortit(y, FS, .05, .4), 1800, 8), 1), (gres(i + 2, .3), .5)) for i, y in enumerate([un(liste(f'{R}percussion/102_*')[0])] + [transpose(y, 1) for y in sh])], (-45, -22, -13, -7, -5.5, -6.5, -9, -12, -19))
+    poser(P, 27, [(0, 127, bt)], -3, pan=-.16, seuil=-46, maxi=.45)
     poser(P, 28, [(0, 127, vise([marie((clair(fondu(y[:int(.14 * FS)], FS, .08), 1800, 8), 1), (gres(i, .15), .34)) for i, y in enumerate([transpose(y, 1.6) for y in sm[:3]])], (-52, -34, -14, -7, -5, -7, -10, -13, -20), .8))], -7, pan=-.16, maxi=.18)
+    # frappe claquée (طقّ) : la paume arrête la peau
+    bs = regle([marie((clair(amortit(coupe_bas(transpose(y, 2.2), FS, 220, 3), FS, .03, .2), 1800, 8), 1), (coupe_bas(un(pa[i % len(pa)], 3.2), FS, 500), .7), (gres(i, .16), .55)) for i, y in enumerate(sm)], (-60, -40, -19, -9, -5.5, -5, -6.5, -10, -17))
+    poser(P, 29, [(0, 127, bs)], -1, pan=-.16, maxi=.3)
     # ---------- gros tambours à deux peaux : mailloche d'un côté, baguette fine de l'autre ----------
     B = lambda v, r: un(f'{M}Bass Drum 1/BDrumNew_hit_v{v}_rr{r}_Sum.wav')
     bois = [un(p) for p in liste(N + 'Membranophones/Struck Membranophones/Snare Drum, Rope Tension/**/*stick_Main*.wav', N + 'Membranophones/Struck Membranophones/Snare Drum, Rope Tension/RopeSnare_stick_Main*.wav')]
     timb = lambda t, v: [un(p) for p in liste(f'{G}manueljcamargop~donkey-salsa-perc/assets/samples/{t}_v{v}_rr*.wav')]
     tb = [marie((amortit(transpose(B(v, r), 1.5), FS, .1, .5), 1), (peau(lm[r - 1], 8), .4)) for v, r in ((5, 1), (5, 2), (7, 1))]
-    tb = vise(tb, (-14, -1.6, -8, -13, -14, -16, -19, -24, -32))
+    tb = vise(tb, (-14, -2, -8, -11.5, -11.5, -13, -16, -21, -30), .8)
     poser(P, 30, [(0, 127, tb)], .5, pan=-.08, seuil=-46, maxi=.7)
     st = [marie((transpose(y, 1), 1), (coupe_bas(bord(9 + i, 1), FS, 2400), .5)) for i, y in enumerate(timb('timb13', 4) + timb('timb13', 3))]
     st = vise(st, (-60, -44, -18, -8, -6, -6, -6, -9, -15))
     poser(P, 31, [(0, 127, st)], -3.5, pan=.02, maxi=.22)
     poser(P, 32, [(0, 127, [fondu(y[:int(.12 * FS)], FS, .07) for y in st[2:]])], -9, pan=.02, maxi=.14)
-    poser(P, 98, [(0, 127, [marie((amortit(B(5, r), FS, .12, .7), 1), (peau(transpose(dl[r - 1], -4), 4), .5)) for r in (1, 2)])], .5, seuil=-46, maxi=.8)
+    poser(P, 98, [(0, 127, vise([marie((amortit(B(5, r), FS, .12, .7), 1), (peau(transpose(dl[r - 1], -4), 4), .5)) for r in (1, 2)], (-12, -2, -8, -12, -12.5, -14.5, -18, -24, -33), .8))], .5, seuil=-46, maxi=.8)
     poser(P, 99, [(0, 127, vise([peau(transpose(y, 2), 8) for y in lm], (-41, -7, -9, -9, -8, -8.5, -11, -15.5, -24), .8))], -3, maxi=.35)
     # tar khaliji : grand cadre sans cymbalettes
     poser(P, 94, [(0, 127, vise([peau(amortit(transpose(y, -1.8), FS, .12, .8), 5) for y in dl], DOUM))], 0, pan=-.2, seuil=-46, maxi=.9)
@@ -198,8 +212,8 @@ def orientales(SRC):
         return o
     q1 = vise([qraqeb(i, .3) for i in range(3)], (-70, -70, -60, -40, -16, -8, -4, -5, -10))
     q2 = vise([qraqeb(i, .09) for i in range(3)], (-70, -70, -60, -40, -16, -8, -4, -5, -10))
-    poser(P, 100, [(0, 127, q1)], -9, pan=.3, excl=4, maxi=.3, bas=900)
-    poser(P, 101, [(0, 127, q2)], -10, pan=.3, excl=4, maxi=.12, bas=900)
+    poser(P, 100, [(0, 127, q1)], -4, pan=.3, maxi=.3, bas=900)
+    poser(P, 101, [(0, 127, q2)], -5, pan=.3, maxi=.12, bas=900)
     cl = liste(I + 'Claps/Clap_rr*.wav')
     so = liste(I + 'Claps/SoloClap_vl[34].wav')
     BP = liste(G + 'sfzinstruments~body_percussion/**/handclap_vl*_rr*.wav') or liste(G + 'sfzinstruments~body_percussion/handclap*/*.wav')

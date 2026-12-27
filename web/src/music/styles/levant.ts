@@ -86,7 +86,7 @@ export const LEVANT: Style[] = [
     steps: 16,
     bpm: [70, 130, 90],
     src: 'doc',
-    about: 'Deux doums d’entrée, assise lourde.',
+    about: 'Deux doums d’entrée, assise lourde. Joué lentement dans la chanson classique, il s’appelle masmoudi saghir.',
     prog: { ...tarab, chords: 'accordeon', lead: 'org_cairo', piano: 'qanun' },
     ots: ['accordeon', 'org_cairo', 'oud', 'mizmar'],
     maqam: 'bayati',
@@ -411,52 +411,6 @@ export const LEVANT: Style[] = [
     },
   },
   {
-    id: 'masmoudi_saghir',
-    fr: 'Masmoudi Saghir',
-    ar: 'مصمودي صغير',
-    region: L,
-    meter: '4/4',
-    num: 4,
-    beat: 480,
-    steps: 16,
-    bpm: [56, 100, 72],
-    src: 'doc',
-    about: 'Même squelette que le baladi, joué plus lent dans la chanson classique.',
-    prog: tarab,
-    ots: ['violon', 'oud', 'nay', 'qanun'],
-    maqam: 'nahawand',
-    sec: {
-      I: `rq J...J...J...R...
-        ou 1:2 2:2 3:2 4:2 5:4 4:4 | 3:4 2:4 1:8
-        st 1:2 2:2 3:2 4:2 5:4 4:4 | 3:4 2:4 1:8`,
-      A: `tb D.D...T.D...T... | D.D...T.D.tkT.tk
-        rq J.J.i.J.j.i.J.i.
-        bs 1:2 1:6 1:4 5,:4 | 1:2 1:6 5,:4 r:4
-        pd C?:32`,
-      B: `+A
-        tb D.D.tkT.D.tkT.tk | D.D.tkT.D.tkT=tk
-        ch r:8 3:2 2:2 1:4 | r:8 4:2 3:2 2:4 | r:8 5:2 4:2 3:4 | r:8 2:2 3:2 1:4
-        ou 1:2 1:2 1,:4 1:4 5,:4 | 1:2 1:2 1,:4 5,:4 5,:4`,
-      C: `+B
-        st 5:8 4:8 | 3:8 2:8 | 4:8 3:8 | 2:8 1:8
-        df D.D.....D...T...`,
-      D: `+C
-        tb D.DktkT=D.tkT=tk | D.DktkTkD=tkT=T=
-        ld r:8 5':2~ 4':2~ 3':4 | r:8 4':2~ 3':2~ 2':4 | r:8 3':2~ 4':2~ 5':4 | r:4 4':2~ 3':2~ 2':4~ 1':4`,
-      F: `tb D.D=T=T.D=T=TkT=
-        bs 1:2 1:6 5,:2 6,:2 7,:2 1:2`,
-      K: `tb D.D.............
-        rq J.J.............
-        bs 1:2 1:10 r:4
-        st 1:2 1:10 r:4`,
-      E: `tb D.D...T.D.tkT... | D...............
-        rq J.J.i.J.j.i.J.i. | J...............
-        bs 1:2 1:6 5,:8 | 1:16
-        st 3:4 2:4 1:4 7,:4 | 1:16
-        pd C:16 | C:16`,
-    },
-  },
-  {
     id: 'karachi',
     fr: 'Karachi',
     ar: 'كراتشي',
@@ -516,23 +470,23 @@ export const LEVANT: Style[] = [
     ots: ['accordeon', 'mizmar', 'kamanja', 'org_chaabi'],
     maqam: 'rast',
     sec: {
-      I: `tl D...D... | D...D... | DTKTD.T. | DTKTD.T.
+      I: `tl D...D... | D...D... | DKTKD.T. | DKTKD.T.
         ld 1:1 1:1 2:1 3:1 3:2 2:2 | 1:1 2:1 3:1 4:1 3:4 | 4:1 4:1 3:1 2:1 3:2 2:2 | 1:4 1:4
         bs r:16 | 1:4 1:2 5,:2 | 1:4 1:2 5,:2`,
-      A: `tb DT.TD.T. | DT.TD.Tk | DT.TD.T. | DTkTD.Tk
+      A: `tb DKTKD.T. | DKTKD.Tk | DKTKD.T. | DKTKD.Tk
         rq J.jJJ.J.
         bs 1:4 1:2 5,:2 | 1:4 1:4 | 1:4 1:2 5,:2 | 1:2 7,:2 5,:2 5,:2
         pd C?:32`,
       B: `+A
-        tb DTkTDkTk | DTkTDkT= | DTkTDkTk | DTkTD=Tk
+        tb DKTKDkTk | DKTKDkT= | DKTKDkTk | DKTKD=Tk
         tl D...D.T.
-        ch r:1 C.:1 r:1 C.:1 r:2 C.:2
+        ch r:2 C.:2 r:2 C.:2
         ou 1:1 1:1 5,:1 1:1 1:2 5,:2`,
       C: `+B
         cl ..X...X.
         ld 1:1 1:1 2:1 3:1 3:2 2:2 | 1:1 2:1 3:1 4:1 3:4 | 4:1 4:1 3:1 2:1 3:2 2:2 | 1:1 2:1 3:1 2:1 1:4`,
       D: `+C
-        tb DT=TDkT= | DT=TD=T=
+        tb DKT=DkT= | DKT=D=T=
         sg O.X.O.X.
         st 1:4 1:2 r:2 | 3:4 3:2 r:2 | 4:4 4:2 r:2 | 2:4 1:2 r:2`,
       F: `tb D=T=D=TS
@@ -542,7 +496,7 @@ export const LEVANT: Style[] = [
         tl D...D...
         bs 1:4 1:4
         ch C.:4 C.:4`,
-      E: `tb DTkTD.T. | D=T=D=T= | D...D... | D.......
+      E: `tb DKTKD.T. | D=T=D=T= | D...D... | D.......
         tl D...D.T. | D.D.D.D. | D...D... | D.......
         bs 1:4 1:2 5,:2 | 1:2 7,:2 6,:2 5,:2 | 1:4 1:4 | 1:8
         ld 4:1 3:1 2:1 3:1 2:2 1:2 | 2:1 3:1 2:1 1:1 1:4 | 1:4 1:4 | 1:8`,
@@ -640,53 +594,6 @@ export const LEVANT: Style[] = [
     },
   },
   {
-    id: 'qudud',
-    fr: 'Qudud d’Alep',
-    ar: 'قدود حلبية',
-    region: L,
-    meter: '4/4',
-    num: 4,
-    beat: 480,
-    steps: 16,
-    bpm: [70, 126, 94],
-    src: 'metre',
-    about: 'Accompagnement des chants d’Alep, sur la wahda et demie. Frappes ornées reconstituées.',
-    prog: { ...tarab, lead: 'violon' },
-    ots: ['violon', 'qanun', 'oud', 'nay'],
-    maqam: 'hijaz',
-    sec: {
-      I: `rq J.j.J.j.J.j.J.j. | J.j.J.j.J.j.R...
-        ch 1:1 2:1 3:1 4:1 5:2 5:2 4:1 5:1 4:1 3:1 4:4 | 3:1 4:1 3:1 2:1 3:2 2:2 1:8
-        ou 1:4 5:4 4:4 4:4 | 3:4 3:2 2:2 1:8`,
-      A: `tb D.T...T.D...T... | D.T...T.D.tkT.t.
-        rq J.jiJ.J.J.jiJ.j.
-        df D.......D...T...
-        bs 1:4 r:2 5,:2 1:4 5,:4 | 1:4 r:2 5,:2 1:4 r:4
-        pd C?:32
-        ou 1:2 1:2 r:2 5,:2 1:4 5,:4`,
-      B: `+A
-        ch 1:1 1:1 5:1 1:1 r:2 5:2 4:1 3:1 4:1 5:1 4:4 | 3:1 3:1 5:1 3:1 r:2 4:2 3:1 2:1 3:1 2:1 1:4`,
-      C: `+B
-        tb D.Tk..T.D.tkT.tk | D.Tk..T.D.tkTkt=
-        st 1:4 5:4 4:6 3:2 | 3:4 4:2 3:2 2:4 1:4 | 5:4 6:2 5:2 4:6 3:2 | 4:2 3:2 2:4 1:8`,
-      D: `+C
-        ld r:12 5':2 4':2 | r:8 3':2 2':2 1':4 | r:12 4':2 5':2 | r:4 4':2 3':2 2':2 3':2 1':4
-        sg O...X.x.O...X.x.`,
-      F: `tb D.T=T.T=D=T=TkT=
-        rq J.jjJ.J.J.jjR...
-        bs 1:4 r:4 1:2 7,:2 6,:2 5,:2`,
-      K: `rq J...J...J.......
-        df D...D...D.......
-        bs 1:4 1:4 1:4 r:4
-        ch C.:4 C.:4 C.:4 r:4`,
-      E: `tb D.T...T.D.tkT.t. | D...............
-        rq J.jiJ.J.J.jiJ.j. | J...............
-        bs 1:4 r:2 5,:2 1:4 5,:4 | 1:16
-        st 4:2 3:2 2:2 3:2 2:4 1:4 | 1:16
-        ch 4:2 3:2 2:2 3:2 2:4 1:4 | C/:16`,
-    },
-  },
-  {
     id: 'jerk',
     fr: 'Jerk',
     ar: 'جيرك',
@@ -702,32 +609,32 @@ export const LEVANT: Style[] = [
     ots: ['org_cairo', 'violon', 'syn_oriental', 'accordeon'],
     maqam: 'kurd',
     sec: {
-      I: `kt K...S...KKK.S.SS | Z...S...KK..S...
-        tb D...T...DD..T... | D...T...DD..T...
+      I: `kt K...S...K.K.S.SS | Z...S...K.K.S...
+        tb D...T...D.D.T... | D...T...D.D.T...
         ch 1:2 1:2 2:2 3:2 4:2 4:2 3:2 2:2 | 3:2 2:2 1:4 1:8
         bs r:16 | 1:4 1:2 1:2 1:2 1:2 5,:4`,
-      A: `tb D...T...DD..T... | D...T...DD..T.tk
-        kt K.h.h.h.KKh.h.h.
-        bs 1:3 r:1 1:2 5,:2 1:1 1:1 r:2 5,:4 | 1:3 r:1 1:2 5,:2 1:1 1:1 r:2 7,:2 1:2
+      A: `tb D...T...D.D.T... | D...T...D.D.T.tk
+        kt K.h.h.h.K.K.h.h.
+        bs 1:3 r:1 1:2 5,:2 1:2 1:2 5,:4 | 1:3 r:1 1:2 5,:2 1:2 1:2 7,:2 1:2
         pd C?:32`,
       B: `+A
-        kt K.h.S.h.KKh.S.h.
+        kt K.h.S.h.K.K.S.h.
         ch r:4 C.:2 r:2 r:4 C.:2 C.:2
         pn C.:2 r:2 C.:2 r:2 r:2 C.:2 C.:2 r:2`,
       C: `+B
         ld 1:2 1:2 2:2 3:2 4:4 3:4 | 2:2 2:2 3:2 2:2 1:8 | 4:2 4:2 5:2 4:2 3:4 2:4 | 3:2 2:2 1:4 1:8`,
       D: `+C
-        tb D.tkT.tkDD=kT=tk
+        tb D.tkT.tkD.D=T=tk
         st 1:4 r:4 4:4 3:4 | 2:4 r:4 1:8 | 4:4 r:4 3:4 2:4 | 3:4 2:4 1:8`,
       F: `kt K.S.S.SSK.S.SSSS
         tb D=T=T=T=D=T=T=TS
         bs 1:4 1:4 1:2 5,:2 6,:2 7,:2`,
-      K: `kt K...K...KK......
-        tb D...D...DD......
-        bs 1:4 1:4 1:1 1:1 r:6
-        ch C.:4 C.:4 C.:1 C.:1 r:6`,
-      E: `kt K.h.S.h.KKh.S.SS | Z.......Z.......
-        tb D...T...DD..T.tk | D.......D.......
+      K: `kt K...K...K.K.....
+        tb D...D...D.D.....
+        bs 1:4 1:4 1:2 1:2 r:4
+        ch C.:4 C.:4 C.:2 C.:2 r:4`,
+      E: `kt K.h.S.h.K.K.S.SS | Z.......Z.......
+        tb D...T...D.D.T.tk | D.......D.......
         bs 1:4 1:2 5,:2 1:2 1:2 5,:4 | 1:8 1:8
         ch 5:2 4:2 3:2 2:2 3:2 2:2 1:4 | C:8 C:8`,
     },

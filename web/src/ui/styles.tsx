@@ -4,7 +4,7 @@ import * as H from '../engine/host.ts';
 import { SECTIONS, compile, type Region, type Sec, type Style } from '../music/compile.ts';
 import { maqamById, tonicName } from '../music/maqam.ts';
 import { type Fiche, FICHES, artisteById } from '../music/repertoire.ts';
-import { baseId, GENRES, REGIONS, SOURCES, STYLES } from '../music/styles/index.ts';
+import { baseId, GENRES, refsDe, REGIONS, SOURCES, STYLES } from '../music/styles/index.ts';
 import { clean, give } from '../state/files.ts';
 import { bounce, midiBlob, midiOf } from '../state/record.ts';
 import { uid } from '../state/db.ts';
@@ -111,7 +111,8 @@ function jouerAvec(id: string) {
 }
 function Detail({ s, courant }: { s: Style; courant: Style }) {
   const m = s.maqam ? maqamById(s.maqam) : null,
-    L = chansonsDe(s.id);
+    L = chansonsDe(s.id),
+    R = refsDe(s.id);
   return (
     <div class="detail">
       <p>{s.about}</p>
@@ -129,10 +130,27 @@ function Detail({ s, courant }: { s: Style; courant: Style }) {
         </div>
         <div>
           <dt>Frappes</dt>
-          <dd class={'s-' + s.src}>{SOURCES[s.src].fr}</dd>
+          <dd>{R.length > 1 ? `${R.length} sources` : R.length ? 'Une source' : SOURCES[s.src].fr}</dd>
         </div>
       </dl>
-      {s.src !== 'doc' && s.src !== 'perso' && <p class="note">{SOURCES[s.src].about}</p>}
+      {R.length > 0 && (
+        <p class="note sources">
+          Frappes d’après{' '}
+          {R.map((x, i) => (
+            <span key={x.court}>
+              {i > 0 && (i === R.length - 1 ? ' et ' : ', ')}
+              {x.lien ? (
+                <a href={x.lien} target="_blank" rel="noopener" title={x.fr}>
+                  {x.court}
+                </a>
+              ) : (
+                <span title={x.fr}>{x.court}</span>
+              )}
+            </span>
+          ))}
+          .
+        </p>
+      )}
       {!!s.vars?.length && (
         <>
           <h3>Variantes</h3>

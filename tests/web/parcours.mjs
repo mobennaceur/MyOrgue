@@ -236,10 +236,10 @@ const t0 = (await pan()).bpm;
 await go('Tempo plus');
 ok('Tempo plus', (await pan()).bpm === t0 + 1);
 await p.locator('.tempo input').evaluate((e) => {
-  e.value = '100';
+  e.value = '150';
   e.dispatchEvent(new Event('input', { bubbles: true }));
 });
-ok('curseur du tempo', (await pan()).bpm === 100);
+ok('curseur du tempo', (await pan()).bpm === 150);
 for (let i = 0; i < 5; i++) {
   await go('Tap Tempo : touchez en rythme pour donner le tempo');
   await wait(430);
@@ -600,7 +600,7 @@ ok('réverbération', JSON.stringify(await pan()).length > 0 && (await presse('M
 await go('Salle');
 await fermer();
 await plus('Réglages');
-ok('réglages', /MyOrgue 3\.0\.0/.test(await p.locator('.under').innerText()));
+ok('réglages', /MyOrgue 3\.1\.0/.test(await p.locator('.under').innerText()));
 // ----- reprise et hors ligne -----
 await onglet('Jouer');
 await p.locator('.choix-c').nth(0).click();

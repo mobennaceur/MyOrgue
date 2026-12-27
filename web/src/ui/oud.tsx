@@ -37,7 +37,7 @@ import {
 } from '../state/store.ts';
 import { Ar, Btn, cx, Icon, Pad, Seg, Slider, Stepper, Switch } from './bits.tsx';
 import { saveOut } from './styles.tsx';
-const PICKS = ['wahda', 'wahda_kebira', 'maqsum', 'masmoudi', 'eg_samai', 'baladi', 'malfouf', 'ayoub', 'sawt', 'samri', 'tn_btayhi', 'ly_trabelsi'],
+const PICKS = ['wahda', 'wahda_kebira', 'maqsum', 'masmoudi', 'eg_samai', 'baladi', 'malfouf', 'ayoub', 'sawt', 'samri', 'tn_btayhi', 'tn_hawzi'],
   ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'],
   PARTS = ['bass', 'chords', 'strings', 'oud', 'lead'] as const,
   INTENSITY = ['Murmure', 'Calme', 'Présent', 'Ample', 'Plein orchestre'];

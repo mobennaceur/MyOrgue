@@ -1,4 +1,4 @@
-/* Rythmes à harmonie tonale : pop, rock, jazz, latin, danses et musiques du Maghreb accompagnées en accords.
+/* Rythmes à harmonie tonale : pop, rock, jazz, latin, danses accompagnées en accords.
    Chaque rythme donne ses variations A à D, écrites note par note. Ce module ajoute ce qui manque : intros 1 à 3, relances, break et fins 1 à 3,
    avec leur propre suite d'accords, dans la manière du genre (« jeu »). Une section écrite par le rythme passe toujours devant. */
 import type { Region, Sec, Source, Style, Track, Voicing } from '../compile.ts';
@@ -217,7 +217,7 @@ export function tonal(st: Tonal): Style {
     beat: st.m[1],
     steps: st.m[2],
     bpm: st.bpm,
-    src: st.src ?? 'metre',
+    src: st.src ?? 'usage',
     about: st.about,
     swing: st.swing,
     prog: st.prog,

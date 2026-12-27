@@ -5,9 +5,10 @@
      hm 1:16 6m:16 4:16 5 7:16 / 1:16 b6:16 b3:16 b7:16 : suite d'accords d'une intro ou d'une fin, en majeur puis en mineur.
      ' et , : octaves ; # et b : altérations ; 3m, 7m, 3M : intervalle imposé ; ! fort ; ? doux ; . bref ; _ tenu jusqu'au bout ; ~ lié ; % trémolo ; / gratté vers le bas ; \\ vers le haut ; ^ petite note.
    Motifs : [spec|spec|…] puis une lettre par pas : a joue la première, b la deuxième… ; majuscule = accent ; « - » prolonge ; « . » silence. */
-export type Region = 'tunisie' | 'charki' | 'liban' | 'cham' | 'egypte' | 'khaliji' | 'libye' | 'maroc' | 'algerie' | 'occident' | 'latin' | 'fete' | 'perso';
+export type Region = 'tunisie' | 'charki' | 'liban' | 'cham' | 'egypte' | 'khaliji' | 'libye' | 'occident' | 'latin' | 'fete' | 'perso';
 /** doc : frappes notées dans une source ; metre : mètre et tempo documentés, frappes reconstituées ; oreille : version d'auteur à valider par un musicien. */
-export type Source = 'doc' | 'metre' | 'oreille' | 'perso';
+/** doc : frappes publiées ou mesurées (styles/sources.ts) ; usage : modèle courant de la musique occidentale, latine ou de danse. */
+export type Source = 'doc' | 'usage' | 'perso';
 export const TRACKS = ['drums', 'perc', 'bass', 'oud', 'strings', 'pads', 'lead', 'chords', 'piano', 'back'] as const;
 export type Track = (typeof TRACKS)[number];
 /** Dans l'ordre des SEC_* du moteur : les nouvelles sections sont à la fin. */
@@ -78,25 +79,27 @@ type Hit = [key: number, vel: number];
 const dtk = (d: number, t: number, k: number, x: Record<string, Hit> = {}): Record<string, Hit> => ({
   D: [d, 108],
   T: [t, 100],
-  K: [k, 88],
-  d: [d, 64],
-  t: [t, 58],
-  k: [k, 50],
+  K: [k, 84],
+  // frappes légères : onze à douze décibels sous les fortes, l'écart mesuré chez les percussionnistes ; le rythme de base reste au premier plan
+  d: [d, 48],
+  t: [t, 36],
+  k: [k, 30],
   ...x,
 });
 export const KITS: Record<string, { track: Track; name: string; map: Record<string, Hit> }> = {
-  tb: { track: 'perc', name: 'Darbouka', map: dtk(0, 1, 2, { S: [3, 106], s: [3, 72], P: [4, 96], p: [4, 66] }) },
-  dt: { track: 'perc', name: 'Darbouka tunisienne', map: dtk(8, 9, 10, { S: [3, 100] }) },
+  tb: { track: 'perc', name: 'Darbouka', map: dtk(0, 1, 2, { S: [3, 106], s: [3, 58], P: [4, 96], p: [4, 54] }) },
+  // e, m : doum et tak moyens ; A : tak le plus appuyé de la mesure ; S : طقّ, la frappe claquée
+  dt: { track: 'perc', name: 'Darbouka tunisienne', map: dtk(8, 9, 10, { e: [8, 82], m: [9, 72], A: [9, 118], S: [11, 108], s: [11, 58] }) },
   rq: { track: 'perc', name: 'Riq', map: dtk(12, 13, 14, { J: [15, 96], j: [16, 74], i: [16, 48], R: [17, 80] }) },
   df: { track: 'perc', name: 'Daf', map: dtk(20, 21, 22) },
   mz: { track: 'perc', name: 'Mazhar', map: dtk(23, 24, 24) },
-  bn: { track: 'perc', name: 'Bendir', map: dtk(26, 27, 28) },
+  bn: { track: 'perc', name: 'Bendir', map: dtk(26, 27, 28, { e: [26, 82], m: [27, 72], A: [27, 116], S: [29, 112], s: [29, 58] }) },
   sg: { track: 'perc', name: 'Sagat', map: { O: [84, 92], o: [84, 60], X: [85, 88], x: [85, 56] } },
   cl: { track: 'perc', name: 'Claquements', map: { X: [86, 96], x: [86, 66], Y: [87, 90], y: [87, 60], Z: [88, 92], z: [88, 62] } },
   mr: { track: 'perc', name: 'Mirwas', map: dtk(90, 91, 92) },
   tr: { track: 'perc', name: 'Tar khaliji', map: dtk(94, 95, 96) },
-  qr: { track: 'perc', name: 'Qraqeb', map: { O: [100, 88], o: [100, 62], X: [101, 84], x: [101, 58] } },
-  nq: { track: 'perc', name: 'Naqqarat', map: { D: [104, 98], d: [104, 62], T: [105, 92], t: [105, 58], K: [105, 76], k: [105, 44] } },
+  qr: { track: 'perc', name: 'Chqacheq', map: { O: [100, 112], o: [100, 84], X: [101, 104], x: [101, 78] } },
+  nq: { track: 'perc', name: 'Naqqarat', map: { D: [104, 98], d: [104, 46], T: [105, 92], t: [105, 40], K: [105, 74], k: [105, 32] } },
   sh: { track: 'perc', name: 'Shaker', map: { X: [106, 80], x: [106, 54], O: [107, 70], o: [107, 46] } },
   do: { track: 'perc', name: 'Dohola', map: dtk(6, 7, 7) },
   tl: { track: 'perc', name: 'Tabl baladi', map: dtk(30, 31, 32) },
@@ -228,8 +231,10 @@ function drumLine(st: Style, where: string, kit: string, s: string): { notes: No
     if (c === '.' || c === '_') return;
     const T = at(st, i),
       accent = i % (st.steps / st.num) === 0 ? 1 : 0.94,
-      t = K.map.t ?? K.map.T ?? K.map.j,
-      k = K.map.k ?? t;
+      // dans un roulement les deux mains frappent à mi-force, jamais effleurées
+      mi = (h: Hit | undefined, v: number): Hit | undefined => h && [h[0], Math.max(h[1], v)],
+      t = mi(K.map.t ?? K.map.T ?? K.map.j, 66)!,
+      k = mi(K.map.k, 58) ?? t;
     if (c === '=') {
       put(T, k, 0.95);
       put(T + w / 2, t, 1.05);

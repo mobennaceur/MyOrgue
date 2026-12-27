@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { GENRES, REGIONS, STYLES, styleById } from '../../web/src/music/styles/index.ts';
+import { GENRES, refsDe, REGIONS, STYLES, styleById } from '../../web/src/music/styles/index.ts';
 import { ARTISTES, FICHES, pieceDe, REFERENCES } from '../../web/src/music/repertoire.ts';
 import { compile, pack, SECTIONS, linesOf, toQuarter } from '../../web/src/music/compile.ts';
 import { MAQAMS, maqamById, tune } from '../../web/src/music/maqam.ts';
@@ -15,7 +15,7 @@ import * as O from '../../web/src/engine/ops.ts';
 const root = new URL('../../', import.meta.url),
   file = (p) => readFileSync(new URL(p, root));
 test('chaque rythme a trois intros, quatre variations, quatre relances, un break et trois fins', () => {
-  assert.ok(STYLES.length >= 220);
+  assert.ok(STYLES.length >= 180);
   assert.equal(new Set(STYLES.map((s) => s.id)).size, STYLES.length);
   for (const s of STYLES) {
     const c = compile(s);
@@ -45,7 +45,6 @@ test('tous les rythmes demandés sont là', () => {
     'wahda_kebira',
     'ayoub',
     'masmoudi',
-    'masmoudi_saghir',
     'karachi',
     'fallahi',
     'dabke',
@@ -55,21 +54,8 @@ test('tous les rythmes demandés sont là', () => {
     'eg_wahda',
     'eg_samai',
     'eg_chaabi',
-    'ly_trabelsi',
-    'ly_malouf',
-    'ly_kaska',
     'ly_chaabi',
-    'tn_btayhi',
-    'tn_saadaoui',
-    'tn_fazzani',
-    'tn_chaabi',
-    'ma_chaabi',
-    'ma_aita',
-    'ma_gnawa',
-    'ma_reggada',
-    'dz_rai',
-    'dz_chaabi',
-    'dz_alaoui',
+    'ly_fazzani',
     'pop_etouffee',
     'pop_8',
     'rock',
@@ -101,11 +87,11 @@ test('tous les rythmes demandés sont là', () => {
 test('familles : ordre demandé, frappes et variantes de chacun', () => {
   assert.deepEqual(
     REGIONS.map((r) => r.id),
-    ['tunisie', 'charki', 'liban', 'cham', 'egypte', 'khaliji', 'libye', 'algerie', 'maroc', 'occident', 'latin', 'fete', 'perso'],
+    ['tunisie', 'charki', 'liban', 'cham', 'egypte', 'khaliji', 'libye', 'occident', 'latin', 'fete', 'perso'],
   );
   for (const r of REGIONS.slice(0, -1)) {
     const L = STYLES.filter((s) => s.region === r.id);
-    assert.ok(L.length >= 6, r.id);
+    assert.ok(L.length >= 2, r.id);
     for (const g of GENRES.filter((x) => x.region === r.id))
       assert.ok(
         L.some((s) => s.genre === g.fr),
@@ -120,6 +106,63 @@ test('familles : ordre demandé, frappes et variantes de chacun', () => {
       const x = styleById(`${s.id}~${v.id}`);
       assert.equal(x.id, `${s.id}~${v.id}`);
       assert.notDeepEqual(compile(x).tracks[1], compile(s).tracks[1], `${x.id} : même batterie que le rythme de base`);
+    }
+  }
+});
+test('chaque rythme arabe cite la notation dont viennent ses frappes', () => {
+  for (const s of STYLES)
+    if (['tunisie', 'charki', 'liban', 'cham', 'egypte', 'khaliji', 'libye'].includes(s.region) || s.id.startsWith('mariage')) {
+      assert.ok(refsDe(s.id).length, `${s.id} sans source`);
+      assert.ok(refsDe(s.id).every((r) => r && r.fr && r.court), s.id);
+      assert.equal(s.src, 'doc', s.id);
+    }
+});
+/* Frappes relevées dans les notations (sources.ts), recopiées ici à la main : le tambour qui mène, puis sa mesure. */
+const NOTATIONS = {
+  tn_fazzani: ['dt', 'D.T...T.D.T.S...'],
+  tn_saadaoui: ['dt', 'D...D...T.T.D...T.T...T.'],
+  tn_mrabbaa: ['dt', 'D.TTD.T.T..TT.T.'],
+  tn_bedoui: ['bn', 'T.D...T...T.T...'],
+  tn_bounawara: ['dt', 'D...T...T.T...T.'],
+  tn_alleji: ['dt', 'D.TTD.S..TT.'],
+  tn_ghita: ['dt', 'T.D.T.TTT.T.'],
+  tn_bouhalla: ['bn', 'T.D.T.....TT'],
+  tn_halla: ['dt', 'T.D...T.T...'],
+  tn_kerkennien: ['dt', 'T..TD.T.'],
+  tn_hawzi: ['dt', 'D...T.T.D...T...T.T.T.T.'],
+  tn_mdawer: ['dt', 'D.D.T.TTT.T.'],
+  tn_msaddar: ['dt', 'D...T.T.T.TTT.T.T...T.T.', 'D...T.T.T.TTT.T.T..TT.T.'],
+  tn_btayhi: ['dt', 'D..T..T...D.T...', 'D..T.TT.TTDTT..T'],
+  tn_dkhoul: ['dt', 'D.D...T...T.T...'],
+  tn_barwal: ['dt', 'D..T.T.T', 'D..T.TTT'],
+  tn_draj: ['dt', 'D...D...T...T...T...T.T.'],
+  tn_khatm: ['dt', 'D...T.......'],
+  tn_mjarred: ['bn', 'D...T.T...'],
+  mariage_tunisien: ['dt', 'D.T...T.D.T.S...'],
+};
+test('rythmes tunisiens : les frappes fortes sont celles de la notation, dans les quatre variations', () => {
+  const classe = (c) => (/[De]/.test(c) ? 'D' : /[TAmS]/.test(c) ? 'T' : '');
+  for (const [id, [mene, base, joue]] of Object.entries(NOTATIONS)) {
+    const s = styleById(id),
+      permis = joue ?? base;
+    assert.equal(base.length, s.steps, id);
+    assert.equal(s.base.replace(/[\s|]/g, '').toUpperCase(), base, id);
+    for (const k of ['A', 'B', 'C', 'D']) {
+      const L = linesOf(s, k),
+        mesures = (l) => l[1].replace(/\s/g, '').split('|'),
+        M = mesures(L.find(([a]) => a === mene));
+      // la dernière mesure est une fin de phrase ; toutes les autres portent le rythme
+      M.slice(0, -1).forEach((bar, i) => {
+        [...bar].forEach((c, p) => {
+          const n = permis[p] === 'S' ? 'T' : permis[p];
+          if (classe(c)) assert.equal(classe(c), n, `${id} ${k} mesure ${i + 1} pas ${p} : ${c} au lieu de ${permis[p]}`);
+        });
+        [...base].forEach((c, p) => {
+          if (c === '.') return;
+          const autour = L.map((l) => mesures(l)[i % mesures(l).length][p]);
+          assert.ok(c === 'S' ? autour.includes('S') : bar[p] !== '.', `${id} ${k} mesure ${i + 1} pas ${p} : ${c} manque`);
+        });
+      });
     }
   }
 });

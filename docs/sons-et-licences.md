@@ -19,7 +19,7 @@ Depuis la version 3, tous les instruments de l'accompagnement sont des enregistr
 | Salamander Grand Piano V3 | Alexander Holm | CC BY 3.0 | piano de concert |
 | jRhodes3c, d'après [jRhodes3d](https://github.com/sfzinstruments/jlearman.jRhodes3d) | Jeffrey Learman | CC BY 4.0 | piano électrique |
 | TinySOL | Ircam, C. E. Cella et coll. | CC BY 4.0 | accordéons, trompette, trombone, tuba, saxophone alto, clarinette, flûte, cuivres |
-| Scottish bagpipe | Gilles Sadowski, FreePats | CC0 | mizmar, zurna, ghaita, mezoued |
+| Scottish bagpipe | Gilles Sadowski, FreePats | CC0 | mizmar, zurna, zokra, mezoued |
 | Qanun, bendir (Freesound 211133, 140291) | Barış Bozkurt | CC0 | qanun, bendir |
 | Ney (Freesound 440815 à 440817, 194637) | avnonsen ; ajaysm | CC0 ; CC BY 4.0 | nay et ney |
 | Aluminium doumbek (Freesound, lot 23315) | P. J. Cohen | CC BY 4.0 | darbouka |
@@ -34,7 +34,7 @@ Tous ces enregistrements ont été modifiés : coupés, accordés, égalisés, n
 
 - **Oud.** Aucun oud libre, enregistré note par note, n'a été trouvé. Celui de MyOrgue est fait de cordes de nylon jouées au plectre, doublées comme un choeur d'oud, avec une caisse et une extinction réglées sur trois ouds mesurés.
 - **Buzuq, saz, mandole.** Cordes d'acier réelles, doublées et égalisées. Ce ne sont pas des prises de ces instruments.
-- **Mizmar, zurna, ghaita, mezoued.** Chalumeau de cornemuse enregistré : même famille d'anche, timbre rapproché par égalisation, doublé à la manière de deux sonneurs.
+- **Mizmar, zurna, zokra, mezoued.** Chalumeau de cornemuse enregistré : même famille d'anche, timbre rapproché par égalisation, doublé à la manière de deux sonneurs.
 - **Guembri.** Cordes graves pincées d'une lyre, descendues d'une neuvième.
 - **Qraqeb.** Plaques de fer frappées. **Grésillement du bendir** : timbre d'une vraie caisse claire.
 

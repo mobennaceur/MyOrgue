@@ -10,6 +10,15 @@ export interface Variante {
   f: string;
   /** Autres lignes de percussion, à la place de celles du rythme. */
   plus?: string;
+  jeu?: Jeu;
+}
+/** Un tambour et sa mesure : base, ornée, riche, dernière mesure d'une phrase. « entree » : variation où il commence à jouer. */
+export type Tambour = [kit: string, entree: 'A' | 'B' | 'C' | 'D', base: string, ornee: string, riche: string, fin: string];
+/** Percussions écrites frappe par frappe : le premier tambour mène, chacun garde sa ligne d'une section à l'autre. */
+export interface Jeu {
+  tambours: Tambour[];
+  /** Quatre relances du premier tambour, de la plus courte à la plus longue. */
+  relances: [string, string, string, string];
 }
 export interface Recette {
   id: string;
@@ -35,6 +44,7 @@ export interface Recette {
   phr?: Partial<Record<Sec, string>>;
   /** Percussions écrites à la main, section par section ; elles remplacent celles que l'orchestre écrirait. */
   main?: Partial<Record<Sec, string>>;
+  jeu?: Jeu;
 }
 type Basse = 'ronde' | 'appui' | 'pop' | 'marche' | 'guembri' | 'sourde';
 type Accords = 'taks' | 'contre' | 'gratte' | 'arpege' | 'plaque' | 'qanun';
@@ -63,6 +73,8 @@ interface Ensemble {
   voic?: Partial<Record<Track, Voicing>>;
   floor?: Partial<Record<Track, number>>;
   vol?: Partial<Record<Track, number>>;
+  /** Basse et accords gardent la même manière dans toutes les variations. */
+  fixe?: true;
 }
 const E = <T extends Record<string, Ensemble>>(x: T): T => x;
 export const ENSEMBLES = E({
@@ -80,14 +92,13 @@ export const ENSEMBLES = E({
   choeur: { prog: { bass: 'contrebasse', oud: 'oud', strings: 'violon' }, ots: ['oud', 'violon', 'nay', 'org_khaliji'], kit: 'tr', temps: 'cl', bas: 'bh', bs: 'sourde', ou: 'golfe', st: true, second: 'mr', air: 'golfe', floor: { strings: 60 } },
   mer: { prog: { bass: 'contrebasse', oud: 'oud', lead: 'zurna' }, ots: ['zurna', 'mizmar', 'oud', 'org_khaliji'], kit: 'bh', temps: 'cl', bs: 'sourde', ou: 'golfe', ld: true, second: 'sg', air: 'golfe', floor: { lead: 65 } },
   habban: { prog: { bass: 'contrebasse', oud: 'oud', lead: 'mezoued' }, ots: ['mezoued', 'zurna', 'oud', 'org_khaliji'], kit: 'bh', temps: 'cl', bs: 'sourde', ou: 'golfe', ld: true, second: 'mr', air: 'golfe', floor: { lead: 65 } },
-  mezoued: { prog: { bass: 'basse', oud: 'guitare_claire', strings: 'kamanja', lead: 'mezoued', chords: 'accordeon' }, ots: ['mezoued', 'org_chaabi', 'kamanja', 'zurna'], kit: 'dt', temps: 'cl', bas: 'bn', bs: 'appui', ch: 'taks', ou: 'danse', st: true, ld: true, second: 'dt', air: 'maghreb', floor: { oud: 48, strings: 60, lead: 65 } },
-  malouf: { prog: { bass: 'contrebasse', oud: 'oud', strings: 'kamanja', lead: 'nay', chords: 'qanun' }, ots: ['oud', 'kamanja', 'nay', 'qanun'], kit: 'dt', temps: 'rq', bas: 'nq', bs: 'ronde', ch: 'qanun', ou: 'octaves', st: true, ld: true, second: 'tb', air: 'maghreb', floor: { strings: 60, chords: 62 } },
+  mezoued: { prog: { bass: 'basse', lead: 'mezoued', chords: 'accordeon' }, ots: ['mezoued', 'org_chaabi', 'kamanja', 'accordeon'], kit: 'dt', bas: 'bn', bs: 'ronde', ch: 'taks', ld: true, fixe: true, air: 'maghreb', floor: { lead: 65 } },
+  malouf: { prog: { bass: 'contrebasse', oud: 'oud', strings: 'kamanja', lead: 'nay', chords: 'qanun' }, ots: ['oud', 'kamanja', 'nay', 'qanun'], kit: 'dt', bas: 'nq', bs: 'ronde', ch: 'qanun', ou: 'octaves', st: true, ld: true, fixe: true, air: 'maghreb', floor: { strings: 60, chords: 62 } },
   soufi: { prog: { bass: 'contrebasse', oud: 'oud', strings: 'kamanja', lead: 'nay' }, ots: ['nay', 'oud', 'kamanja', 'choeur'], kit: 'bn', temps: 'cl', bas: 'df', bs: 'sourde', ou: 'octaves', st: true, ld: true, second: 'nq', air: 'maghreb', floor: { strings: 60 } },
   bolero: { prog: { bass: 'contrebasse', oud: 'oud', strings: 'violon', lead: 'nay', chords: 'guitare', piano: 'accordeon' }, ots: ['oud', 'violon', 'guitare', 'accordeon'], kit: 'tb', temps: 'mc', bs: 'ronde', ch: 'arpege', pn: 'taks', ou: 'octaves', st: true, ld: true, second: 'bg', air: 'tarab', voic: { chords: 'guitare' }, floor: { chords: 40, strings: 60 } },
   valse: { prog: { bass: 'contrebasse', oud: 'oud', strings: 'firqa', lead: 'nay', chords: 'accordeon', piano: 'piano' }, ots: ['violon', 'accordeon', 'piano', 'nay'], kit: 'tb', temps: 'rq', bs: 'ronde', ch: 'contre', pn: 'plaque', ou: 'octaves', st: true, ld: true, air: 'chant', floor: { strings: 60 } },
-  reggae: { prog: { bass: 'basse_ronde', oud: 'oud', lead: 'accordeon', chords: 'guitare_claire', piano: 'org_rotary' }, ots: ['org_rotary', 'accordeon', 'guitare_claire', 'zurna'], kit: 'dt', batterie: 'leger', son: 'kit_studio', bs: 'appui', ch: 'contre', pn: 'contre', ou: 'octaves', ld: true, air: 'maghreb', floor: { chords: 57 } },
   rai: { prog: { bass: 'basse', oud: 'guitare_claire', strings: 'violon', lead: 'accordeon', chords: 'guitare_claire', piano: 'piano' }, ots: ['org_rai', 'accordeon', 'trompette', 'violon'], kit: 'tb', temps: 'cl', batterie: 'danse', son: 'kit_danse', bs: 'pop', ch: 'gratte', pn: 'plaque', ou: 'danse', st: true, ld: true, air: 'maghreb', voic: { chords: 'guitare' }, floor: { chords: 45, oud: 52, strings: 60 } },
-  stambeli: { prog: { bass: 'guembri', oud: 'oud', lead: 'nay' }, ots: ['oud', 'nay', 'guembri', 'ghaita'], kit: 'bn', temps: 'qr', bs: 'guembri', ld: true, second: 'tl', air: 'maghreb', floor: { bass: 33 } },
+  libye: { prog: { bass: 'basse', oud: 'oud', lead: 'accordeon', chords: 'guitare_claire' }, ots: ['accordeon', 'org_chaabi', 'zurna', 'mezoued'], kit: 'dt', bas: 'bn', bs: 'pop', ch: 'gratte', ou: 'octaves', ld: true, fixe: true, air: 'fete', voic: { chords: 'guitare' }, floor: { chords: 45, lead: 62 } },
   /* Autres formations : chaque rythme proche d'un autre reçoit la sienne, avec ses instruments et sa manière de jouer. */
   tarab_guitare: { prog: { bass: 'contrebasse', oud: 'qanun', strings: 'firqa', lead: 'accordeon', chords: 'guitare_claire' }, ots: ['accordeon', 'violon', 'org_cairo', 'guitare_claire'], kit: 'tb', temps: 'rq', bas: 'do', metal: 'sg', bs: 'ronde', ch: 'arpege', ou: 'danse', st: true, ld: true, air: 'chant', voic: { chords: 'guitare' }, floor: { oud: 60, strings: 60, chords: 45, lead: 60 } },
   tarab_oud: { prog: { bass: 'contrebasse', oud: 'oud', strings: 'cordes', lead: 'violon' }, ots: ['oud', 'violon', 'nay', 'qanun'], kit: 'tb', temps: 'rq', bas: 'df', bs: 'ronde', ou: 'octaves', st: true, ld: true, second: 'df', air: 'tarab', floor: { strings: 55, lead: 60 } },
@@ -100,10 +111,7 @@ export const ENSEMBLES = E({
   takht_daf: { prog: { bass: 'contrebasse', oud: 'oud', strings: 'violon', lead: 'qanun' }, ots: ['violon', 'oud', 'qanun', 'nay'], kit: 'df', temps: 'rq', bs: 'ronde', ou: 'pedale', st: true, ld: true, second: 'nq', air: 'chant', floor: { strings: 60, lead: 67 } },
   longa: { prog: { bass: 'contrebasse', oud: 'qanun', strings: 'violon', lead: 'accordeon', chords: 'guitare' }, ots: ['violon', 'accordeon', 'qanun', 'oud'], kit: 'tb', temps: 'rq', bs: 'marche', ch: 'contre', ou: 'danse', st: true, ld: true, air: 'chant', voic: { chords: 'guitare' }, floor: { oud: 60, strings: 60, chords: 45, lead: 62 } },
   nawari: { prog: { bass: 'basse', oud: 'buzuq', lead: 'mizmar' }, ots: ['mizmar', 'buzuq', 'org_chaabi', 'zurna'], kit: 'tl', temps: 'cl', bas: 'tb', batterie: 'danse', son: 'kit_danse', bs: 'pop', ou: 'pedale', ld: true, air: 'fete', floor: { oud: 55, lead: 65 } },
-  hawran: { prog: { bass: 'basse_ronde', oud: 'buzuq', lead: 'mezoued' }, ots: ['mezoued', 'buzuq', 'zurna', 'org_chaabi'], kit: 'tl', temps: 'cl', bs: 'sourde', ou: 'octaves', ld: true, second: 'tb', air: 'fete', floor: { oud: 55, lead: 65 } },
   joubi: { prog: { bass: 'basse', strings: 'kamanja', lead: 'ghaita', chords: 'accordeon' }, ots: ['org_chaabi', 'kamanja', 'ghaita', 'accordeon'], kit: 'dt', temps: 'cl', bas: 'tl', batterie: 'leger', son: 'kit_danse', bs: 'pop', ch: 'taks', st: true, ld: true, air: 'maghreb', floor: { strings: 60, lead: 65 } },
-  baalbek: { prog: { bass: 'basse', oud: 'buzuq', lead: 'nay', chords: 'guitare_folk' }, ots: ['nay', 'buzuq', 'zurna', 'accordeon'], kit: 'tb', temps: 'df', bas: 'tl', bs: 'marche', ch: 'gratte', ou: 'octaves', ld: true, second: 'cl', air: 'chant', voic: { chords: 'guitare' }, floor: { oud: 55, chords: 40 } },
-  arada: { prog: { bass: 'contrebasse', oud: 'oud', lead: 'mizmar' }, ots: ['mizmar', 'zurna', 'oud', 'org_zaffa'], kit: 'tl', temps: 'cl', bas: 'nq', bs: 'sourde', ou: 'pedale', ld: true, second: 'mz', air: 'fete', floor: { lead: 65 } },
   zaffe: { prog: { bass: 'basse_mediator', lead: 'zurna', chords: 'accordeon', strings: 'firqa' }, ots: ['zurna', 'org_zaffa', 'mizmar', 'accordeon'], kit: 'tl', temps: 'mz', bas: 'tb', batterie: 'pop', son: 'kit_rock', bs: 'appui', ch: 'contre', st: true, ld: true, air: 'fete', floor: { strings: 60, lead: 65 } },
   yemen: { prog: { bass: 'contrebasse', oud: 'oud', strings: 'violon' }, ots: ['oud', 'violon', 'nay', 'mizmar'], kit: 'tr', temps: 'sg', bas: 'mr', bs: 'sourde', ou: 'octaves', st: true, second: 'cl', air: 'golfe', floor: { strings: 60 } },
   hadrami: { prog: { bass: 'contrebasse', oud: 'oud', strings: 'violon', lead: 'flute' }, ots: ['flute', 'oud', 'violon', 'accordeon'], kit: 'mr', temps: 'cl', bas: 'bh', bs: 'appui', ou: 'danse', st: true, ld: true, second: 'tr', air: 'golfe', floor: { strings: 60 } },
@@ -111,12 +119,11 @@ export const ENSEMBLES = E({
   najd: { prog: { bass: 'contrebasse', oud: 'oud', strings: 'kamanja' }, ots: ['kamanja', 'oud', 'violon', 'nay'], kit: 'tr', temps: 'tr', bas: 'bh', bs: 'sourde', ou: 'pedale', st: true, second: 'cl', air: 'golfe', floor: { strings: 60 } },
   ardah: { prog: { bass: 'contrebasse', oud: 'oud' }, ots: ['oud', 'mizmar', 'violon', 'org_khaliji'], kit: 'bh', temps: 'sg', bas: 'do', bs: 'sourde', ou: 'pedale', second: 'tr', air: 'golfe' },
   bahri: { prog: { bass: 'contrebasse', strings: 'violon', oud: 'oud' }, ots: ['violon', 'oud', 'nay', 'org_khaliji'], kit: 'mr', temps: 'cl', bas: 'bh', bs: 'sourde', ou: 'octaves', st: true, second: 'sg', air: 'golfe', floor: { strings: 60 } },
-  rboukh: { prog: { bass: 'basse_mediator', oud: 'guitare_claire', lead: 'mezoued', chords: 'accordeon' }, ots: ['mezoued', 'org_chaabi', 'accordeon', 'zurna'], kit: 'dt', temps: 'bn', batterie: 'danse', son: 'kit_danse', bs: 'pop', ch: 'contre', ou: 'danse', ld: true, air: 'maghreb', floor: { oud: 48, lead: 65 } },
-  zokra: { prog: { bass: 'basse_ronde', lead: 'ghaita', strings: 'kamanja' }, ots: ['ghaita', 'mezoued', 'zurna', 'org_chaabi'], kit: 'tl', temps: 'cl', bas: 'bn', bs: 'appui', st: true, ld: true, second: 'dt', air: 'fete', floor: { lead: 65, strings: 60 } },
-  bedoui: { prog: { bass: 'contrebasse', lead: 'flute', oud: 'mandole' }, ots: ['flute', 'mezoued', 'kamanja', 'ghaita'], kit: 'bn', temps: 'cl', bas: 'tl', bs: 'sourde', ou: 'octaves', ld: true, second: 'dt', air: 'maghreb', floor: { oud: 48 } },
-  malouf_nouba: { prog: { bass: 'contrebasse', oud: 'qanun', strings: 'violon', lead: 'flute' }, ots: ['violon', 'qanun', 'oud', 'nay'], kit: 'nq', temps: 'rq', bas: 'dt', bs: 'ronde', ou: 'danse', st: true, ld: true, second: 'dt', air: 'chant', floor: { oud: 60, strings: 60 } },
-  issaouia: { prog: { bass: 'contrebasse', oud: 'oud', lead: 'ghaita' }, ots: ['ghaita', 'nay', 'mezoued', 'choeur'], kit: 'bn', temps: 'cl', bas: 'tl', bs: 'appui', ou: 'pedale', ld: true, second: 'dt', air: 'maghreb', floor: { lead: 65 } },
-  libye: { prog: { bass: 'basse', oud: 'oud', lead: 'accordeon', chords: 'guitare_claire' }, ots: ['accordeon', 'org_chaabi', 'zurna', 'mezoued'], kit: 'dt', temps: 'cl', bas: 'bn', batterie: 'leger', son: 'kit_studio', bs: 'pop', ch: 'gratte', ou: 'danse', ld: true, air: 'fete', voic: { chords: 'guitare' }, floor: { chords: 45, lead: 62 } },
+  rboukh: { prog: { bass: 'basse_mediator', lead: 'mezoued', chords: 'guitare_claire' }, ots: ['mezoued', 'org_chaabi', 'ghaita', 'accordeon'], kit: 'dt', bas: 'bn', bs: 'ronde', ch: 'taks', ld: true, fixe: true, air: 'maghreb', voic: { chords: 'guitare' }, floor: { chords: 45, lead: 65 } },
+  zokra: { prog: { bass: 'basse_ronde', lead: 'ghaita' }, ots: ['ghaita', 'mezoued', 'zurna', 'org_chaabi'], kit: 'tl', bas: 'dt', bs: 'ronde', ld: true, fixe: true, air: 'fete', floor: { lead: 65 } },
+  bedoui: { prog: { bass: 'contrebasse', lead: 'flute' }, ots: ['flute', 'mezoued', 'kamanja', 'ghaita'], kit: 'bn', bas: 'dt', bs: 'sourde', ld: true, fixe: true, air: 'maghreb' },
+  malouf_nouba: { prog: { bass: 'contrebasse', oud: 'qanun', strings: 'violon', lead: 'nay' }, ots: ['violon', 'qanun', 'oud', 'nay'], kit: 'dt', bas: 'nq', bs: 'ronde', ou: 'octaves', st: true, ld: true, fixe: true, air: 'chant', floor: { oud: 60, strings: 60 } },
+  issaouia: { prog: { bass: 'contrebasse', lead: 'ghaita' }, ots: ['ghaita', 'nay', 'choeur', 'mezoued'], kit: 'bn', bas: 'tl', bs: 'sourde', ld: true, fixe: true, air: 'maghreb', floor: { lead: 65 } },
 });
 /* Réponses d'une demi-mesure, en degrés : quatre, trois ou deux croches. Chaque rythme d'une sous-famille reçoit la suivante, jamais la même que son voisin. */
 const AIRS: Record<Air, string[]> = {
@@ -432,7 +439,7 @@ function tempsDe(kit: string, bar: string, m: Mesure, fort: boolean, roule = fal
   return [...parBeat(bar, m, 'X', 'x')].map((c, i) => (c === '.' && leve(i) ? 'x' : c)).join('');
 }
 /** Remplace une frappe que ce tambour n'a pas par la plus proche : claqué, puis tak ; ka léger, puis tak léger. */
-const PROCHE: Record<string, string> = { S: 'TX', s: 'tx', P: 'TX', p: 'tx', K: 'TX', k: 'tx', D: 'OX', d: 'ox', T: 'XO', t: 'xo', '=': 'T' };
+const PROCHE: Record<string, string> = { S: 'TX', s: 'tx', P: 'TX', p: 'tx', K: 'TX', k: 'tx', A: 'TX', m: 'tx', e: 'dox', D: 'OX', d: 'ox', T: 'XO', t: 'xo', '=': 'T' };
 export const adapte = (ligne: string): string => {
   const g = ligne.match(/^(\w\w\d?)\s+([^:\[]*)$/),
     M = g && KITS[g[1].slice(0, 2)]?.map;
@@ -544,6 +551,8 @@ export function orchestre(r: Recette): Style {
     // écrites pareilles en A et en B, elles laissent leur dernier tambour attendre la variation B
     pareilles = r.main?.A !== undefined && r.main.A === r.main.B,
     perc = (s: Sec, faites: string[]): string[] => {
+      const j = joue(s);
+      if (j) return j;
       if (r.main?.[s] === undefined) return faites;
       const L = r.main[s]!.split('\n'),
         a = (k: string) => L.some((l) => l.startsWith(k));
@@ -557,8 +566,9 @@ export function orchestre(r: Recette): Style {
     },
     // autre manière : les accords quittent les taks pour les contretemps, ou l'inverse ; la basse sourde ou ronde se met à répondre
     autre = { bs: { sourde: 'ronde', ronde: 'appui' } as Partial<Record<Basse, Basse>>, ch: { taks: 'contre', contre: 'taks' } as Partial<Record<Accords, Accords>> },
-    mel = (niv: number, x: { bs?: boolean; ou?: boolean; ch?: boolean; pn?: boolean }, change = false): string[] => {
-      const B = O.bs && ((change && autre.bs[O.bs]) || O.bs),
+    mel = (niv: number, x: { bs?: boolean; ou?: boolean; ch?: boolean; pn?: boolean }, autrement = false): string[] => {
+      const change = autrement && !O.fixe,
+        B = O.bs && ((change && autre.bs[O.bs]) || O.bs),
         [C, P] = [O.ch, O.pn].map((a) => a && ((change && autre.ch[a]) || a));
       return [
         ...(B && x.bs !== false ? [`bs ${fois((i) => ligneBasse(B, bar(i), m, niv, i, N))}`] : []),
@@ -590,13 +600,51 @@ export function orchestre(r: Recette): Style {
       m.n,
       m.spb,
     );
-  const relance = (part: number, f: string, k: string): string => {
+  /** Percussions d'une section d'après le jeu de chaque tambour ; rien si le rythme n'en donne pas. */
+  function joue(s: Sec): string[] | null {
+    const J = r.jeu,
+      V = ['A', 'B', 'C', 'D'],
+      rien = '.'.repeat(m.n),
+      demie = Math.min(m.n, Math.max(m.spb, Math.round(m.n / 2 / m.spb) * m.spb));
+    if (!J || s === 'K') return null;
+    const L: string[] = [];
+    J.tambours.forEach(([k, entree, base, ornee, riche, fin], rg) => {
+      const e = V.indexOf(entree),
+        v = V.indexOf(s),
+        ligne = (x: string[]) => L.push(`${k} ${joint(x)}`),
+        debutDe = (x: string) => x.slice(0, demie) + rien.slice(demie);
+      if (v >= 0) {
+        if (e > v) return;
+        // A : la base. B : ornée. C : le premier tambour alterne orné et riche, les autres restent ornés. D : tous riches.
+        const n = v === 3 ? riche : [base, ornee, ornee][v - e],
+          dernier = v >= 2 ? fin : rg ? n : [ornee, riche][v];
+        ligne(Array.from({ length: N }, (_, i) => (N > 1 && i === N - 1 ? dernier : v === 2 && !rg && i % 2 ? riche : n)));
+        return;
+      }
+      if (e) return;
+      const coupD = k === 'cl' ? 'X' + rien.slice(1) : coup;
+      if (s === 'I') ligne(court ? [ornee] : [base, rg ? base : fin]);
+      else if (s === 'I2') ligne(Array.from({ length: ni }, (_, i) => (i === ni - 1 ? fin : ornee)));
+      else if (s === 'I3') ligne(Array.from({ length: ni }, (_, i) => (ni > 1 && i < ni / 2 ? rien : i === ni - 1 ? fin : ornee)));
+      else if (s === 'F') ligne([rg ? debutDe(base) : J.relances[0]]);
+      else if (s === 'F2') ligne([rg ? debutDe(base) : J.relances[1]]);
+      else if (s === 'F3') ligne([rg ? coupD : J.relances[2]]);
+      else if (s === 'F4') ligne([rg ? coupD : seul.slice(0, demie) + J.relances[3].slice(demie)]);
+      else if (s === 'E') ligne([rg ? base : J.relances[0], coupD]);
+      else if (s === 'E2') ligne([ornee, rg ? base : J.relances[0], coupD]);
+      else if (s === 'E3') ligne([ornee, rg ? base : J.relances[1], rg && k === 'cl' ? rien : seul, coupD]);
+    });
+    return L;
+  }
+  const relance = (sec: Sec, part: number, f: string, k: string): string => {
     // part : longueur du roulement, en pas ; avant lui, le rythme continue
     const d = Math.max(0, m.n - part);
     return [
-      `${kit} ${orne(dernier, 1).slice(0, d) + f.slice(-part)}`,
-      ...(temps === 'rq' ? [`rq ${riq(dernier, m, true)}`] : []),
-      ...(O.batterie ? [`kt1 ${k}`] : []),
+      ...perc(sec, [
+        `${kit} ${orne(dernier, 1).slice(0, d) + f.slice(-part)}`,
+        ...(temps === 'rq' ? [`rq ${riq(dernier, m, true)}`] : []),
+        ...(O.batterie ? [`kt1 ${k}`] : []),
+      ]),
       `bs ${monte(d)}`,
       ...(O.ch && d > 0
         ? [
@@ -625,13 +673,15 @@ export function orchestre(r: Recette): Style {
     // intro 1 : les percussions seules, qui appellent la première mesure
     I: [
       ...perc('I', [`${kit} ${court ? orne(b[0], 2) : joint([orne(bar(0), 1), orne(bar(1), 2).slice(0, debut) + roulement(reste, m, kit)])}`, ...(bas ? [`${bas} ${court ? grave(b[0]) : joint([grave(bar(0)), coup])}`] : [])]),
-      `bs ${court || r.main?.I !== undefined ? `r:${m.n}` : joint([`r:${m.n}`, monte(debut).replace(/^1:/, 'r:')])}`,
+      `bs ${court || r.main?.I !== undefined || r.jeu ? `r:${m.n}` : joint([`r:${m.n}`, monte(debut).replace(/^1:/, 'r:')])}`,
     ].join('\n'),
     // intro 2 : l'orchestre expose une phrase
     I2: [
-      `${kit} ${fois((i) => orne(bar(i), i === ni - 1 ? 3 : 1), ni)}`,
-      ...(temps ? [`${temps} ${fois((i) => tempsDe(temps, bar(i), m, i === ni - 1), ni)}`] : []),
-      ...kitDe(1, bar, ni),
+      ...perc('I2', [
+        `${kit} ${fois((i) => orne(bar(i), i === ni - 1 ? 3 : 1), ni)}`,
+        ...(temps ? [`${temps} ${fois((i) => tempsDe(temps, bar(i), m, i === ni - 1), ni)}`] : []),
+        ...kitDe(1, bar, ni),
+      ]),
       ...(O.bs ? [`bs ${fois((i) => ligneBasse(O.bs!, bar(i), m, 1, i, ni), ni)}`] : []),
       ...(O.ch ? [`ch ${fois((i) => ligneAccords(O.ch!, bar(i), m, 1, i, ni, vite), ni)}`] : []),
       `${voixAir} ${fois((i) => chante(seg(i, ni), bar(i), m, art), ni)}`,
@@ -639,15 +689,17 @@ export function orchestre(r: Recette): Style {
     ].join('\n'),
     // intro 3 : un instrument seul, puis tout le monde
     I3: [
-      `${kit} ${fois((i) => (i < ni / 2 && ni > 1 ? '.'.repeat(m.n) : i === ni - 1 ? orne(bar(i), 1).slice(0, debut) + roulement(reste, m, kit) : orne(bar(i), 1)), ni)}`,
-      `${temps || 'cl'} ${fois((i) => tempsDe(temps || 'cl', bar(i), m, i >= ni / 2), ni)}`,
+      ...perc('I3', [
+        `${kit} ${fois((i) => (i < ni / 2 && ni > 1 ? '.'.repeat(m.n) : i === ni - 1 ? orne(bar(i), 1).slice(0, debut) + roulement(reste, m, kit) : orne(bar(i), 1)), ni)}`,
+        `${temps || 'cl'} ${fois((i) => tempsDe(temps || 'cl', bar(i), m, i >= ni / 2), ni)}`,
+      ]),
       ...(O.bs ? [`bs ${fois((i) => (i < ni / 2 && ni > 1 ? pose([{ at: 0, d: '1', max: m.spb }], m.n, m.spb) : ligneBasse(O.bs!, bar(i), m, 2, i, ni)), ni)}`] : []),
       `${O.ou ? 'ou' : 'ld'} ${fois((i) => chante(CHANTS[O.air][(tour + 1) % CHANTS[O.air].length][ni === 1 ? 3 : ni === 2 ? (i ? 3 : 0) : i % 4].split(' '), bar(i), m, '^'), ni)}`,
-      ...(ni > 1 ? [`${voixAir} ${fois((i) => (i < ni / 2 ? `r:${m.n}` : chante(CHANTS[O.air][(tour + 1) % CHANTS[O.air].length][i % 4 === 3 || i === ni - 1 ? 3 : 2].split(' '), bar(i), m, art)), ni)}`] : []),
+      ...(ni > 1 && (O.ou || O.st) ? [`${voixAir} ${fois((i) => (i < ni / 2 ? `r:${m.n}` : chante(CHANTS[O.air][(tour + 1) % CHANTS[O.air].length][i % 4 === 3 || i === ni - 1 ? 3 : 2].split(' '), bar(i), m, art)), ni)}`] : []),
     ].join('\n'),
     A: [
       ...perc('A', [tk(0, 1), ...seulsA.map(([k, l]) => `${k} ${l}`), ...(temps && (O.ch || O.batterie) ? [`${temps} ${fois((i) => tempsDe(temps, bar(i), m, i === N - 1))}`] : [])]),
-      ...(r.main ? [] : kitDe(0, bar)),
+      ...(r.main || r.jeu ? [] : kitDe(0, bar)),
       ...mel(0, { ou: true, pn: !O.ou }),
     ].join('\n'),
     B: [
@@ -657,7 +709,7 @@ export function orchestre(r: Recette): Style {
         ...(temps ? [`${temps} ${fois((i) => tempsDe(temps, bar(i), m, i === N - 1))}`] : []),
         ...(bas ? [`${bas} ${fois((i) => grave(bar(i)))}`] : []),
       ]),
-      ...(r.main ? [] : kitDe(1, bar)),
+      ...(r.main || r.jeu ? [] : kitDe(1, bar)),
       ...mel(1, { ou: true, ch: true }),
     ].join('\n'),
     C: [
@@ -668,7 +720,7 @@ export function orchestre(r: Recette): Style {
         ...(temps ? [`${temps} ${fois((i) => tempsDe(temps, bar(i), m, true, true))}`] : []),
         ...(bas ? [`${bas} ${fois((i) => grave(bar(i)))}`] : []),
       ]),
-      ...(r.main ? [] : kitDe(2, bar)),
+      ...(r.main || r.jeu ? [] : kitDe(2, bar)),
       ...mel(2, { ou: true, ch: true, pn: true }, true),
       `${voixAir} ${fois((i) => reponse(air, m, i, unSur2, N))}`,
     ].join('\n'),
@@ -683,18 +735,20 @@ export function orchestre(r: Recette): Style {
           ? [`${O.metal} ${fois((i) => [...bar(i)].map((c, p) => (c === 'D' ? 'O' : /[TS]/.test(c) ? 'X' : p % m.spb === 0 ? 'o' : '.')).join(''))}`]
           : []),
       ]),
-      ...(r.main ? [] : kitDe(3, bar)),
+      ...(r.main || r.jeu ? [] : kitDe(3, bar)),
       ...mel(3, { ou: true, ch: true, pn: true }),
-      `${voixAir} ${fois((i) => reponse(O.st && O.ld ? air2 : air, m, i, O.st && O.ld ? (k) => k % 2 === 1 && !unSur4(k) : unSur2, N))}`,
+      `${voixAir} ${fois((i) => reponse(O.fixe || (O.st && O.ld) ? air2 : air, m, i, O.st && O.ld ? (k) => k % 2 === 1 && !unSur4(k) : unSur2, N))}`,
       ...(O.st && O.ld ? [`ld ${fois((i) => reponse(air, m, i, unSur4, N, '^'))}`] : []),
     ].join('\n'),
-    F: r.main?.F !== undefined ? [...r.main.F.split('\n'), `bs ${monte(debut)}`].join('\n') : relance(Math.max(m.croche * 2, m.spb), roulement(m.n, m, kit), fills(m.spb)),
-    F2: relance(demi, roulement(m.n, m, kit), fills(demi)),
-    F3: relance(m.n, [...roulement(m.n, m, kit)].map((c, i) => (i % m.spb === 0 && i < debut ? 'D' : c)).join(''), fills(m.n)),
+    F: r.main?.F !== undefined ? [...r.main.F.split('\n'), `bs ${monte(debut)}`].join('\n') : relance('F', Math.max(m.croche * 2, m.spb), roulement(m.n, m, kit), fills(m.spb)),
+    F2: relance('F2', demi, roulement(m.n, m, kit), fills(demi)),
+    F3: relance('F3', m.n, [...roulement(m.n, m, kit)].map((c, i) => (i % m.spb === 0 && i < debut ? 'D' : c)).join(''), fills(m.n)),
     F4: [
       // la quatrième relance arrête l'orchestre sur deux accords, puis la percussion répond seule
-      `${kit} ${seul.slice(0, demi) + roulement(m.n, m, kit).slice(-(m.n - demi || 0) || m.n).slice(0, m.n - demi)}`,
-      ...(bas ? [`${bas} ${seul.slice(0, demi).replace(/[TSK]/g, 'T') + '.'.repeat(m.n - demi)}`] : []),
+      ...perc('F4', [
+        `${kit} ${seul.slice(0, demi) + roulement(m.n, m, kit).slice(-(m.n - demi || 0) || m.n).slice(0, m.n - demi)}`,
+        ...(bas ? [`${bas} ${seul.slice(0, demi).replace(/[TSK]/g, 'T') + '.'.repeat(m.n - demi)}`] : []),
+      ]),
       `bs ${pose(
         coups.filter((p) => p < demi).map((at) => ({ at, d: '1', max: m.croche })),
         m.n,
@@ -719,19 +773,23 @@ export function orchestre(r: Recette): Style {
     ].join('\n'),
     // fin 1 : une mesure et le dernier coup
     E: [
-      `${kit} ${joint([orne(b[0], 1).slice(0, debut) + roulement(reste, m, kit), coup])}`,
-      ...(bas ? [`${bas} ${joint([grave(b[0]), coup])}`] : []),
-      ...kitFin(joint([fills(reste), 'Z' + '.'.repeat(m.n - 1)])),
+      ...perc('E', [
+        `${kit} ${joint([orne(b[0], 1).slice(0, debut) + roulement(reste, m, kit), coup])}`,
+        ...(bas ? [`${bas} ${joint([grave(b[0]), coup])}`] : []),
+        ...kitFin(joint([fills(reste), 'Z' + '.'.repeat(m.n - 1)])),
+      ]),
       `bs ${joint([monte(debut), `1:${m.spb} r:${m.n - m.spb}`])}`,
       ...(O.ou ? [`ou ${joint([ligneRiff(O.ou, b[0], m, 1, 0, tour, vite), `1,!:${m.spb} r:${m.n - m.spb}`])}`] : []),
       ...(O.ch ? [`ch ${joint([ligneAccords(O.ch, b[0], m, 1, 0, 2, vite), `${O.ch === 'gratte' ? 'C!/' : O.ch === 'qanun' ? "(1 5 1')" : 'C3!.'}:${m.spb} r:${m.n - m.spb}`])}`] : []),
     ].join('\n'),
     // fin 2 : la phrase se conclut
     E2: [
-      `${kit} ${joint([orne(b[0], 1), orne(bar(1), 2).slice(0, debut) + roulement(reste, m, kit), coup])}`,
-      ...(temps === 'rq' ? [`rq ${joint([riq(b[0], m, true), riq(bar(1), m, true), 'J' + '.'.repeat(m.n - 1)])}`] : []),
-      ...(bas ? [`${bas} ${joint([grave(b[0]), grave(bar(1)), coup])}`] : []),
-      ...kitFin(joint([seul.replace(/[TSK]/g, 'S').replace(/D/g, 'K'), fills(reste), 'Z' + '.'.repeat(m.n - 1)])),
+      ...perc('E2', [
+        `${kit} ${joint([orne(b[0], 1), orne(bar(1), 2).slice(0, debut) + roulement(reste, m, kit), coup])}`,
+        ...(temps === 'rq' ? [`rq ${joint([riq(b[0], m, true), riq(bar(1), m, true), 'J' + '.'.repeat(m.n - 1)])}`] : []),
+        ...(bas ? [`${bas} ${joint([grave(b[0]), grave(bar(1)), coup])}`] : []),
+        ...kitFin(joint([seul.replace(/[TSK]/g, 'S').replace(/D/g, 'K'), fills(reste), 'Z' + '.'.repeat(m.n - 1)])),
+      ]),
       `bs ${joint([ligneBasse(O.bs ?? 'sourde', b[0], m, 1, 0, 2), monte(debut), `1:${m.spb} r:${m.n - m.spb}`])}`,
       `${voixAir} ${joint([chante(chant[2], b[0], m, art), chante(chant[3], bar(1), m, art), `1:${m.spb} r:${m.n - m.spb}`])}`,
       ...(O.ou ? [`ou ${joint([chante(chant[2], b[0], m), chante(chant[3], bar(1), m), `1,!:${m.spb} r:${m.n - m.spb}`])}`] : []),
@@ -739,10 +797,12 @@ export function orchestre(r: Recette): Style {
     ].join('\n'),
     // fin 3 : quatre mesures, appel et réponse, trois coups pour finir
     E3: [
-      `${kit} ${joint([orne(b[0], 1), orne(bar(1), 2), seul, court ? coup : coup])}`,
-      ...(temps === 'rq' ? [`rq ${joint([riq(b[0], m, true), riq(bar(1), m, true), '.'.repeat(m.n), 'J' + '.'.repeat(m.n - 1)])}`] : []),
-      ...(bas ? [`${bas} ${joint([grave(b[0]), grave(bar(1)), seul.replace(/[TSK]/g, 'T'), coup])}`] : []),
-      ...kitFin(joint([seul.replace(/[TSK]/g, 'S').replace(/D/g, 'K'), fills(reste), seul.replace(/[TSK]/g, 'S').replace(/D/g, 'K'), 'Z' + '.'.repeat(m.n - 1)])),
+      ...perc('E3', [
+        `${kit} ${joint([orne(b[0], 1), orne(bar(1), 2), seul, coup])}`,
+        ...(temps === 'rq' ? [`rq ${joint([riq(b[0], m, true), riq(bar(1), m, true), '.'.repeat(m.n), 'J' + '.'.repeat(m.n - 1)])}`] : []),
+        ...(bas ? [`${bas} ${joint([grave(b[0]), grave(bar(1)), seul.replace(/[TSK]/g, 'T'), coup])}`] : []),
+        ...kitFin(joint([seul.replace(/[TSK]/g, 'S').replace(/D/g, 'K'), fills(reste), seul.replace(/[TSK]/g, 'S').replace(/D/g, 'K'), 'Z' + '.'.repeat(m.n - 1)])),
+      ]),
       `bs ${joint([ligneBasse(O.bs ?? 'sourde', b[0], m, 1, 0, 2), monte(debut), fige('1'), `1:${m.spb} r:${m.n - m.spb}`])}`,
       `${voixAir} ${joint([chante(chant[0], b[0], m, art), chante(chant[2], bar(1), m, art), fige('5.'), `1:${m.spb} r:${m.n - m.spb}`])}`,
       ...(O.ou ? [`ou ${joint([ligneRiff(O.ou, b[0], m, 1, 0, tour, vite), chante(chant[3], bar(1), m), fige('1'), `1,!:${m.spb} r:${m.n - m.spb}`])}`] : []),
@@ -800,12 +860,16 @@ export function phrasesDe(st: Style, cle: string): Partial<Record<Sec, string>> 
     un = (i: number) => N === 1 || i % 2 === 1;
   return { C: `${v} ${joint(Array.from({ length: N }, (_, i) => reponse(A[n % A.length], m, i, un, N)))}` };
 }
+/** Variantes écrites entièrement à la main, par identifiant complet. */
+export const variantesEcrites = new Map<string, Style>();
 /** Une variante du rythme : autres frappes, même orchestre. */
 export function varier(st: Style, v: Variante): Style {
+  const faite = variantesEcrites.get(`${st.id}~${v.id}`);
+  if (faite) return { ...st, sec: faite.sec, id: faite.id, bpm: faite.bpm, fr: `${st.fr} : ${v.fr}`, ar: v.ar ?? st.ar, base: faite.base, vars: st.vars };
   const r = recettes.get(st.id),
     n = metrique(st).n;
   if (!r) throw new Error(`${st.id} : variante sans recette`);
   if (net(v.f).length % n) throw new Error(`${st.id}~${v.id} : ${net(v.f).length} pas pour des mesures de ${n}`);
-  const x = orchestre({ ...r, id: `${st.id}~${v.id}`, f: v.f, plus: v.plus ?? r.plus, main: undefined });
+  const x = orchestre({ ...r, id: `${st.id}~${v.id}`, f: v.f, plus: v.plus ?? r.plus, main: undefined, jeu: v.jeu });
   return { ...st, sec: x.sec, id: x.id, fr: `${st.fr} : ${v.fr}`, ar: v.ar ?? st.ar, base: x.base, vars: st.vars };
 }

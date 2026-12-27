@@ -64,7 +64,7 @@ export function etat(): { t: string; k?: string } | null {
   if (H.power.value !== 'on') return { t: 'Touchez le clavier ou Lecture', k: 'go' };
   return null;
 }
-/** Les frappes d'un rythme, en ligne : ronds pour les doums, losanges pour les taks. Un trait suit la lecture. */
+/** Les frappes d'un rythme, en ligne : ronds pour les doums, losanges pour les taks, losanges cerclés pour les frappes claquées. Un trait suit la lecture. */
 export function Frappes({ s, vif }: { s: Style; vif?: boolean }) {
   const ref = useRef<HTMLElement>(null),
     B = (s.base ?? deLaMain(s)).split('|').map((x) => x.replace(/\s/g, '')),
@@ -96,7 +96,7 @@ export function Frappes({ s, vif }: { s: Style; vif?: boolean }) {
       {[...f].map((c, i) => (
         <i
           key={i}
-          class={cx(i % spb === 0 && 't', i > 0 && i % s.steps === 0 && 'm', c === 'D' ? 'd' : /[TS]/.test(c) ? 'k' : /[Kdtks=~]/.test(c) ? 'l' : '')}
+          class={cx(i % spb === 0 && 't', i > 0 && i % s.steps === 0 && 'm', c === 'D' ? 'd' : c === 'S' ? 'k s' : c === 'T' ? 'k' : /[Kdtks=~]/.test(c) ? 'l' : '')}
         />
       ))}
       {vif && <em ref={ref as any} />}
