@@ -30,7 +30,7 @@ jobs:
           mkdir -p build/avant && git archive "$V" | tar -x -C build/avant && ln -s "$PWD/web/node_modules" build/avant/web/node_modules && node build/avant/tools/construire-web.mjs
       - run: sudo xcode-select -s "$(ls -d /Applications/Xcode_[0-9]*.app | grep -vi beta | sort -V | tail -1)" && xcodebuild -version
       - name: Essai
-        env: { IMAGES: "1", SEULS: "${{ inputs.seuls || (github.event_name == 'workflow_run' && 'testAdresse' || 'testCadre testOnglet') }}", ADRESSE: "https://mobennaceur.github.io/MyOrgue/" }
+        env: { IMAGES: "1", SEULS: "${{ inputs.seuls || (github.event_name == 'workflow_run' && 'testAdresse' || 'testCadre testAdresse') }}", ADRESSE: "https://mobennaceur.github.io/MyOrgue/" }
         run: tests/iphone/safari.sh build web/dist $([ -d build/avant/web/dist ] && echo build/avant/web/dist)
       - uses: actions/upload-artifact@v7
         if: always()

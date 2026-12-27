@@ -56,6 +56,7 @@ function loud(): void {
 /** Ce qui protège du bouton Silence, pour le contrôle du son des réglages. */
 export const shield = (): 'réglage' | 'boucle' | 'aucune' =>
   nav.audioSession?.type === 'playback' ? 'réglage' : hush && !hush.paused ? 'boucle' : 'aucune';
+let patience = 12000; // attente du moteur, allongée à chaque refus : un appareil lent finit par répondre
 const nap = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
 export class WebLink implements Link {
   kind = 'web' as const;
@@ -95,7 +96,10 @@ export class WebLink implements Link {
       processorOptions: { wasm: bytes.slice(0) },
     }));
     await new Promise<void>((ok, no) => {
-      const t = setTimeout(() => no(new Error('Le moteur audio ne répond pas.')), 12000);
+      const t = setTimeout(() => {
+        patience = Math.min(40000, patience * 1.6);
+        no(new Error('Le moteur audio ne répond pas. Touchez encore une fois.'));
+      }, patience);
       node.onprocessorerror = () => {
         clearTimeout(t);
         no(new Error('Le moteur audio n’a pas démarré.'));
