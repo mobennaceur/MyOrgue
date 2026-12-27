@@ -201,7 +201,7 @@ export function Tempo() {
       />
       <input
         type="range"
-        aria-label="Tempo"
+        aria-label="Curseur du tempo"
         min={Math.min(lo, p.bpm)}
         max={Math.max(hi, p.bpm)}
         step={1}
@@ -232,7 +232,7 @@ export function Lecture({ mini }: { mini?: boolean }) {
 function Transport() {
   const r = recording.value;
   return (
-    <div class="transport" role="group" aria-label="Lecture">
+    <div class="transport" role="group" aria-label="Commandes de lecture">
       <Lecture />
       <Pad cls="rec-pad" tone="grenat" on={r} tap={() => (r ? void stopRec() : startRec())} label={r ? 'Arrêter l’enregistrement' : 'Enregistrer'}>
         <i class="dot" />
@@ -349,7 +349,7 @@ export function Barre() {
     on = H.playing.value,
     e = etat();
   return (
-    <div class="barre" role="group" aria-label="Lecture">
+    <div class="barre" role="group" aria-label="Commandes de lecture">
       <Lecture mini />
       <button
         type="button"

@@ -29,6 +29,6 @@ for t in json.load(open(m)) if os.path.exists(m) else []:
 PY
 rm -rf "$OUT/x" "$OUT/essai.xcresult"
 python3 "$HERE/bilan.py" "$OUT/journal.log" "$OUT/rapport.jsonl" "$OUT/categories.log" || rc=1
-# Sur demande, les images passent aussi dans le journal, pour être relues sans télécharger l'archive.
-if [ -n "$IMAGES" ]; then for f in "$OUT"/*.png; do sips -Z 760 -s format jpeg -s formatOptions 55 "$f" --out /tmp/i.jpg > /dev/null 2>&1 && { echo "IMAGE $(basename "$f")"; base64 -b 4000 -i /tmp/i.jpg; echo "FIN IMAGE"; }; done; fi
+# Sur demande ou après un échec, les images passent aussi dans le journal, pour être relues sans télécharger l'archive.
+if [ -n "$IMAGES" ] || [ "$rc" != 0 ]; then for f in "$OUT"/*.png; do sips -Z 760 -s format jpeg -s formatOptions 55 "$f" --out /tmp/i.jpg > /dev/null 2>&1 && { echo "IMAGE $(basename "$f")"; base64 -b 4000 -i /tmp/i.jpg; echo "FIN IMAGE"; }; done; fi
 exit $rc
