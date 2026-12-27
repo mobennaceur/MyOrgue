@@ -343,7 +343,7 @@ function ligneRiff(regle: Riff, bar: string, m: Mesure, niv: number, i: number, 
       if (c === 'D') L.push({ at, d: '1,!' });
       else if (!niv && frappes(bar, /D/).length) continue;
       else if (forte(c)) L.push({ at, d: niv >= 3 ? '(1 5)' : niv === 2 && L.length % 3 === 2 ? '5' : '1' });
-      else if (niv >= 1 && !vite) L.push({ at, d: niv === 2 ? ((at / m.croche) % 2 ? '7,?' : '1?') : niv > 2 && (at / m.croche) % 4 === 3 ? '7,?' : '5,?' });
+      else if (niv >= 1 && !vite) L.push({ at, d: niv === 2 ? ((at / m.croche) % 2 ? '1?' : '5?') : niv > 2 && (at / m.croche) % 4 === 3 ? '7,?' : '5,?' });
     }
     return pose(L, m.n, m.croche);
   }
@@ -353,7 +353,7 @@ function ligneRiff(regle: Riff, bar: string, m: Mesure, niv: number, i: number, 
       // variation A : les doums et la dernière frappe claire, rien d'autre
       if (!niv && c !== 'D' && at !== Math.max(...S)) continue;
       if (forte(c)) L.push({ at, d: c === 'D' ? (niv >= 3 ? '(1, 5,)!' : '1,!') : niv >= 3 ? '(1 5)' : niv === 2 && L.length % 2 ? '5' : '1' });
-      else if (niv >= 2) L.push({ at, d: niv >= 3 && (at / m.croche) % 2 ? '5,?' : niv === 2 && (at / m.croche) % 2 ? '7,?' : '1,?' });
+      else if (niv >= 2) L.push({ at, d: niv >= 3 && (at / m.croche) % 2 ? '5,?' : niv === 2 && (at / m.croche) % 2 ? '1?' : '1,?' });
     }
     if (niv >= 1 && i % 2) {
       const f = m.n - Math.min(m.n / 2, 3 * m.croche);
