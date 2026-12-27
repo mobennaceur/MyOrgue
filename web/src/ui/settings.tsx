@@ -15,7 +15,7 @@ import { restore } from '../state/panel.ts';
 import { scales } from './maqam.tsx';
 import { Btn, Icon, Seg, Slider, Switch } from './bits.tsx';
 import { installing } from './install.tsx';
-export const VERSION = '2.0.0';
+export const VERSION = '3.0.0';
 const saving = signal(false);
 /** Range toutes les banques de sons dans l'appareil pour jouer sans connexion. */
 async function offline() {

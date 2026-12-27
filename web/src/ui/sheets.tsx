@@ -8,7 +8,7 @@ import { PART_NAMES, SoundEditor, VoicePicker } from './voices.tsx';
 import { TrackEditor } from './mixer.tsx';
 import { StyleEditor } from './editor.tsx';
 import { PieceEditor } from './pieces.tsx';
-import { Arrangeur, ChoixMaqam, ChoixRythme } from './jouer.tsx';
+import { Arrangeur, ChoixMaqam, ChoixRythme, Volumes } from './jouer.tsx';
 import { FicheSheet } from './repertoire.tsx';
 const pct = (v: number) => Math.round(v * 100) + ' %',
   db = (v: number) => (v > 0 ? '+' : '') + v.toFixed(1).replace('.', ',') + ' dB';
@@ -206,6 +206,7 @@ export function Sheets() {
         rythme: 'Choisir un rythme',
         maqam: 'Choisir un maqâm',
         arrangeur: 'Arrangeur',
+        volumes: 'Volumes',
         fiche: 'Répertoire',
       }[kind] ?? '';
   return (
@@ -243,6 +244,8 @@ export function Sheets() {
           <ChoixMaqam />
         ) : kind === 'arrangeur' ? (
           <Arrangeur />
+        ) : kind === 'volumes' ? (
+          <Volumes />
         ) : kind === 'fiche' ? (
           <FicheSheet id={arg} key={arg} />
         ) : null}

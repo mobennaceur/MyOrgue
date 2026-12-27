@@ -150,38 +150,55 @@ const rank = (e: MidiEvent) =>
   e.st === 0xff ? 0 : e.st === 0xc0 || e.st === 0xb0 ? 1 : e.st === 0x80 || (e.st === 0x90 && !e.b) ? 2 : e.st === 0xe0 ? 3 : 4;
 /** Sons General MIDI joués par les voix de MyOrgue. */
 const GM: [number, string, number][] = [
-  [2, 'piano', O.OP_PIANO],
+  [3, 'piano', O.OP_PIANO],
   [4, 'droit', O.OP_PIANO],
   [6, 'rhodes', O.OP_PIANO],
-  [8, 'qanun', O.OP_CHORDS],
-  [16, 'pad_cristal', O.OP_CHORDS],
+  [8, 'cordes_pincees', O.OP_CHORDS],
+  [14, 'vibraphone', O.OP_CHORDS],
+  [16, 'qanun', O.OP_CHORDS],
   [19, 'org_rotary', O.OP_CHORDS],
   [21, 'org_tarab', O.OP_CHORDS],
-  [24, 'accordeon', O.OP_LEAD],
-  [32, 'guitare', O.OP_CHORDS],
+  [22, 'accordeon', O.OP_LEAD],
+  [23, 'harmonica', O.OP_LEAD],
+  [24, 'accordeon_sec', O.OP_LEAD],
+  [25, 'guitare', O.OP_CHORDS],
+  [26, 'guitare_folk', O.OP_CHORDS],
+  [28, 'guitare_claire', O.OP_CHORDS],
+  [29, 'guitare_etouffee', O.OP_CHORDS],
+  [32, 'guitare_saturee', O.OP_CHORDS],
   [33, 'contrebasse', O.OP_BASS],
+  [34, 'basse', O.OP_BASS],
+  [35, 'basse_mediator', O.OP_BASS],
+  [36, 'basse_ronde', O.OP_BASS],
   [38, 'basse', O.OP_BASS],
   [40, 'basse_syn', O.OP_BASS],
-  [41, 'violon', O.OP_LEAD],
+  [42, 'violon', O.OP_LEAD],
   [43, 'cordes', O.OP_STRINGS],
   [44, 'contrebasse', O.OP_BASS],
-  [46, 'cordes', O.OP_STRINGS],
+  [45, 'cordes', O.OP_STRINGS],
+  [46, 'cordes_pincees', O.OP_STRINGS],
   [47, 'qanun', O.OP_CHORDS],
-  [48, 'cordes', O.OP_STRINGS],
-  [49, 'firqa', O.OP_STRINGS],
+  [48, 'cordes_courtes', O.OP_STRINGS],
+  [50, 'firqa', O.OP_STRINGS],
   [52, 'cordes', O.OP_STRINGS],
   [55, 'choeur', O.OP_PADS],
+  [56, 'cordes_courtes', O.OP_STRINGS],
+  [57, 'trompette', O.OP_LEAD],
+  [59, 'trombone', O.OP_LEAD],
+  [60, 'trompette', O.OP_LEAD],
+  [62, 'cuivres', O.OP_STRINGS],
   [64, 'syn_brass', O.OP_STRINGS],
-  [68, 'accordeon', O.OP_LEAD],
-  [70, 'mizmar', O.OP_LEAD],
-  [72, 'kamanja', O.OP_LEAD],
+  [66, 'saxophone', O.OP_LEAD],
+  [68, 'saxo_tenor', O.OP_LEAD],
+  [70, 'clarinette', O.OP_LEAD],
+  [72, 'clarinette', O.OP_LEAD],
   [75, 'flute', O.OP_LEAD],
-  [77, 'nay', O.OP_LEAD],
-  [80, 'ney', O.OP_LEAD],
+  [80, 'nay', O.OP_LEAD],
   [88, 'syn_lead', O.OP_LEAD],
   [96, 'pad_chaud', O.OP_PADS],
   [104, 'pad_cristal', O.OP_PADS],
   [105, 'saz', O.OP_OUD],
+  [106, 'banjo', O.OP_OUD],
   [107, 'buzuq', O.OP_OUD],
   [109, 'qanun', O.OP_CHORDS],
   [110, 'mezoued', O.OP_LEAD],
@@ -214,8 +231,31 @@ const TO_GM: Record<string, number> = {
   droit: 1,
   rhodes: 4,
   guitare: 24,
+  guitare_folk: 25,
+  guitare_claire: 27,
+  guitare_etouffee: 28,
+  guitare_saturee: 30,
+  guitare_rock: 30,
   contrebasse: 32,
   basse: 33,
+  basse_mediator: 34,
+  basse_ronde: 35,
+  guembri: 43,
+  vibraphone: 11,
+  banjo: 105,
+  harmonica: 22,
+  mandole: 25,
+  ghaita: 111,
+  cordes_courtes: 48,
+  cordes_pincees: 45,
+  accordeon_sec: 23,
+  trompette: 56,
+  trombone: 57,
+  saxophone: 65,
+  saxo_tenor: 66,
+  clarinette: 71,
+  cuivres: 61,
+  cuivres_courts: 61,
   basse_syn: 38,
   syn_brass: 62,
   syn_lead: 81,
@@ -235,27 +275,34 @@ export interface SongTrack {
   drums: boolean;
   name: string;
   notes: number;
+  /** Canal d'origine, quand la piste en a été séparée. */
+  de?: number;
 }
-export const songTracks = (m: MidiSong): SongTrack[] =>
-  m.channels.map((c) => {
-    const drums = c.ch === 9;
-    return {
-      ch: c.ch,
-      drums,
-      name: c.name || (drums ? 'Percussions' : 'Canal ' + (c.ch + 1)),
-      notes: c.notes,
-      mute: false,
-      ...(drums ? { voice: 'percussions', track: O.OP_DRUMS } : fromGm(c.program)),
-    };
+/** Dans un fichier General MIDI, congas, bongos et autres petites percussions partagent le canal de la batterie : elles ont ici leur propre piste. */
+const petite = (key: number) => key >= 60;
+export const songTracks = (m: MidiSong): SongTrack[] => {
+  const pris = new Set(m.channels.map((c) => c.ch)),
+    libre = Array.from({ length: 16 }, (_, i) => i).find((c) => c !== 9 && !pris.has(c)),
+    base = { mute: false };
+  return m.channels.flatMap((c): SongTrack[] => {
+    if (c.ch !== 9) return [{ ...base, ch: c.ch, drums: false, name: c.name || 'Canal ' + (c.ch + 1), notes: c.notes, ...fromGm(c.program) }];
+    const n = m.events.filter((e) => e.st === 0x90 && e.b && e.ch === 9 && petite(e.a)).length,
+      kit: SongTrack = { ...base, ch: 9, drums: true, name: c.name || 'Batterie', notes: c.notes - (libre === undefined ? 0 : n), voice: 'kit_studio', track: O.OP_DRUMS };
+    if (!n || libre === undefined) return [kit];
+    return [kit, { ...base, ch: libre, de: 9, drums: true, name: 'Percussions', notes: n, voice: 'percussions', track: O.OP_PERC }];
   });
+};
 /** Forme binaire « OSG1 » lue par le moteur. Les changements de programme du fichier sont remplacés par les voix choisies. */
-export function packSong(events: MidiEvent[], ppq: number, tracks: { ch: number; voice: string }[]): ArrayBuffer {
-  const list: MidiEvent[] = [
+export function packSong(events: MidiEvent[], ppq: number, tracks: { ch: number; voice: string; de?: number }[]): ArrayBuffer {
+  const part = tracks.find((t) => t.de === 9)?.ch,
+    list: MidiEvent[] = [
       ...tracks.map((t) => {
         const n = voice(t.voice).n;
         return { tick: 0, st: 0xc0, a: n & 127, b: n >> 7, ch: t.ch };
       }),
-      ...events.filter((e) => e.st !== 0xc0),
+      ...events
+        .filter((e) => e.st !== 0xc0)
+        .map((e) => (part !== undefined && e.ch === 9 && (e.st === 0x90 || e.st === 0x80) && petite(e.a) ? { ...e, ch: part } : e)),
     ],
     b = new ArrayBuffer(12 + list.length * 8),
     v = new DataView(b);
@@ -417,8 +464,17 @@ const HIT: Record<number, number> = {
   105: 60,
   106: 70,
   107: 69,
+  109: 61,
+  110: 60,
+  40: 64,
+  41: 62,
+  42: 75,
+  43: 39,
+  44: 36,
+  45: 35,
 };
-export const gmHit = (k: number): number => HIT[k] ?? k;
+/** kit : la touche vient de la batterie, qui suit déjà la carte General MIDI, sauf son charleston entrouvert. */
+export const gmHit = (k: number, kit = false): number => (kit ? (k === 60 ? 46 : k) : (HIT[k] ?? k));
 /** Notes relevées par le moteur : {temps, tic, piste, touche, cents, vélocité}. */
 export function pairNotes(rec: Float32Array): {
   tracks: Map<number, OutTrack['notes']>;

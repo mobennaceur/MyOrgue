@@ -10,14 +10,18 @@ import { Btn, cx, Icon, Pad, Stepper } from './bits.tsx';
 import { Timeline } from './library.tsx';
 const NAMES: PartName[] = ['Introduction', 'Couplet', 'Refrain', 'Interlude', 'Transition', 'Taqsim', 'Final'],
   SECS: [Sec, string][] = [
-    ['I', 'Intro'],
+    ['I', 'Intro 1'],
+    ['I2', 'Intro 2'],
+    ['I3', 'Intro 3'],
     ['A', 'A'],
     ['B', 'B'],
     ['C', 'C'],
     ['D', 'D'],
     ['F', 'Relance'],
     ['K', 'Break'],
-    ['E', 'Fin'],
+    ['E', 'Fin 1'],
+    ['E2', 'Fin 2'],
+    ['E3', 'Fin 3'],
   ];
 export function duplicatePiece(p: Piece): Piece {
   const { fiche: _, ...q } = structuredClone(p),

@@ -28,7 +28,11 @@ export const SEC_FILL_C = 7;
 export const SEC_FILL_D = 8;
 export const SEC_BREAK = 9;
 export const SEC_ENDING = 10;
-export const SEC_COUNT = 11;
+export const SEC_INTRO2 = 11;
+export const SEC_INTRO3 = 12;
+export const SEC_ENDING2 = 13;
+export const SEC_ENDING3 = 14;
+export const SEC_COUNT = 15;
 
 export const CMD_START = 1;
 export const CMD_STOP = 2;
@@ -216,6 +220,8 @@ export const ST_BASS = 23;
 export const ST_COUNTING = 24;
 export const ST_SONG_BPM = 25;
 export const ST_PAUSED = 26;
+export const ST_ARMED = 27;
 export const ST_KEYS = 28;
 export const ST_CH = 34;
 export const ST_COUNT = 64;
+

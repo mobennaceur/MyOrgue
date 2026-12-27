@@ -22,6 +22,8 @@ export const playing = signal(false),
   liveSlot = signal(0),
   section = signal(1),
   next = signal(-1),
+  /** Intro choisie à l'arrêt : elle partira avec la lecture. */
+  armed = signal(-1),
   bar = signal(0),
   bars = signal(1),
   beat = signal(0),
@@ -75,6 +77,7 @@ const events: Events = {
       liveSlot.value = s[O.ST_STYLE];
       section.value = s[O.ST_SECTION];
       next.value = s[O.ST_NEXT];
+      armed.value = s[O.ST_ARMED];
       bar.value = s[O.ST_BAR];
       bars.value = s[O.ST_BARS];
       beat.value = Math.floor(s[O.ST_BEAT] + 0.001);
@@ -103,6 +106,8 @@ const events: Events = {
     have.add(n);
     const id = voiceByN(n)?.id;
     loading.value = loading.value.filter((x) => x !== id);
+    allege();
+    if (retenu && !enRoute().length) reprendre();
   },
   lost() {
     if (power.peek() === 'on') power.value = 'asleep';
@@ -111,6 +116,52 @@ const events: Events = {
     if (power.peek() === 'asleep') void start();
   },
 };
+/** Mémoire occupée par chaque banque ouverte, et dernier rythme qui s'en est servi : au-delà du plafond, la plus ancienne est rendue. */
+const poids = new Map<number, number>(),
+  usage = new Map<number, number>(),
+  PLAFOND = 150e6;
+let horloge = 0;
+const voulus = (): Set<number> => new Set(last ? [...voicesOf(last.p, last.s), ...pieces.flatMap((q) => voicesOf(last!.p, q.s))].map((id) => voice(id).n) : []);
+function allege(): void {
+  let total = [...poids.values()].reduce((a, b) => a + b, 0);
+  if (total <= PLAFOND || !link?.unload) return;
+  const garde = voulus();
+  for (const n of [...poids.keys()].sort((a, b) => (usage.get(a) ?? 0) - (usage.get(b) ?? 0))) {
+    if (total <= PLAFOND) return;
+    if (garde.has(n) || !have.has(n)) continue;
+    link.unload(n);
+    total -= poids.get(n)!;
+    poids.delete(n);
+    have.delete(n);
+    const id = voiceByN(n)?.id;
+    if (id) asked.delete(id);
+  }
+}
+/** Sons du rythme choisi qui ne sont pas encore arrivés. */
+const enRoute = (s?: Style): string[] =>
+  last
+    ? voicesOf(last.p, s ?? pieces[0]?.s ?? last.s).filter((id) => {
+        const v = voice(id);
+        return v.family !== 'perso' && asked.has(id) && !have.has(v.n);
+      })
+    : [];
+/* Un départ ou un changement de rythme attend ses sons quelques instants : sinon la première mesure partirait sans batterie. */
+let retenu: { cmds: number[][]; minuteur: number } | null = null;
+function retenir(cmds: number[][]): void {
+  if (retenu) clearTimeout(retenu.minuteur);
+  retenu = { cmds: [...(retenu?.cmds ?? []), ...cmds], minuteur: setTimeout(reprendre, 6000) as unknown as number };
+}
+function reprendre(): void {
+  const q = retenu;
+  if (!q) return;
+  clearTimeout(q.minuteur);
+  retenu = null;
+  force = true;
+  if (last) push(last.p, last.s);
+  force = false;
+  if (q.cmds.length) send(...q.cmds);
+}
+let force = false;
 function drop(): void {
   link?.close();
   link = null;
@@ -121,6 +172,9 @@ async function build(): Promise<void> {
   sent.clear();
   have.clear();
   asked.clear();
+  poids.clear();
+  if (retenu) clearTimeout(retenu.minuteur);
+  retenu = null;
   slots.fill('');
   slot = 0;
   styleKey = '';
@@ -236,7 +290,14 @@ let started = -1e9;
 /** Un départ vient d'être demandé : l'arrêt annoncé juste après concerne le morceau précédent. */
 export const recentStart = (): boolean => performance.now() - started < 400;
 export const send = (...c: number[][]): void => {
-  if (c.some((x) => x[0] === O.CMD_START)) started = performance.now();
+  if (c.some((x) => x[0] === O.CMD_STOP) && retenu) {
+    clearTimeout(retenu.minuteur);
+    retenu = null;
+  }
+  if (c.some((x) => x[0] === O.CMD_START)) {
+    started = performance.now();
+    if (!force && link && up && power.peek() === 'on' && !playing.peek() && enRoute().length) return retenir(c);
+  }
   const flat = c.flatMap((x) => [x[0], x[1] ?? 0, x[2] ?? 0, x[3] ?? 0, x[4] ?? 0]);
   if (link && power.peek() === 'on') return link.cmds(flat);
   early.push(...flat);
@@ -257,9 +318,11 @@ export function chart(b: Uint8Array): void {
 }
 export function need(ids: string[]): void {
   if (!link || !up) return;
+  horloge++;
   for (const id of ids) {
-    if (asked.has(id)) continue;
     const v = voice(id);
+    usage.set(v.n, horloge);
+    if (asked.has(id)) continue;
     if (v.id !== id) continue;
     asked.add(id);
     if (v.family === 'perso') continue;
@@ -270,7 +333,7 @@ export function need(ids: string[]): void {
     }
     loading.value = [...loading.value, id];
     const l = link;
-    l.pack(v.n, v.pack, v.p).catch((e) => {
+    l.pack(v.n, v.pack, v.p).then((octets) => link === l && octets && poids.set(v.n, octets)).catch((e) => {
       if (link !== l) return;
       asked.delete(id);
       loading.value = loading.value.filter((x) => x !== id);
@@ -294,6 +357,17 @@ export function push(p: Panel, s: Style): void {
     moved = key !== styleKey;
   let touched = false;
   need(voicesOf(p, s));
+  // le rythme joue : le suivant n'entre qu'avec tous ses instruments
+  if (moved && !force && playing.peek() && !pieces.length && enRoute(s).length) {
+    if (!retenu) retenir([]);
+    for (const [k, c] of now)
+      if (!styled(k) && !same(sent.get(k), c)) {
+        sent.set(k, c);
+        out.push(c);
+      }
+    if (out.length) link.cmds(out.flat());
+    return;
+  }
   if (moved) {
     const run = playing.peek(),
       to = run ? (slot + 1) % 4 : slot;

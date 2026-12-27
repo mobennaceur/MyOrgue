@@ -148,7 +148,7 @@ export function midiOf(rec: Float32Array, p: Panel, s: Style, title: string, mar
       name: NAMES[part] + (part > 1 ? ' : ' + voice(v).fr : ''),
       ch: CHAN[part],
       gm: part > 1 ? toGm(v) : undefined,
-      notes: part < 2 ? list.map((n) => ({ ...n, key: gmHit(n.key) })) : list.map((n) => ({ ...n, key: n.key + p.trans })),
+      notes: part < 2 ? list.map((n) => ({ ...n, key: gmHit(n.key, part === 0) })) : list.map((n) => ({ ...n, key: n.key + p.trans })),
     });
   }
   const table = centsTable(p);

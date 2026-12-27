@@ -29,7 +29,10 @@ export interface Link {
   /** La sortie se dit ouverte mais son horloge est arrêtée : il en faut une neuve. */
   stuck?: boolean;
   cmds(flat: number[]): void;
-  pack(prog: number, name: string, params: number[]): Promise<void>;
+  /** Charge une banque ; rend la place qu'elle prend en mémoire, en octets, quand elle est connue. */
+  pack(prog: number, name: string, params: number[]): Promise<number>;
+  /** Rend la mémoire d'une banque dont plus rien ne se sert. */
+  unload?(prog: number): void;
   synth(prog: number, params: number[]): void;
   style(slot: number, b: Uint8Array): void;
   setup(slot: number, flat: number[]): void;

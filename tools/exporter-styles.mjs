@@ -2,7 +2,7 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { STYLES } from '../web/src/music/styles/index.ts';
 import { compile, pack, toQuarter } from '../web/src/music/compile.ts';
-import { maqamCommands, styleCommands } from '../web/src/music/panel.ts';
+import { maqamCommands, pistesDe, styleCommands } from '../web/src/music/panel.ts';
 import { maqamById } from '../web/src/music/maqam.ts';
 import { VOICES } from '../web/src/music/voices.ts';
 import { chartOf, PIECES, pieceSeconds, pieceStyles } from '../web/src/music/pieces.ts';
@@ -41,6 +41,9 @@ writeFileSync(
         beat: s.beat,
         q: toQuarter(s, s.bpm[2]),
         bars: compile(s).bars,
+        bpm: s.bpm,
+        harm: s.harm ?? 'modal',
+        pistes: pistesDe(s),
         cmds: [...styleCommands(s), ...maqamCommands(m, m.home, 'egal')],
       };
     }),

@@ -64,8 +64,12 @@ export class AppLink implements Link {
     if (flat.length) post(['c', flat]);
   }
   async pack(prog: number, name: string, params: number[]) {
-    await ask('pack', prog, name, params);
+    const n = await ask<number>('pack', prog, name, params);
     this.on.loaded(prog);
+    return typeof n === 'number' && n > 1 ? n : 0;
+  }
+  unload(prog: number) {
+    post(['unload', prog]);
   }
   synth(prog: number, params: number[]) {
     post(['synth', prog, params]);

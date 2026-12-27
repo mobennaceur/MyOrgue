@@ -3,7 +3,7 @@ import { batch, computed, effect, signal } from '@preact/signals';
 import * as H from '../engine/host.ts';
 import * as O from '../engine/ops.ts';
 import { compile, type Style, type Track, TRACKS } from '../music/compile.ts';
-import { maqamById, type System } from '../music/maqam.ts';
+import { maqamById, type System, tune } from '../music/maqam.ts';
 import { chartOf, type Piece, PIECES, pieceStyles } from '../music/pieces.ts';
 import { corrige, type Correction, type Fiche, ficheById, pieceDe } from '../music/repertoire.ts';
 import { styleById, STYLES } from '../music/styles/index.ts';
@@ -69,8 +69,8 @@ export const prefs = signal<Prefs>({
   oudDb: 0,
   outils: false,
   accords: true,
-  ecoute: 'percussions',
-  v: 2,
+  ecoute: 'orchestre',
+  v: 3,
 });
 export const oud = signal<OudMode>({
   intensity: 2,
@@ -138,7 +138,7 @@ export async function boot(): Promise<void> {
       panel.value = q;
     }
     if (r) regs.value = [...r.map((x) => x && { ...x, panel: restore(x.panel) }), ...new Array(32).fill(null)].slice(0, 32);
-    if (pr) prefs.value = { ...prefs.value, ...pr, ...(pr.v ? {} : { region: 'tunisie', v: 2 }) };
+    if (pr) prefs.value = { ...prefs.value, ...pr, ...(pr.v ? {} : { region: 'tunisie' }), ...(pr.v >= 3 ? {} : { ecoute: 'orchestre' as const, v: 3 }) };
     if (co) corrections.value = co;
     if (od) oud.value = { ...oud.value, ...od, parts: { ...oud.value.parts, ...od.parts } };
     if (f) favs.value = f;
@@ -209,12 +209,15 @@ export function quitterMorceau(): void {
   const id = panel.peek().style.startsWith('m:') ? (findStyle(panel.peek().style).de ?? 'maqsum') : panel.peek().style;
   pickStyle(styleById(id).id === id && !id.startsWith('scene') ? id : 'maqsum');
 }
-/** Variation A à D, intro, relance, break ou fin. */
+/** Variation A à D, intro 1 à 3, relance, break ou fin 1 à 3. */
 export function go(sec: number): void {
   if (sec >= O.SEC_A && sec <= O.SEC_D && panel.peek().variation !== sec) panel.value = { ...panel.peek(), variation: sec };
+  const intro = INTROS.indexOf(sec);
+  if (intro >= 0 && !H.playing.peek() && H.armed.peek() !== sec) say(`Intro ${intro + 1} prête : touchez Lecture.`);
   H.send([O.CMD_SECTION, sec]);
-  if (sec === O.SEC_INTRO && !H.playing.peek() && H.next.peek() !== O.SEC_INTRO) say('Intro prête : touchez Lecture.');
 }
+export const INTROS = [O.SEC_INTRO, O.SEC_INTRO2, O.SEC_INTRO3],
+  FINS = [O.SEC_ENDING, O.SEC_ENDING2, O.SEC_ENDING3];
 export const syncStart = (): void => {
   const on = !H.sync.peek();
   H.send([O.CMD_SYNC, +on]);
@@ -237,6 +240,20 @@ export function tap(): void {
   taps = taps.slice(-6);
   if (taps.length > 2) tempo(60000 / ((taps[taps.length - 1] - taps[0]) / (taps.length - 1)));
 }
+/* Un piano et une guitare d'accords n'ont pas de quarts de ton : un rythme tonal passe en majeur, et le maqâm revient avec le prochain rythme oriental. */
+let maqamAvant: { maqam: string; tonic: number } | null = null;
+function accorde(p: Panel, s: Style): void {
+  if (s.harm === 'tonal') {
+    if (!tune(maqamById(p.maqam), p.tonic, p.sys).table.some((c) => Math.abs(c) > 20)) return;
+    maqamAvant = { maqam: p.maqam, tonic: p.tonic };
+    p.maqam = 'ajam';
+    p.tonic = 0;
+    p.custom = {};
+  } else if (maqamAvant) {
+    if (p.maqam === 'ajam') Object.assign(p, maqamAvant, { custom: {} });
+    maqamAvant = null;
+  }
+}
 export function pickStyle(id: string): void {
   if (!oudOn()) before = null;
   const s = findStyle(id);
@@ -245,6 +262,7 @@ export function pickStyle(id: string): void {
   H.send([O.CMD_CHART, 0]);
   edit((p) => {
     p.style = s.id;
+    accorde(p, s);
     if (!p.lock) p.bpm = s.bpm[2];
     if (!p.keepMix) for (const t of TRACKS) p.tracks[t] = { ...trackState(), mute: p.tracks[t].mute && oudOn(), solo: false };
   });
@@ -270,7 +288,8 @@ export function ecouter(id: string): void {
   if (acmpAvant === null) acmpAvant = panel.peek().acmp;
   pickStyle(id);
   edit((p) => {
-    p.acmp = prefs.peek().ecoute === 'orchestre';
+    // un tango ou un swing manouche n'a pas de percussion : l'orchestre est tout le rythme
+    p.acmp = prefs.peek().ecoute === 'orchestre' || findStyle(id).harm === 'tonal';
     p.bpm = findStyle(id).bpm[2];
     p.variation = O.SEC_A;
     if (p.perc === 0) p.perc = 2;

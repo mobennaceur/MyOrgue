@@ -179,8 +179,13 @@ export class WebLink implements Link {
       raw = await fetchAsset(path),
       r = await task<{ buf: ArrayBuffer }>({ t: 'expand', buf: raw });
     forget(path);
-    const p = new Float32Array(params).buffer;
+    const p = new Float32Array(params).buffer,
+      n = r.buf.byteLength;
     this.send({ t: 'pack', prog, params: p, buf: r.buf }, [r.buf, p]);
+    return n;
+  }
+  unload(prog: number) {
+    this.send({ t: 'unload', prog });
   }
   synth(prog: number, params: number[]) {
     this.send({ t: 'synth', prog, params: new Float32Array(params).buffer });

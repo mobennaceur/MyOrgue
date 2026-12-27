@@ -2,7 +2,7 @@
    pack : enregistrements ou notes modélisées (public/bank) ; sans pack : synthèse en temps réel. */
 import * as O from '../engine/ops.ts';
 import gains from './gains.json' with { type: 'json' };
-export type Family = 'oriental' | 'orgue' | 'clavier' | 'cordes' | 'synthe' | 'basse' | 'rythme' | 'perso';
+export type Family = 'oriental' | 'orgue' | 'clavier' | 'guitare' | 'cordes' | 'vent' | 'synthe' | 'basse' | 'rythme' | 'perso';
 export type Origin = 'enregistré' | 'modélisé' | 'synthèse' | 'importé';
 export interface Voice {
   id: string;
@@ -27,7 +27,9 @@ export const FAMILIES: { id: Family; fr: string; ar: string }[] = [
   { id: 'oriental', fr: 'Oriental', ar: 'شرقي' },
   { id: 'orgue', fr: 'Orgues', ar: 'أورغ' },
   { id: 'clavier', fr: 'Claviers', ar: 'بيانو' },
+  { id: 'guitare', fr: 'Guitares', ar: 'جيتار' },
   { id: 'cordes', fr: 'Cordes et voix', ar: 'وتريات' },
+  { id: 'vent', fr: 'Vents et cuivres', ar: 'هوائيات' },
   { id: 'synthe', fr: 'Synthés', ar: 'سنث' },
   { id: 'basse', fr: 'Basses', ar: 'باص' },
   { id: 'perso', fr: 'Mes banques', ar: 'بنوكي' },
@@ -158,15 +160,14 @@ function V(id: string, fr: string, family: Family, about: string, p: Params, x: 
     tag: x.tag,
   });
 }
-const M: Origin = 'modélisé',
-  PL = { pluck: 1, decay: 0 };
+const PL = { pluck: 1, decay: 0 };
 
 V(
   'percussions',
-  'Percussions et batterie',
+  'Percussions',
   'rythme',
-  'Darbouka, daf, cymbalettes, mains : enregistrements VCSL (CC0), complétés par des frappes modélisées. Batterie : FluidR3 (MIT).',
-  { type: 9, vel: 0.92, release: 0.4 },
+  'Darbouka, dohola, riq, bendir, mazhar, tabl, qraqeb, mains, congas, bongos, timbales, claves : frappes enregistrées (FreePats, VCSL, Virtuosity Drums, CC0 ; P. J. Cohen, MusicBrainz, Metzik, CC BY 4.0).',
+  { type: 9, vel: 0.9, release: 0.4 },
   { pack: 'percussions', rev: 0.1 },
 );
 // ----- instruments orientaux -----
@@ -174,33 +175,33 @@ V(
   'oud',
   'Oud',
   'oriental',
-  'Modèle de l’oud de Mizan, calibré sur trois ouds réels.',
-  { ...PL, release: 0.28, vel: 0.72 },
-  { pack: 'oud', origin: M, ar: 'عود', rev: 0.2 },
+  'Cordes de nylon enregistrées au plectre (Meta Open Sound, CC0), doublées comme un choeur d’oud ; caisse et extinction réglées sur trois ouds mesurés. Aucun oud entier, note par note, n’existe sous licence libre.',
+  { ...PL, release: 0.16, vel: 0.72 },
+  { pack: 'oud', ar: 'عود', rev: 0.14 },
 );
 V(
   'qanun',
   'Qanun',
   'oriental',
-  'Trois cordes de nylon par note, chevalet sur peau. Réglage d’auteur.',
-  { ...PL, release: 0.7, vel: 0.7 },
-  { pack: 'qanun', origin: M, ar: 'قانون', rev: 0.24 },
+  'Qanun enregistré note par note (Barış Bozkurt, CC0).',
+  { ...PL, release: 0.5, vel: 0.7 },
+  { pack: 'qanun', ar: 'قانون', rev: 0.16 },
 );
 V(
   'nay',
   'Nay arabe',
   'oriental',
-  'Souffle et harmoniques selon le registre. Réglage d’auteur.',
-  { attack: 0.03, release: 0.12, vel: 0.5, vib: 11, vibRate: 5.1, vibDelay: 0.28, vibFade: 0.5, mono: 1, glide: 0.045, scoop: -0.5, scoopT: 0.035 },
-  { pack: 'nay', origin: M, ar: 'ناي', rev: 0.34, dly: 0.08 },
+  'Nay enregistré (avnonsen, CC0 ; ajaysm, CC BY 4.0).',
+  { attack: 0.03, release: 0.12, vel: 0.5, vib: 7, vibRate: 5.1, vibDelay: 0.28, vibFade: 0.5, mono: 1, glide: 0.045, scoop: -0.5, scoopT: 0.035 },
+  { pack: 'nay', ar: 'ناي', rev: 0.24, dly: 0.05 },
 );
 V(
   'ney',
   'Ney turc',
   'oriental',
-  'Registre grave, plus soufflé que le nay arabe. Réglage d’auteur.',
-  { attack: 0.05, release: 0.18, vel: 0.5, vib: 14, vibRate: 4.6, vibDelay: 0.35, vibFade: 0.7, mono: 1, glide: 0.07, scoop: -0.8, scoopT: 0.05 },
-  { pack: 'ney', origin: M, ar: 'ناي تركي', rev: 0.42, dly: 0.08 },
+  'Le même nay enregistré, joué plus grave et plus lié.',
+  { attack: 0.06, release: 0.2, vel: 0.5, vib: 10, vibRate: 4.6, vibDelay: 0.35, vibFade: 0.7, mono: 1, glide: 0.07, scoop: -0.8, scoopT: 0.05, cutoff: 5200 },
+  { pack: 'nay', ar: 'ناي تركي', rev: 0.3, dly: 0.05 },
 );
 V(
   'violon',
@@ -214,7 +215,7 @@ V(
   'kamanja',
   'Kamanja',
   'oriental',
-  'Violon enregistré (CC0) lu une quarte plus bas : caisse d’alto tenu à la verticale, comme au Maghreb.',
+  'Violon enregistré (VSCO 2 CE, CC0), timbre serré de la kamanja tenue à la verticale, comme au Maghreb.',
   { attack: 0.04, release: 0.16, vel: 0.55, mono: 1, glide: 0.07, scoop: -0.5, scoopT: 0.04 },
   { pack: 'kamanja', ar: 'كمنجة', rev: 0.24 },
 );
@@ -222,25 +223,25 @@ V(
   'mizmar',
   'Mizmar',
   'oriental',
-  'Anche double, formants serrés. Réglage d’auteur.',
-  { attack: 0.012, release: 0.07, vel: 0.35, vib: 6, vibRate: 5.6, vibDelay: 0.2, vibFade: 0.4, mono: 1, glide: 0.03, scoop: -0.7, scoopT: 0.025 },
-  { pack: 'mizmar', origin: M, ar: 'مزمار', rev: 0.16 },
+  'Chalumeau à anche double enregistré (cornemuse de R. Dubois, FreePats, CC0), deux instruments à l’unisson.',
+  { attack: 0.008, release: 0.05, vel: 0.35, vib: 6, vibRate: 5.6, vibDelay: 0.2, vibFade: 0.4, mono: 1, glide: 0.03, scoop: -0.7, scoopT: 0.025 },
+  { pack: 'mizmar', ar: 'مزمار', rev: 0.12 },
 );
 V(
   'zurna',
   'Zurna',
   'oriental',
-  'Anche double, plus aiguë et plus nasale que le mizmar. Réglage d’auteur.',
-  { attack: 0.01, release: 0.06, vel: 0.35, vib: 7, vibRate: 6, vibDelay: 0.2, vibFade: 0.4, mono: 1, glide: 0.025, scoop: -0.6, scoopT: 0.02 },
-  { pack: 'zurna', origin: M, ar: 'زورنا', rev: 0.16 },
+  'Même chalumeau enregistré, joué seul, plus brillant.',
+  { attack: 0.006, release: 0.05, vel: 0.35, vib: 7, vibRate: 6, vibDelay: 0.2, vibFade: 0.4, mono: 1, glide: 0.025, scoop: -0.6, scoopT: 0.02 },
+  { pack: 'zurna', ar: 'زورنا', rev: 0.12 },
 );
 V(
   'accordeon',
   'Accordéon oriental',
   'oriental',
-  'Accordéon enregistré, FluidR3 (MIT), accordé au quart de ton.',
-  { attack: 0.018, release: 0.09, vel: 0.45, cutoff: 9000, velCut: 0.8 },
-  { pack: 'accordeon', ar: 'أكورديون', rev: 0.2, cho: 0.08 },
+  'Accordéon enregistré à l’Ircam (TinySOL, CC BY 4.0), deux anches légèrement désaccordées.',
+  { attack: 0.006, release: 0.07, vel: 0.5 },
+  { pack: 'accordeon', ar: 'أكورديون', rev: 0.12 },
 );
 V(
   'syn_oriental',
@@ -304,109 +305,91 @@ V(
   'buzuq',
   'Buzuq',
   'oriental',
-  'Long manche, choeurs métalliques. Réglage d’auteur.',
-  { ...PL, release: 0.3, vel: 0.7 },
-  { pack: 'buzuq', origin: M, ar: 'بزق', rev: 0.18 },
+  'Cordes d’acier enregistrées (Meta Open Sound, CC0), doublées en choeurs ; caisse de petit luth.',
+  { ...PL, release: 0.14, vel: 0.7 },
+  { pack: 'buzuq', ar: 'بزق', rev: 0.12 },
 );
 V(
   'saz',
   'Saz',
   'oriental',
-  'Cordes fines, corde d’octave au grave. Réglage d’auteur.',
-  { ...PL, release: 0.3, vel: 0.7 },
-  { pack: 'saz', origin: M, ar: 'ساز', rev: 0.18 },
+  'Cordes d’acier enregistrées (Meta Open Sound, CC0), corde d’octave dans le grave.',
+  { ...PL, release: 0.16, vel: 0.7 },
+  { pack: 'saz', ar: 'ساز', rev: 0.12 },
 );
 V(
   'mezoued',
   'Mezoued',
   'oriental',
-  'Cornemuse tunisienne : deux chalumeaux presque à l’unisson, jeu continu.',
-  {
-    w1: W.zokra,
-    l1: 0.55,
-    w2: W.zokra,
-    d2: 11,
-    l2: 0.5,
-    attack: 0.01,
-    release: 0.035,
-    cutoff: 7600,
-    vel: 0.05,
-    noise: 0.012,
-    noiseF: 5,
-    mono: 1,
-    glide: 0.012,
-    scoop: -0.4,
-    scoopT: 0.015,
-    vib: 3,
-    vibRate: 5.2,
-  },
-  { ar: 'مزود', rev: 0.14, lo: 55, hi: 84 },
+  'Deux chalumeaux de cornemuse enregistrés presque à l’unisson (FreePats, CC0), jeu continu.',
+  { attack: 0.004, release: 0.03, vel: 0.05, vib: 3, vibRate: 5.8, vibDelay: 0.3, vibFade: 0.4, mono: 1, glide: 0.012, scoop: -0.4, scoopT: 0.015 },
+  { pack: 'mezoued', ar: 'مزود', rev: 0.08 },
 );
 V(
   'firqa',
   'Violons de l’orchestre',
   'cordes',
-  'Pupitre de violons enregistré, VSCO 2 CE (CC0), jeu lié à l’unisson.',
-  { attack: 0.07, release: 0.22, vel: 0.5, mono: 1, glide: 0.06, scoop: -0.25, scoopT: 0.04 },
-  { pack: 'firqa', ar: 'كمنجات الفرقة', rev: 0.32 },
+  'Pupitre de violons enregistré (VSCO 2 CE, CC0), jeu lié à l’unisson.',
+  { attack: 0.05, release: 0.16, vel: 0.55, mono: 1, glide: 0.05, scoop: -0.25, scoopT: 0.04 },
+  { pack: 'firqa', ar: 'كمنجات الفرقة', rev: 0.2 },
 );
 // ----- claviers -----
 V(
   'piano',
   'Grand piano',
   'clavier',
-  'Steinway B enregistré, VCSL (CC0), deux intensités.',
-  { decay: 0, release: 0.3, vel: 0.85, velCut: 0.7, cutoff: 15000 },
-  { pack: 'piano', ar: 'بيانو كبير', rev: 0.18 },
+  'Yamaha C5 enregistré (Salamander, Alexander Holm, CC BY 3.0), quatre intensités.',
+  { decay: 0, release: 0.2, vel: 0.85 },
+  { pack: 'piano', ar: 'بيانو كبير', rev: 0.1 },
 );
 V(
   'droit',
   'Piano acoustique',
   'clavier',
-  'Piano droit Knight enregistré, VCSL (CC0).',
-  { decay: 0, release: 0.25, vel: 0.85, velCut: 1.2, cutoff: 14000 },
-  { pack: 'droit', ar: 'بيانو', rev: 0.14 },
+  'Piano droit Knight enregistré (VCSL, CC0).',
+  { decay: 0, release: 0.2, vel: 0.85, velCut: 1, cutoff: 15000 },
+  { pack: 'droit', ar: 'بيانو', rev: 0.08 },
 );
 V(
   'rhodes',
   'Piano électrique',
   'clavier',
-  'Piano à lames enregistré, FluidR3 (MIT).',
-  { decay: 0, release: 0.22, vel: 0.85, velCut: 1.2, cutoff: 9000 },
-  { pack: 'rhodes', ar: 'بيانو كهربائي', rev: 0.2, cho: 0.35 },
+  'Rhodes Mark I enregistré (Jeff Learman, CC BY 4.0), trois intensités.',
+  { decay: 0, release: 0.14, vel: 0.8 },
+  { pack: 'rhodes', ar: 'بيانو كهربائي', rev: 0.1, cho: 0.2 },
 );
 V(
   'guitare',
   'Guitare nylon',
-  'clavier',
-  'Guitare classique enregistrée, FluidR3 (MIT).',
-  { ...PL, release: 0.3, vel: 0.75 },
-  { pack: 'guitare', ar: 'جيتار', rev: 0.2 },
+  'guitare',
+  'Guitare classique enregistrée en studio, aux doigts puis au plectre (Meta Open Sound, CC0).',
+  { ...PL, release: 0.14, vel: 0.75 },
+  { pack: 'guitare', ar: 'جيتار', rev: 0.1 },
 );
 // ----- cordes, voix, vents -----
 V(
   'cordes',
-  'Strings',
+  'Ensemble de cordes',
   'cordes',
-  'Violoncelles, altos et violons enregistrés, VSCO 2 CE (CC0).',
-  { attack: 0.14, release: 0.45, vel: 0.5 },
-  { pack: 'cordes', ar: 'وتريات', rev: 0.35 },
+  'Violoncelles, altos et violons enregistrés (VSCO 2 CE, CC0).',
+  { attack: 0.07, release: 0.26, vel: 0.6 },
+  { pack: 'cordes', ar: 'وتريات', rev: 0.2 },
 );
 V(
   'choeur',
   'Choeurs',
   'cordes',
-  'Choeur mixte enregistré, FluidR3 (MIT).',
-  { attack: 0.12, release: 0.5, vel: 0.5 },
-  { pack: 'choeur', ar: 'كورال', rev: 0.38 },
+  'Choeur mixte enregistré (FluidR3, MIT).',
+  { attack: 0.1, release: 0.4, vel: 0.5 },
+  { pack: 'choeur', ar: 'كورال', rev: 0.26 },
 );
 V(
   'flute',
   'Flûte',
-  'cordes',
-  'Flûte traversière enregistrée, VSCO 2 CE (CC0).',
-  { attack: 0.03, release: 0.12, vel: 0.5, mono: 1, glide: 0.03 },
-  { pack: 'flute', ar: 'فلوت', rev: 0.3 },
+  'vent',
+  'Flûte traversière enregistrée à l’Ircam (TinySOL, CC BY 4.0).',
+  { attack: 0.012, release: 0.09, vel: 0.55, vib: 5, vibRate: 5, vibDelay: 0.3, vibFade: 0.5, mono: 1, glide: 0.03 },
+  { pack: 'flute', ar: 'فلوت', rev: 0.2 },
 );
 // ----- synthés -----
 V(
@@ -668,17 +651,17 @@ V(
   'contrebasse',
   'Contrebasse',
   'basse',
-  'Contrebasse pincée enregistrée, VSCO 2 CE (CC0).',
-  { decay: 0, release: 0.16, vel: 0.75, cutoff: 5000 },
-  { pack: 'contrebasse', ar: 'كونترباص', rev: 0.08 },
+  'Contrebasse pincée enregistrée (Karoryfer, CC0), deux forces, deux prises par note.',
+  { decay: 0, release: 0.12, vel: 0.75 },
+  { pack: 'contrebasse', ar: 'كونترباص', rev: 0.03 },
 );
 V(
   'basse',
   'Basse électrique',
   'basse',
-  'Basse aux doigts enregistrée, FluidR3 (MIT).',
-  { decay: 0, release: 0.08, vel: 0.75 },
-  { pack: 'basse', ar: 'باص', rev: 0.04 },
+  'Basse jouée aux doigts, enregistrée en studio (Meta Open Sound, CC0), passée dans un ampli.',
+  { decay: 0, release: 0.06, vel: 0.7 },
+  { pack: 'basse', ar: 'باص', rev: 0.01 },
 );
 V(
   'basse_syn',
@@ -736,6 +719,231 @@ V(
     vel: 0.4,
   },
   { ar: 'قرار', rev: 0.45, cho: 0.15 },
+);
+// ----- version 3 : ajoutées à la fin, les numéros déjà enregistrés dans les morceaux ne changent pas -----
+V(
+  'kit_studio',
+  'Batterie studio',
+  'rythme',
+  'Yamaha Recording Custom enregistrée à plusieurs micros (Naked Drums, Wilkinson Audio, CC BY 4.0).',
+  { type: 9, vel: 0.9, release: 0.4 },
+  { pack: 'kit_studio', rev: 0.12 },
+);
+V(
+  'kit_rock',
+  'Batterie rock',
+  'rythme',
+  'La même batterie, micros d’ambiance ouverts (Naked Drums, Wilkinson Audio, CC BY 4.0).',
+  { type: 9, vel: 0.88, release: 0.4 },
+  { pack: 'kit_rock', rev: 0.15 },
+);
+V(
+  'kit_danse',
+  'Batterie danse',
+  'rythme',
+  'Grosse caisse courte, caisse claire doublée de vraies mains (Naked Drums, CC BY 4.0 ; Body Percussion, CC0).',
+  { type: 9, vel: 0.85, release: 0.4 },
+  { pack: 'kit_danse', rev: 0.1 },
+);
+V(
+  'kit_jazz',
+  'Batterie jazz',
+  'rythme',
+  'Batterie de jazz enregistrée (Virtuosity Drums, Versilian Studios et Karoryfer, CC0).',
+  { type: 9, vel: 0.92, release: 0.4 },
+  { pack: 'kit_jazz', rev: 0.16 },
+);
+V(
+  'kit_balais',
+  'Batterie aux balais',
+  'rythme',
+  'Caisse claire aux balais (Swirly Drums, Karoryfer, CC0) et batterie de jazz (Virtuosity Drums, CC0).',
+  { type: 9, vel: 0.92, release: 0.4 },
+  { pack: 'kit_balais', rev: 0.16 },
+);
+V(
+  'guitare_folk',
+  'Guitare folk',
+  'guitare',
+  'Guitare à cordes d’acier enregistrée en studio, trois forces (Meta Open Sound, CC0).',
+  { ...PL, release: 0.12, vel: 0.75 },
+  { pack: 'guitare_folk', ar: 'جيتار فولك', rev: 0.1 },
+);
+V(
+  'guitare_claire',
+  'Guitare électrique claire',
+  'guitare',
+  'Guitare électrique enregistrée en direct, passée dans un ampli propre (Karoryfer, CC0).',
+  { ...PL, release: 0.08, vel: 0.75 },
+  { pack: 'guitare_claire', ar: 'جيتار كهربائي', rev: 0.1, cho: 0.12 },
+);
+V(
+  'guitare_etouffee',
+  'Guitare étouffée',
+  'guitare',
+  'Cordes étouffées de la paume, quatre prises par note (Karoryfer, CC0).',
+  { ...PL, release: 0.05, vel: 0.7 },
+  { pack: 'guitare_etouffee', ar: 'جيتار مكتوم', rev: 0.09 },
+);
+V(
+  'guitare_saturee',
+  'Guitare saturée',
+  'guitare',
+  'Guitare électrique saturée enregistrée note par note (FreePats, CC0).',
+  { ...PL, release: 0.07, vel: 0.45 },
+  { pack: 'guitare_saturee', ar: 'جيتار روك', rev: 0.08 },
+);
+V(
+  'guitare_rock',
+  'Guitare rock étouffée',
+  'guitare',
+  'Cordes étouffées passées dans un ampli saturé (Karoryfer, CC0).',
+  { ...PL, release: 0.05, vel: 0.5 },
+  { pack: 'guitare_rock', ar: 'جيتار روك مكتوم', rev: 0.05 },
+);
+V(
+  'basse_mediator',
+  'Basse au médiator',
+  'basse',
+  'Basse jouée au médiator, enregistrée en studio (Meta Open Sound, CC0).',
+  { decay: 0, release: 0.05, vel: 0.65 },
+  { pack: 'basse_mediator', ar: 'باص بالريشة', rev: 0.01 },
+);
+V(
+  'basse_ronde',
+  'Basse ronde',
+  'basse',
+  'Basse au son mat des années 60 (Meta Open Sound, CC0).',
+  { decay: 0, release: 0.07, vel: 0.7 },
+  { pack: 'basse_ronde', ar: 'باص دافئ', rev: 0.02 },
+);
+V(
+  'guembri',
+  'Guembri',
+  'basse',
+  'Grande lyre basse pincée aux doigts (Horse Pulse, Karoryfer, CC0), jouée une dixième plus bas : le son sourd et court du guembri.',
+  { decay: 0, release: 0.1, vel: 0.7 },
+  { pack: 'guembri', ar: 'كمبري', rev: 0.03 },
+);
+V(
+  'vibraphone',
+  'Vibraphone',
+  'clavier',
+  'Vibraphone enregistré, mailloches dures (VCSL, CC0).',
+  { decay: 0, release: 0.35, vel: 0.8, trem: 0.14, tremR: 5 },
+  { pack: 'vibraphone', ar: 'فيبرافون', rev: 0.16 },
+);
+V(
+  'banjo',
+  'Banjo',
+  'guitare',
+  'Banjo enregistré (Ganjo, CC0).',
+  { ...PL, release: 0.12, vel: 0.7 },
+  { pack: 'banjo', ar: 'بانجو', rev: 0.08 },
+);
+V(
+  'harmonica',
+  'Harmonica',
+  'vent',
+  'Hohner Special 20 enregistré (VCSL, CC0).',
+  { attack: 0.02, release: 0.07, vel: 0.5, mono: 1, glide: 0.03, scoop: -0.6, scoopT: 0.04 },
+  { pack: 'harmonica', ar: 'هارمونيكا', rev: 0.14 },
+);
+V(
+  'mandole',
+  'Mandole algérien',
+  'oriental',
+  'Cordes d’acier enregistrées (Meta Open Sound, CC0), doublées en choeurs graves : l’instrument du chaâbi d’Alger.',
+  { ...PL, release: 0.16, vel: 0.72 },
+  { pack: 'mandole', ar: 'مندول', rev: 0.1 },
+);
+V(
+  'ghaita',
+  'Ghaita',
+  'oriental',
+  'Deux chalumeaux à anche double enregistrés, joués ensemble comme au Maghreb (FreePats, CC0).',
+  { attack: 0.006, release: 0.04, vel: 0.3, vib: 5, vibRate: 5.8, vibDelay: 0.25, vibFade: 0.4, mono: 1, glide: 0.02, scoop: -0.6, scoopT: 0.02 },
+  { pack: 'ghaita', ar: 'غيطة', rev: 0.1 },
+);
+V(
+  'cordes_courtes',
+  'Cordes détachées',
+  'cordes',
+  'Coups d’archet courts enregistrés, deux prises par note (VSCO 2 CE, CC0).',
+  { decay: 0, release: 0.12, vel: 0.65 },
+  { pack: 'cordes_courtes', ar: 'وتريات قصيرة', rev: 0.18 },
+);
+V(
+  'cordes_pincees',
+  'Cordes pincées',
+  'cordes',
+  'Pizzicatos d’orchestre enregistrés (VSCO 2 CE, CC0).',
+  { decay: 0, release: 0.2, vel: 0.7 },
+  { pack: 'cordes_pincees', ar: 'بيتزيكاتو', rev: 0.18 },
+);
+V(
+  'accordeon_sec',
+  'Accordéon de concert',
+  'vent',
+  'Accordéon enregistré à l’Ircam (TinySOL, CC BY 4.0), deux registres sans trémolo : tango, valse.',
+  { attack: 0.005, release: 0.06, vel: 0.55 },
+  { pack: 'accordeon_sec', ar: 'أكورديون كلاسيكي', rev: 0.12 },
+);
+V(
+  'trompette',
+  'Trompette',
+  'vent',
+  'Trompette enregistrée à l’Ircam (TinySOL, CC BY 4.0), deux nuances.',
+  { attack: 0.008, release: 0.07, vel: 0.6, vib: 5, vibRate: 5.2, vibDelay: 0.35, vibFade: 0.4, mono: 1, glide: 0.025, scoop: -0.3, scoopT: 0.03 },
+  { pack: 'trompette', ar: 'ترومبيت', rev: 0.18 },
+);
+V(
+  'trombone',
+  'Trombone',
+  'vent',
+  'Trombone enregistré à l’Ircam (TinySOL, CC BY 4.0), deux nuances.',
+  { attack: 0.01, release: 0.08, vel: 0.6, mono: 1, glide: 0.04 },
+  { pack: 'trombone', ar: 'ترومبون', rev: 0.18 },
+);
+V(
+  'saxophone',
+  'Saxophone alto',
+  'vent',
+  'Saxophone alto enregistré à l’Ircam (TinySOL, CC BY 4.0), deux nuances.',
+  { attack: 0.01, release: 0.08, vel: 0.6, vib: 9, vibRate: 5, vibDelay: 0.3, vibFade: 0.5, mono: 1, glide: 0.035, scoop: -0.5, scoopT: 0.04 },
+  { pack: 'saxophone', ar: 'ساكسفون', rev: 0.18 },
+);
+V(
+  'saxo_tenor',
+  'Saxophone ténor',
+  'vent',
+  'Saxophone ténor enregistré avec vibrato (VCSL, CC0).',
+  { attack: 0.02, release: 0.09, vel: 0.6, mono: 1, glide: 0.035, scoop: -0.5, scoopT: 0.04 },
+  { pack: 'saxo_tenor', ar: 'ساكسفون تينور', rev: 0.18 },
+);
+V(
+  'clarinette',
+  'Clarinette',
+  'vent',
+  'Clarinette enregistrée à l’Ircam (TinySOL, CC BY 4.0), deux nuances.',
+  { attack: 0.012, release: 0.07, vel: 0.6, vib: 4, vibRate: 5, vibDelay: 0.35, vibFade: 0.5, mono: 1, glide: 0.03 },
+  { pack: 'clarinette', ar: 'كلارينيت', rev: 0.18 },
+);
+V(
+  'cuivres',
+  'Section de cuivres',
+  'vent',
+  'Deux trompettes, saxophone et trombone enregistrés à l’Ircam (TinySOL, CC BY 4.0), réunis en pupitre.',
+  { attack: 0.01, release: 0.08, vel: 0.65 },
+  { pack: 'cuivres', ar: 'نحاسيات', rev: 0.14 },
+);
+V(
+  'cuivres_courts',
+  'Cuivres piqués',
+  'vent',
+  'Le même pupitre en notes brèves.',
+  { decay: 0, release: 0.06, vel: 0.65 },
+  { pack: 'cuivres_courts', ar: 'نحاسيات قصيرة', rev: 0.14 },
 );
 export const VOICES: readonly Voice[] = list;
 export const voice = (id: string): Voice => list.find((v) => v.id === id) ?? list[1];

@@ -35,7 +35,10 @@ const NAMES: Record<string, string> = {
   B: 'Variation B',
   C: 'Variation C',
   D: 'Variation D',
-  F: 'Relance',
+  F: 'Relance A',
+  F2: 'Relance B',
+  F3: 'Relance C',
+  F4: 'Relance D',
   K: 'Break',
   E: 'Fin',
 };
@@ -45,7 +48,7 @@ export async function exportStyle(s: Style, bpm: number, as: 'mid' | 'wav'): Pro
     chart: number[] = [],
     markers: { t: number; text: string }[] = [];
   let bar = 0;
-  for (const sec of ['I', 'A', 'B', 'C', 'D', 'F', 'K', 'E'] as Sec[]) {
+  for (const sec of ['I', 'A', 'F', 'B', 'F2', 'C', 'F3', 'D', 'F4', 'K', 'E'] as Sec[]) {
     const i = SECTIONS.indexOf(sec),
       n = c.bars[i];
     if (!n) continue;
