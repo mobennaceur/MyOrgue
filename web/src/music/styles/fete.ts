@@ -109,12 +109,12 @@ const S: Tonal[] = [
   {
     id: 'polka', fr: 'Polka', ar: 'بولكا', region: 'fete', meter: '2/4', m: B2, bpm: [100, 144, 120],
     about: 'Basse sur le temps, accordéon à contretemps, clarinette.', jeu: 'marche', kit: 'kit_jazz',
-    prog: { bass: 'trombone', chords: 'accordeon_sec', lead: 'clarinette', piano: 'guitare_folk' }, voic: { piano: 'guitare' }, floor: { bass: 34, chords: 57, lead: 65, piano: 45 },
+    prog: { bass: 'tuba', chords: 'accordeon_sec', lead: 'clarinette', piano: 'guitare_folk' }, voic: { piano: 'guitare' }, floor: { bass: 34, chords: 57, lead: 65, piano: 45 },
     ots: ['clarinette', 'accordeon', 'trompette', 'violon'], suites: { i2: '1 57 57 1 / 1m 57 57 1m', i3: '1 4 57 1 1 4 57 57 / 1m 4m 57 1m 1m 4m 57 57' }, chant: ['ld', "5:1 6:1 5:1 3:1 5:2 1':2", "7:1 6:1 5:1 4:1 3:2 r:2"],
     sec: {
       A: `kt1 K...K...
         kt2 ..s...s.
-        bs [1.|5,.] a...b...
+        bs [1|5,] a-..b-..
         ch [C3.] ..a...a.`,
       B: `+A
         kt2 g.S.g.Ss
@@ -125,7 +125,7 @@ const S: Tonal[] = [
         ld r:16 | 5:1 6:1 5:1 3:1 5:2 1':2 | 7:1 6:1 5:1 4:1 3:2 r:2`,
       D: `+C
         kt2 ssSsssSs
-        bs [1.|5,.|3.|6,.] a...b... | c...b... | a...d... | b.b.a...
+        bs [1|5,|3|6,] a-..b-.. | c-..b-.. | a-..d-.. | b.b.a-..
         ld 3':1 2':1 1':1 2':1 1':2 5:2 | 6:1 5:1 6:1 1':1 5:4 | 4:1 5:1 6:1 5:1 4:1 3:1 2:2 | 1:4 r:4`,
     },
   },
@@ -197,7 +197,7 @@ const S: Tonal[] = [
   {
     id: 'balkan', fr: 'Danse des Balkans', ar: 'رقصة البلقان', region: 'fete', meter: '7/8', m: [7, 240, 14], bpm: [260, 460, 372],
     about: 'Sept croches, groupées deux, deux, trois. Clarinette, accordéon et cuivres.', jeu: 'percu', maqam: 'hijaz', modal: true, kit: 'kit_jazz',
-    prog: { bass: 'trombone', chords: 'accordeon', lead: 'clarinette', strings: 'cuivres_courts' }, floor: { bass: 34, chords: 57, lead: 64, strings: 60 },
+    prog: { bass: 'tuba', chords: 'accordeon', lead: 'clarinette', strings: 'cuivres_courts' }, floor: { bass: 34, chords: 57, lead: 64, strings: 60 },
     ots: ['clarinette', 'accordeon', 'trompette', 'zurna'], chant: ['ld', '5:2 4:2 3:2 4:2 5:2 4:2 3:2', '2:2 3:2 2:2 1:8'],
     sec: {
       F: 'kt K...S...SsSsSs\nbs 1:4 5,:4 6,:2 7,:4', F2: 'kt K...SsSsSsSsSs\nbs 1:4 5,:4 6,:2 7,:4', F3: 'kt SsS.SsS.SsSsSs\nbs 1:4 5,:10', F4: 'kt Z...S...S.....\nbs 1!:4 r:10',
@@ -222,12 +222,12 @@ const S: Tonal[] = [
   {
     id: 'paso_doble', fr: 'Paso doble', ar: 'باسو دوبلي', region: 'fete', meter: '2/4', m: B2, bpm: [104, 132, 120],
     about: 'Marche d’arène : trompette, castagnettes, cuivres brefs.', jeu: 'marche', kit: 'kit_jazz',
-    prog: { bass: 'trombone', chords: 'cuivres_courts', piano: 'guitare', lead: 'trompette' }, voic: { piano: 'guitare' }, floor: { bass: 34, chords: 55, piano: 45, lead: 62 },
+    prog: { bass: 'tuba', chords: 'cuivres_courts', piano: 'guitare', lead: 'trompette' }, voic: { piano: 'guitare' }, floor: { bass: 34, chords: 55, piano: 45, lead: 62 },
     ots: ['trompette', 'cuivres', 'guitare', 'accordeon_sec'], suites: { i2: '1 b2 b2 1 / 1m b7 b6 5'.replace('1 b2 b2 1', '1 57 57 1'), i3: '1 4 57 1 1 4 57 57 / 4m b7 b6 5 4m b7 b6 5', e2: '4 57 1 / b6 5 1m' }, chant: ['ld', '5:2 5:1 6:1 5:2 4:2', '3:2 4:1 3:1 2:4'],
     sec: {
       A: `kt1 K...K...
         kt2 ..ss..s.
-        bs [1.|5,.] a...b...
+        bs [1|5,] a-..b-..
         ch [C3.] ..aa..a.`,
       B: `+A
         cs X.xxX.x.

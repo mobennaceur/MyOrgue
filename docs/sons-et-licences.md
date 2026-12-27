@@ -18,7 +18,7 @@ Depuis la version 3, tous les instruments de l'accompagnement sont des enregistr
 | Ganjo | sfzinstruments | CC0 | banjo |
 | Salamander Grand Piano V3 | Alexander Holm | CC BY 3.0 | piano de concert |
 | jRhodes3c, d'après [jRhodes3d](https://github.com/sfzinstruments/jlearman.jRhodes3d) | Jeffrey Learman | CC BY 4.0 | piano électrique |
-| TinySOL | Ircam, C. E. Cella et coll. | CC BY 4.0 | accordéons, trompette, trombone, saxophone alto, clarinette, flûte, cuivres |
+| TinySOL | Ircam, C. E. Cella et coll. | CC BY 4.0 | accordéons, trompette, trombone, tuba, saxophone alto, clarinette, flûte, cuivres |
 | Scottish bagpipe | Gilles Sadowski, FreePats | CC0 | mizmar, zurna, ghaita, mezoued |
 | Qanun, bendir (Freesound 211133, 140291) | Barış Bozkurt | CC0 | qanun, bendir |
 | Ney (Freesound 440815 à 440817, 194637) | avnonsen ; ajaysm | CC0 ; CC BY 4.0 | nay et ney |

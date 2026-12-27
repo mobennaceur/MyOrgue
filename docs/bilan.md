@@ -10,7 +10,7 @@ Origine des sons artificiels, trouvée à l'examen : une nappe de cordes tenue d
 
 Fait :
 
-- 50 banques refaites avec des enregistrements libres : cinq batteries à plusieurs micros, percussions orientales et latines, cinq basses, sept guitares, pianos, archets, vents, cuivres, plectres ;
+- 51 banques d'instruments enregistrés et libres de droits : cinq batteries à plusieurs micros, percussions orientales et latines, cinq basses, sept guitares, pianos, archets, vents, cuivres, plectres ;
 - plus aucune nappe ni aucun bourdon dans les rythmes, réverbération courte, silence complet après la dernière note ;
 - 225 rythmes : 74 nouveaux (algériens, marocains, occidentaux, latins, fête), les 151 arabes réorchestrés avec 49 formations différentes ;
 - trois intros, quatre relances et trois fins par rythme, suites d'accords, 22 types d'accord reconnus, voix de guitare, basse sur la fondamentale à chaque changement ;
@@ -18,7 +18,7 @@ Fait :
 
 Comparaison avec la vidéo fournie (rythme « Muted Guitar Pop », 116 par minute) : le rythme « Pop guitare étouffée » a la même répartition à 2 dB près sous 500 Hz et de 2 à 8 kHz, 3 à 5 dB d'écart ailleurs, une dynamique voisine (19 dB contre 17) et un silence plus net entre les notes. Ni ses sons ni son rythme n'ont été copiés.
 
-Contrôlé, rythme par rythme, avec le vrai moteur (`tests/native/rythmes.py`) : les quinze sections sonnent, les intros mènent à la variation, les fins s'arrêtent seules sur la tonique puis dans le silence (moins de −66 dB), les quatre variations diffèrent, cinq accords successifs sont suivis, aucun trou pendant les changements, aucune saturation aux tempos extrêmes, aucune note tenue plus de 0,7 mesure. Aucune paire de rythmes ne dépasse 0,71 de ressemblance sur 1.
+Contrôlé, rythme par rythme, avec le vrai moteur (`tests/native/rythmes.py`) : les quinze sections sonnent, les intros mènent à la variation, les fins s'arrêtent seules sur la tonique puis dans le silence (moins de −66 dB), les quatre variations diffèrent d'au moins 18 % de leurs notes de l'une à l'autre, 47 % en médiane, cinq accords successifs sont suivis, aucun trou pendant les changements, aucune saturation aux tempos extrêmes, aucune note tenue plus de 0,7 mesure. Aucune paire de rythmes ne dépasse 0,71 de ressemblance sur 1. Le détail, rythme par rythme, est dans [controle-rythmes.md](controle-rythmes.md).
 
 Limite : la mesure ne remplace pas l'oreille. L'oud, le buzuq, le saz, le mizmar, la ghaita, le mezoued et le guembri restent des instruments voisins rapprochés, pas des prises d'origine.
 

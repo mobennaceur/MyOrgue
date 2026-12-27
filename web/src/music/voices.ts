@@ -167,7 +167,7 @@ V(
   'Percussions',
   'rythme',
   'Darbouka, dohola, riq, bendir, mazhar, tabl, qraqeb, mains, congas, bongos, timbales, claves : frappes enregistrées (FreePats, VCSL, Virtuosity Drums, CC0 ; P. J. Cohen, musicbrain, Metzik, CC BY 4.0).',
-  { type: 9, vel: 0.9, release: 0.4 },
+  { type: 9, gain: 2, vel: 0.9, release: 0.4 },
   { pack: 'percussions', rev: 0.1 },
 );
 // ----- instruments orientaux -----
@@ -726,7 +726,7 @@ V(
   'Batterie studio',
   'rythme',
   'Yamaha Recording Custom enregistrée à plusieurs micros (Naked Drums, Wilkinson Audio, CC BY 4.0).',
-  { type: 9, vel: 0.9, release: 0.4 },
+  { type: 9, gain: 2, vel: 0.9, release: 0.4 },
   { pack: 'kit_studio', rev: 0.12 },
 );
 V(
@@ -734,7 +734,7 @@ V(
   'Batterie rock',
   'rythme',
   'La même batterie, micros d’ambiance ouverts (Naked Drums, Wilkinson Audio, CC BY 4.0).',
-  { type: 9, vel: 0.88, release: 0.4 },
+  { type: 9, gain: 2, vel: 0.88, release: 0.4 },
   { pack: 'kit_rock', rev: 0.15 },
 );
 V(
@@ -742,7 +742,7 @@ V(
   'Batterie danse',
   'rythme',
   'Grosse caisse courte, caisse claire doublée de vraies mains (Naked Drums, CC BY 4.0 ; Body Percussion, CC0).',
-  { type: 9, vel: 0.85, release: 0.4 },
+  { type: 9, gain: 2, vel: 0.85, release: 0.4 },
   { pack: 'kit_danse', rev: 0.1 },
 );
 V(
@@ -750,7 +750,7 @@ V(
   'Batterie jazz',
   'rythme',
   'Batterie de jazz enregistrée (Virtuosity Drums, Versilian Studios et Karoryfer, CC0).',
-  { type: 9, vel: 0.92, release: 0.4 },
+  { type: 9, gain: 2, vel: 0.92, release: 0.4 },
   { pack: 'kit_jazz', rev: 0.16 },
 );
 V(
@@ -758,7 +758,7 @@ V(
   'Batterie aux balais',
   'rythme',
   'Caisse claire aux balais (Swirly Drums, Karoryfer, CC0) et batterie de jazz (Virtuosity Drums, CC0).',
-  { type: 9, vel: 0.92, release: 0.4 },
+  { type: 9, gain: 2, vel: 0.92, release: 0.4 },
   { pack: 'kit_balais', rev: 0.16 },
 );
 V(
@@ -944,6 +944,14 @@ V(
   'Le même pupitre en notes brèves.',
   { decay: 0, release: 0.06, vel: 0.65 },
   { pack: 'cuivres_courts', ar: 'نحاسيات قصيرة', rev: 0.14 },
+);
+V(
+  'tuba',
+  'Tuba',
+  'basse',
+  'Tuba basse enregistré à l’Ircam (TinySOL, CC BY 4.0), deux nuances : la basse des fanfares.',
+  { attack: 0.008, release: 0.07, vel: 0.6, mono: 1 },
+  { pack: 'tuba', ar: 'توبا', rev: 0.14 },
 );
 export const VOICES: readonly Voice[] = list;
 export const voice = (id: string): Voice => list.find((v) => v.id === id) ?? list[1];

@@ -805,12 +805,12 @@ const S: Tonal[] = [
   {
     id: 'marche', fr: 'Marche', ar: 'مارش', region: 'occident', meter: '2/4', m: [2, 480, 8], bpm: [96, 132, 116],
     about: 'Fanfare : grosse caisse et tuba sur les temps, cuivres en contretemps, caisse claire roulée.', jeu: 'marche', kit: 'kit_jazz',
-    prog: { bass: 'trombone', chords: 'cuivres_courts', lead: 'trompette', strings: 'clarinette' }, voic: { chords: 'serre' }, floor: { bass: 34, chords: 55, lead: 62, strings: 70 },
+    prog: { bass: 'tuba', chords: 'cuivres_courts', lead: 'trompette', strings: 'clarinette' }, voic: { chords: 'serre' }, floor: { bass: 34, chords: 55, lead: 62, strings: 70 },
     ots: ['cuivres', 'trompette', 'clarinette', 'trombone'], suites: { i2: '1 57 57 1 / 1 57 57 1', i3: '1 4 1 5 1 4 57 57 / 1 4m 1 5 1 4m 57 57', e2: '4 57 1 / 4m 57 1' }, chant: ['ld', "5.:2 5.:1 5.:1 1'.:2 5.:2", "3'.:2 1'.:2 5.:4"],
     sec: {
       A: `kt2 S.s.S.ss
         gc B...B...
-        bs [1.|5,.] a...b...
+        bs [1|5,] a-..b-..
         ch [C3.] ..a...a.`,
       B: `+A
         kt2 S.ssSsss
@@ -818,7 +818,7 @@ const S: Tonal[] = [
         kt3 Z....... | ........ | ........ | ........
         ld r:16 | 5.:2 5.:1 5.:1 1'.:2 5.:2 | r:8`,
       C: `+B
-        bs [1.|5,.|3.|6,.] a...b... | c...b... | a...b... | d...b...
+        bs [1|5,|3|6,] a-..b-.. | c-..b-.. | a-..b-.. | d-..b-..
         kt2 S.ssS.sS
         ch [C3.] ..aa..a.
         st r:8 | 5':1 6':1 5':1 3':1 1':2 r:2 | r:8 | 2':1 3':1 2':1 7:1 5:2 r:2`,
@@ -831,19 +831,19 @@ const S: Tonal[] = [
   {
     id: 'marche_68', fr: 'Marche en six-huit', ar: 'مارش ستة على ثمانية', region: 'occident', meter: '6/8', m: D68, bpm: [92, 128, 112],
     about: 'Pas redoublé ternaire : tambour, cuivres et clarinettes.', jeu: 'ternaire', kit: 'kit_jazz',
-    prog: { bass: 'trombone', chords: 'cuivres_courts', lead: 'trompette', strings: 'clarinette' }, voic: { chords: 'serre' }, floor: { bass: 34, chords: 55, lead: 62, strings: 70 },
+    prog: { bass: 'tuba', chords: 'cuivres_courts', lead: 'trompette', strings: 'clarinette' }, voic: { chords: 'serre' }, floor: { bass: 34, chords: 55, lead: 62, strings: 70 },
     ots: ['cuivres', 'clarinette', 'trompette', 'accordeon'], suites: { i2: '1 57 57 1 / 1 57 57 1', i3: '1 4 1 5 1 4 57 57 / 1 4m 1 5 1 4m 57 57', e2: '4 57 1 / 4m 57 1' }, chant: ['ld', "5.:4 5.:2 1'.:4 5.:2", "3'.:4 1'.:2 5.:6"],
     sec: {
       F: 'kt S.sSssS.SSSS\nbs 1.:6 5,.:2 6,.:2 7,.:2', F2: 'kt S.ssssS.SSSS\nbs 1.:6 5,.:2 6,.:2 7,.:2', F3: 'kt SsssssSsSSSS\nbs 1.:6 5,.:6', F4: 'kt Z.....S...S.\nbs 1!.:6 r:6',
       A: `kt2 S...s.S...s.
         gc B.....B.....
-        bs [1.|5,.] a.....b.....
+        bs [1|5,] a--...b--...
         ch [C3.] ....a.....a.`,
       B: `+A
         kt2 S.s.s.S.sssS
         ld r:24 | 5.:4 5.:2 1'.:4 5.:2 | r:12`,
       C: `+B
-        bs [1.|5,.|3.] a.....b..... | c.....b.....
+        bs [1|5,|3] a--...b--... | c--...b--...
         kt2 S.sssSS.s.s.
         ch [C3.] ..a.a...a.a.
         st r:12 | 5':2 6':2 5':2 3':4 r:2 | r:12 | 2':2 3':2 2':2 5:4 r:2`,

@@ -9,6 +9,8 @@ import { panOf, PARTS, type PartId, soundOf, trackState, trackVoice, volOf } fro
 import { edit, panel, setPart, setTrack, sheet, style } from '../state/store.ts';
 import { Btn, cx, Fader, Pad, Slider, Switch } from './bits.tsx';
 import { PART_NAMES } from './voices.tsx';
+/** De la rythmique aux phrases, comme sur l'écran de jeu. */
+const ORDRE: Track[] = ['drums', 'perc', 'bass', 'chords', 'piano', 'oud', 'strings', 'lead', 'pads', 'back'];
 const SHORT: Record<PartId, string> = { main: 'Main 1', dual: 'Main 2', layer: 'Main 3', left: 'Gauche' };
 /** Écarts en dB par rapport à l'équilibre propre au rythme ; `null` coupe la piste. */
 const MIXES: [nom: string, effet: string, vol: Partial<Record<Track, number | null>>, rev?: Partial<Record<Track, number>>][] = [
@@ -51,7 +53,7 @@ function Strip({ k }: { k: Track | PartId }) {
         onClick={() => (sheet.value = track ? 'track:' + k : 'sound:' + k)}
         aria-label={'Régler ' + (track ? ROLES[k as Track] : PART_NAMES[k as PartId])}
       >
-        <b>{track ? ROLES[k as Track] : SHORT[k as PartId]}</b>
+        <b>{track ? ROLES[k as Track].replace('ussions', 'us.') : SHORT[k as PartId]}</b>
         <small>{v.fr}</small>
       </button>
       <Fader
@@ -90,7 +92,7 @@ export function MixerPage() {
   return (
     <div class="page mixer-page">
       <div class="strips">
-        {TRACKS.filter((k) => used.includes(k) || (k === 'back' && p.drone)).map((k) => (
+        {ORDRE.filter((k) => used.includes(k) || (k === 'back' && p.drone)).map((k) => (
           <Strip k={k} key={k} />
         ))}
         {PARTS.map((k) => (

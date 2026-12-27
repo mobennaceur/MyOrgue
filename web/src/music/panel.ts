@@ -23,8 +23,8 @@ export const PART: Record<Track | 'main' | 'dual' | 'layer' | 'left', number> = 
 };
 /** Niveaux de départ des pistes, mesurés : l'accompagnement entier et une voix de la main droite ont la même force, le limiteur ne travaille que sur les pointes. */
 export const LEVEL: Record<string, number> = {
-  drums: 0.65,
-  perc: 0.68,
+  drums: 0.46,
+  perc: 0.48,
   bass: 0.65,
   oud: 0.53,
   strings: 0.52,

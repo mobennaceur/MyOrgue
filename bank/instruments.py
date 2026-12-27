@@ -366,7 +366,7 @@ def sol(dossier, nuance, alt='N'):
 # ---------- les instruments ----------
 # temps que met chaque instrument à parler, en millisecondes
 PAROLE = dict(guembri=12, guitare=5, guitare_folk=6, guitare_etouffee=5, guitare_rock=6, mandole=8, buzuq=8, saz=8, qanun=6, oud=6, cordes_pincees=8, cordes_courtes=22, cuivres_courts=20, cuivres=30,
-              trompette=25, trombone=28, saxophone=28, saxo_tenor=28, clarinette=26, flute=30, harmonica=30, accordeon=28, accordeon_sec=22, violon=36, kamanja=32, firqa=44, cordes=54, nay=24, mizmar=18, zurna=18, ghaita=16, mezoued=18)
+              trompette=25, trombone=28, tuba=26, saxophone=28, saxo_tenor=28, clarinette=26, flute=30, harmonica=30, accordeon=28, accordeon_sec=22, violon=36, kamanja=32, firqa=44, cordes=54, nay=24, mizmar=18, zurna=18, ghaita=16, mezoued=18)
 
 
 def fabrique(nom, pool):
@@ -475,11 +475,13 @@ def instrument(nom, pool):
             R = [x for x in pool.map(note_anches, [(p, m, o) for p, m in L]) if x]
             P.etale([(q, P.sample(y, ls, le), dict(vlo=v[0], vhi=v[1], loop=1)) for q, y, _, ls, le, _ in R])
         return P
-    if nom in ('trompette', 'trombone', 'saxophone', 'clarinette', 'flute'):
-        d, lo, hi, fs = {'trompette': ('Brass/Trumpet_C', 52, 86, 36000), 'trombone': ('Brass/Trombone', 34, 74, 30000), 'saxophone': ('Winds/Sax_Alto', 48, 84, 36000), 'clarinette': ('Winds/Clarinet_Bb', 50, 92, 34000), 'flute': ('Winds/Flute', 58, 96, 36000)}[nom]
+    if nom in ('trompette', 'trombone', 'tuba', 'saxophone', 'clarinette', 'flute'):
+        d, lo, hi, fs = {'trompette': ('Brass/Trumpet_C', 52, 86, 36000), 'trombone': ('Brass/Trombone', 34, 74, 30000), 'tuba': ('Brass/Bass_Tuba', 28, 62, 26000), 'saxophone': ('Winds/Sax_Alto', 48, 84, 36000), 'clarinette': ('Winds/Clarinet_Bb', 50, 92, 34000), 'flute': ('Winds/Flute', 58, 96, 36000)}[nom]
         mf, ff = sol(d, 'mf'), sol(d, 'ff')
         c = [(espace([(p, m) for m, p in sorted(mf.items())], lo, hi, 3), (0, 84), (1, 0)), (espace([(p, m) for m, p in sorted(ff.items())], lo, hi, 3), (85, 127), (1, 0))]
-        return tenu(nom, c, pool, fs=fs, debut=.5, extra=lambda y, fs, m: plateau(y, fs, 3000, 1.5))
+        # au tuba, les notes fortes durent une seconde et demie : la boucle est plus courte
+        o = dict(debut=.32, mini=.35, maxi=.75, xf=.1, bas=30) if nom == 'tuba' else dict(debut=.5)
+        return tenu(nom, c, pool, fs=fs, extra=lambda y, fs, m: plateau(y, fs, 3000, 1.5), **o)
     if nom == 'saxo_tenor':
         L = lambda s: cherche(f'{VN}Aerophones/Reed Aerophones/Tenor Saxophone/Vibrato/*{s}*.wav', r'_([A-G]#?\d)_', 1)
         q = L('')
@@ -594,4 +596,4 @@ def grattes(P, fs, corps=''):
 
 
 TOUS = ['basse', 'basse_mediator', 'basse_ronde', 'contrebasse', 'guembri', 'guitare', 'guitare_folk', 'guitare_claire', 'guitare_etouffee', 'guitare_saturee', 'guitare_rock', 'piano', 'droit', 'rhodes', 'vibraphone', 'banjo', 'harmonica', 'violon', 'kamanja', 'firqa', 'cordes', 'cordes_courtes', 'cordes_pincees',
-        'accordeon', 'accordeon_sec', 'trompette', 'trombone', 'saxophone', 'saxo_tenor', 'clarinette', 'flute', 'cuivres', 'cuivres_courts', 'qanun', 'nay', 'oud', 'mandole', 'buzuq', 'saz', 'mizmar', 'zurna', 'ghaita', 'mezoued']
+        'accordeon', 'accordeon_sec', 'trompette', 'trombone', 'tuba', 'saxophone', 'saxo_tenor', 'clarinette', 'flute', 'cuivres', 'cuivres_courts', 'qanun', 'nay', 'oud', 'mandole', 'buzuq', 'saz', 'mizmar', 'zurna', 'ghaita', 'mezoued']

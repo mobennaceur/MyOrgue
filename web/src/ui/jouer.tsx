@@ -603,7 +603,7 @@ export function Arrangeur() {
   return (
     <>
       <Btn cls="large" onClick={() => (sheet.value = 'volumes')}>
-        Volumes : batterie, percussions, basse, accords, phrases
+        Volumes de l’orchestre
       </Btn>
       <Seg
         label="Percussions"
