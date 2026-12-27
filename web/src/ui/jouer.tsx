@@ -290,11 +290,21 @@ export function Sections() {
   const on = H.playing.value,
     sec = H.section.value,
     n = H.next.value,
+    arme = H.armed.value,
     groupe = (nom: string, L: number[], fin: boolean) => (
       <div class="groupe" role="group" aria-label={nom + 's'}>
         <small>{nom}</small>
         {L.map((x, i) => (
-          <Pad key={x} tone={fin ? 'grenat' : undefined} on={on && sec === x} blink={n === x && !(on && sec === x)} off={fin && !on} tap={() => go(x)} label={`${nom} ${i + 1}`}>
+          <Pad
+            key={x}
+            tone={fin ? 'grenat' : undefined}
+            // à l'arrêt, l'intro choisie reste allumée jusqu'au départ
+            on={on ? sec === x : !fin && arme === x}
+            blink={on && n === x && sec !== x}
+            off={fin && !on}
+            tap={() => go(x)}
+            label={`${nom} ${i + 1}`}
+          >
             {i + 1}
           </Pad>
         ))}
