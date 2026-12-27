@@ -25,7 +25,7 @@ export const LEVANT: Style[] = [
     src: 'doc',
     about: 'Le rythme le plus joué de la chanson orientale.',
     prog: tarab,
-    ots: ['violon', 'oud', 'org_cairo', 'nay'],
+    ots: ['accordeon', 'violon', 'oud', 'nay'],
     maqam: 'nahawand',
     sec: {
       I: `tb D...D...D.T=TkT= | D.T...T.D...T.tk
