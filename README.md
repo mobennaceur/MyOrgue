@@ -69,6 +69,7 @@ node --no-warnings tools/exporter-styles.mjs
 python3 tests/native/arrangeur.py                        # enchaînements, accords, tous les rythmes
 python3 tests/native/morceaux.py                         # tous les accompagnements, en entier
 node tests/web/premier.mjs                               # premier toucher, son coupé puis rendu par le téléphone
+node tests/web/maj.mjs                                   # une version installée passe à la suivante
 node tests/web/parcours.mjs                              # chaque commande de l'application, dans un navigateur
 node tests/web/bibliotheque.mjs                          # chaque rythme, chaque variante et chaque chanson, écoutés un par un
 tests/iphone/safari.sh build web/dist                    # sur un Mac : Safari, installation, écran verrouillé, sans réseau

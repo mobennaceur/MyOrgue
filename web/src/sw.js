@@ -1,6 +1,7 @@
-/* Hors ligne : l'application est gardée à l'installation. Les banques de sons le sont dès leur première lecture, ou toutes ensemble à la demande. */
+/* Hors ligne : l'application est gardée à l'installation. Les banques de sons le sont dès leur première lecture, ou toutes ensemble à la demande.
+   Les fichiers sont redemandés au serveur : gardés dix minutes par le navigateur, ceux d'avant passeraient sinon pour la nouvelle version. */
 const V = '__VERSION__', SHELL = 'myorgue-' + V, BANK = 'myorgue-sons-__BANK__', FILES = __FILES__, SOUNDS = __SOUNDS__;
-self.addEventListener('install', (e) => e.waitUntil(caches.open(SHELL).then((c) => c.addAll(FILES)).then(() => self.skipWaiting())));
+self.addEventListener('install', (e) => e.waitUntil(caches.open(SHELL).then((c) => c.addAll(FILES.map((f) => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())));
 self.addEventListener('activate', (e) => e.waitUntil(caches.keys().then((k) => Promise.all(k.filter((n) => n.startsWith('myorgue-') && n !== SHELL && n !== BANK).map((n) => caches.delete(n)))).then(() => self.clients.claim())));
 self.addEventListener('message', (e) => {
   if (e.data !== 'sons') return;

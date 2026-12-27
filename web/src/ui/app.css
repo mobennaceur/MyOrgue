@@ -1791,6 +1791,7 @@ div.wide > * + * {
 }
 .view-jouer {
   display: flex;
+  container: jouer / size;
 }
 .jouer {
   flex: 1;
@@ -2640,6 +2641,16 @@ a.btn {
   :root {
     --keys: clamp(104px, 17vh, 140px);
   }
+  .accords {
+    padding-top: 4px;
+    padding-bottom: 4px;
+  }
+  .accords .pad {
+    min-height: 36px;
+  }
+}
+/* La hauteur qui reste vraiment à l'écran de jeu, barres du navigateur et encoches déduites. */
+@container jouer (max-width: 699px) and (max-height: 560px) {
   .jouer {
     gap: 7px;
     padding-top: 6px;
@@ -2673,15 +2684,8 @@ a.btn {
   .variations .pad {
     min-height: 42px;
   }
-  .accords {
-    padding-top: 4px;
-    padding-bottom: 4px;
-  }
-  .accords .pad {
-    min-height: 36px;
-  }
 }
-@media (max-height: 640px) and (orientation: portrait) {
+@container jouer (max-width: 699px) and (max-height: 466px) {
   .affiche .dial,
   .tempo input {
     display: none;
@@ -2689,6 +2693,56 @@ a.btn {
   .affiche {
     grid-template-columns: minmax(0, 1fr);
     padding: 7px 12px;
+  }
+
+  .affiche:not(.avec-morceau) {
+    padding: 8px 12px;
+  }
+  .affiche:not(.avec-morceau) .affiche-titre,
+  .affiche:not(.avec-morceau) .affiche-ligne {
+    display: none;
+  }
+
+  .avec-morceau .frappes {
+    display: none;
+  }
+
+  .avec-morceau ~ .trois .choix-f,
+  .avec-morceau ~ .tempo .stepper .pad {
+    min-height: 38px;
+  }
+  .avec-morceau ~ .transport .pad {
+    min-height: 44px;
+  }
+  .avec-morceau {
+    gap: 4px 12px;
+  }
+}
+@media (max-height: 600px) and (orientation: portrait) {
+  :root {
+    --keys: 96px;
+  }
+  .accords .pad {
+    min-height: 32px;
+  }
+}
+@container jouer (max-width: 699px) and (max-height: 366px) {
+  .affiche:not(.avec-morceau) {
+    display: none;
+  }
+  .choix-f,
+  .tempo .stepper .pad {
+    min-height: 42px;
+  }
+  .transport .pad {
+    min-height: 44px;
+  }
+  .variations .pad {
+    min-height: 38px;
+  }
+  .choix-c small,
+  .avec-morceau ~ .tempo small {
+    display: none;
   }
 }
 /* ---- téléphone couché ---- */
@@ -2948,15 +3002,7 @@ a.btn {
     font-size: 13px;
   }
 }
-@media (max-height: 640px) and (orientation: portrait) {
-  .affiche:not(.avec-morceau) {
-    padding: 8px 12px;
-  }
-  .affiche:not(.avec-morceau) .affiche-titre,
-  .affiche:not(.avec-morceau) .affiche-ligne {
-    display: none;
-  }
-}
+
 @media (min-width: 960px) and (min-height: 541px) {
   :root {
     --keys: clamp(150px, 29vh, 300px);
@@ -2966,11 +3012,7 @@ a.btn {
     padding-right: max(24px, calc((100% - 900px) / 2));
   }
 }
-@media (max-height: 640px) and (orientation: portrait) {
-  .avec-morceau .frappes {
-    display: none;
-  }
-}
+
 /* téléphone couché : l'afficheur est masqué, le morceau ouvert garde son titre et sa fermeture */
 .morceau {
   display: none;
@@ -2982,18 +3024,32 @@ a.btn {
     display: grid;
   }
 }
-@media (max-height: 640px) and (orientation: portrait) {
-  .avec-morceau ~ .trois .choix-f,
-  .avec-morceau ~ .tempo .stepper .pad {
-    min-height: 38px;
-  }
-  .avec-morceau ~ .transport .pad {
-    min-height: 44px;
-  }
-  .avec-morceau {
-    gap: 6px 12px;
-  }
-}
+
 .fiche .rythme-nom {
   padding-right: 14px;
+}
+/* téléphone couché dans un navigateur : ses barres prennent encore de la hauteur */
+@media (orientation: landscape) and (max-height: 372px) {
+  :root {
+    --keys: clamp(88px, 31vh, 116px);
+  }
+  .tabs button {
+    min-height: 28px;
+  }
+  .jouer {
+    row-gap: 4px;
+    padding-top: 4px;
+    padding-bottom: 4px;
+  }
+  .choix-f,
+  .transport .pad {
+    min-height: 34px;
+  }
+  .tempo .stepper .pad,
+  .variations .pad {
+    min-height: 32px;
+  }
+  .accords .pad {
+    min-height: 26px;
+  }
 }
