@@ -6,6 +6,7 @@ import * as O from '../engine/ops.ts';
 import { renderOffline } from '../engine/web.ts';
 import { pack as packStyle, type Style, TRACKS, toQuarter } from '../music/compile.ts';
 import { gmHit, type OutTrack, pairNotes, toGm, wavHeader, writeMidi } from '../music/midi.ts';
+import { ROLES } from '../music/panel.ts';
 import { voice } from '../music/voices.ts';
 import * as db from './db.ts';
 import { centsTable, commands, type Panel, PARTS, trackVoice, voicesOf } from './panel.ts';
@@ -120,22 +121,7 @@ const join = (a: Float32Array[]) => {
 export const refresh = async (): Promise<void> => {
   takes.value = await db.items();
 };
-const NAMES = [
-    'Batterie',
-    'Percussions',
-    'Basse',
-    'Oud',
-    'Cordes',
-    'Nappes',
-    'Mélodie',
-    'Accords',
-    'Piano',
-    'Fond',
-    'Main droite',
-    'Deuxième son',
-    'Couche',
-    'Main gauche',
-  ],
+const NAMES = [...TRACKS.map((t) => ROLES[t]), 'Main droite', 'Deuxième son', 'Couche', 'Main gauche'],
   CHAN = [9, 9, 1, 2, 3, 4, 5, 6, 7, 8, 0, 10, 11, 12];
 /** Fichier MIDI d'une suite de notes relevées par le moteur. */
 export function midiOf(rec: Float32Array, p: Panel, s: Style, title: string, markers: { t: number; text: string }[] = []): Uint8Array<ArrayBuffer> {

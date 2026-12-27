@@ -135,6 +135,8 @@ export async function boot(): Promise<void> {
       // jusqu'à la version 1, la main gauche choisissait les accords ; ils ont maintenant leurs propres touches
       if (pr && !pr.v) q.chord = 0;
       if (!sameStyle(q.style)) q.style = 'maqsum';
+      const v = q.assorti && findStyle(q.style).ots[0];
+      if (v) q.parts.main.v = v;
       panel.value = q;
     }
     if (r) regs.value = [...r.map((x) => x && { ...x, panel: restore(x.panel) }), ...new Array(32).fill(null)].slice(0, 32);
@@ -263,6 +265,7 @@ export function pickStyle(id: string): void {
   edit((p) => {
     p.style = s.id;
     accorde(p, s);
+    if (p.assorti && s.ots[0]) p.parts.main = { ...p.parts.main, ...fresh(), v: s.ots[0] };
     if (!p.lock) p.bpm = s.bpm[2];
     if (!p.keepMix) for (const t of TRACKS) p.tracks[t] = { ...trackState(), mute: p.tracks[t].mute && oudOn(), solo: false };
   });
@@ -314,6 +317,7 @@ export function oneTouch(i: number): void {
   if (!v) return;
   edit((p) => {
     p.parts.main = { ...p.parts.main, ...fresh(), v, on: true };
+    p.assorti = false;
     p.parts.dual.on = false;
     if (i === 3 && s.ots[0]) {
       p.parts.dual = { ...p.parts.dual, ...fresh(), v: s.ots[0], on: true };
@@ -347,7 +351,11 @@ export const setTrack = (k: Track, x: Partial<TrackState>): void =>
   edit((p) => {
     p.tracks[k] = { ...p.tracks[k], ...x };
   });
-export const pickVoice = (k: PartId, id: string): void => setPart(k, { ...fresh(), v: id, on: true });
+export const pickVoice = (k: PartId, id: string): void =>
+  edit((p) => {
+    p.parts[k] = { ...p.parts[k], ...fresh(), v: id, on: true };
+    if (k === 'main') p.assorti = false;
+  });
 // ----- accordage -----
 export function setMaqam(id: string, tonic?: number): void {
   const m = maqamById(id);
@@ -480,7 +488,7 @@ export function oudApply(): void {
   edit((p) => {
     for (const [k, on] of Object.entries(o.parts)) p.tracks[k as Track] = { ...p.tracks[k as Track], mute: !on };
     p.tracks.piano = { ...p.tracks.piano, mute: !o.parts.chords };
-    p.tracks.back = { ...p.tracks.back, mute: !o.parts.pads && !p.drone };
+    p.tracks.back = { ...p.tracks.back, mute: !p.drone };
     p.acmp = true;
   });
 }

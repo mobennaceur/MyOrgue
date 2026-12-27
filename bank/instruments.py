@@ -364,7 +364,17 @@ def sol(dossier, nuance, alt='N'):
 
 
 # ---------- les instruments ----------
+# temps que met chaque instrument à parler, en millisecondes
+PAROLE = dict(guembri=12, guitare=5, guitare_folk=6, guitare_etouffee=5, guitare_rock=6, mandole=8, buzuq=8, saz=8, qanun=6, oud=6, cordes_pincees=8, cordes_courtes=22, cuivres_courts=20, cuivres=30,
+              trompette=25, trombone=28, saxophone=28, saxo_tenor=28, clarinette=26, flute=30, harmonica=30, accordeon=28, accordeon_sec=22, violon=36, kamanja=32, firqa=44, cordes=54, nay=24, mizmar=18, zurna=18, ghaita=16, mezoued=18)
+
+
 def fabrique(nom, pool):
+    P = instrument(nom, pool)
+    return P.resserre(PAROLE[nom] / 1000) if nom in PAROLE else P
+
+
+def instrument(nom, pool):
     tout = (0, 127)
     if nom in ('basse', 'basse_mediator', 'basse_ronde'):
         s = {'basse': 'Finger', 'basse_mediator': 'Pick', 'basse_ronde': 'Vintage'}[nom]

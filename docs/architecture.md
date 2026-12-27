@@ -19,7 +19,7 @@ L'écran est une page web dans les deux cas. Dans l'application native, elle est
 - `theory` contient l'accordage au cent près, la reconnaissance d'accords et l'harmonie modale.
 - `engine` réunit le clavier, l'arrangeur, la lecture des fichiers, la table de mixage et les effets.
 
-**L'arrangeur** lit des styles : onze sections de dix pistes. Une note d'accompagnement n'est pas une hauteur fixe, c'est un degré du maqâm. Quand l'accord ou un quart de ton change, la hauteur est recalculée. Un style arrive avec ses instruments, ses volumes et son tempo, appliqués ensemble au premier temps.
+**L'arrangeur** lit des styles : quinze sections de dix pistes. Une note d'accompagnement n'est pas une hauteur fixe, c'est un degré du maqâm, ou une corde d'un accord dans les rythmes tonals. Une intro ou une fin peut porter sa propre suite d'accords, comptée depuis l'accord joué. La première note de basse après un changement d'accord dit la fondamentale. Quand l'accord ou un quart de ton change, la hauteur est recalculée. Un style arrive avec ses instruments, ses volumes et son tempo, appliqués ensemble au premier temps.
 
 **L'écran** (`web/src`) tient l'état de l'instrument dans un seul objet, le panneau. Une mémoire est une copie de cet objet. À chaque changement, la liste des ordres est recalculée et seule la différence part vers le moteur. Si iOS coupe le son, tout peut donc être rejoué à l'identique.
 
@@ -45,6 +45,14 @@ bs 1:4 r:2 5,:2 1:8      basse : degré, deux-points, durée en pas ; la virgule
 st@ 5:4~ 4:4~ 3:8~       cordes, degrés comptés depuis la tonique, notes liées
 ```
 
-La plupart des rythmes naissent d'une recette (`styles/recettes.ts`) : les frappes de base, l'ensemble et le tempo. `styles/fabrique.ts` en tire les onze sections. `music/repertoire.ts` contient les fiches des chansons et en fait des morceaux.
+Un motif évite de répéter les notes : une liste, puis une lettre par pas, majuscule pour un accent, tiret pour tenir.
+
+```
+bs [1|5,|1'] a.a.b.a.c.a.b.d.    ligne de basse
+ch [C/|C\.|x] a-.bc.b.a-.bc.bc   guitare : vers le bas, vers le haut bref, cordes étouffées
+hm 1:16 6m:16 4:16 57:16 / 1:16 b6:16 4m:16 57:16   suite d'accords, en majeur puis en mineur
+```
+
+Les rythmes arabes naissent d'une recette (`styles/recettes.ts`) : les frappes de base, l'orchestre et le tempo. `styles/orchestre.ts` en tire les quinze sections, sans nappe ni bourdon ; deux rythmes proches n'ont pas le même orchestre. Les rythmes maghrébins, occidentaux, latins et de fête (`maghreb.ts`, `occident.ts`, `latin.ts`, `fete.ts`) sont écrits note par note pour les variations, et `styles/tonal.ts` complète intros, relances et fins dans la manière du genre. `music/repertoire.ts` contient les fiches des chansons et en fait des morceaux.
 
 `web/src/music/compile.ts` traduit ce texte en notes pour le moteur. L'éditeur de l'application modifie les mêmes lignes.

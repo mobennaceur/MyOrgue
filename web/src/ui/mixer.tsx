@@ -1,64 +1,23 @@
-/* Table de mixage : dix pistes d'accompagnement, quatre voix du clavier, sortie générale. */
+/* Table de mixage : les pistes du rythme, les quatre voix du clavier, la sortie générale. */
 import { useEffect, useRef } from 'preact/hooks';
 import * as H from '../engine/host.ts';
 import * as O from '../engine/ops.ts';
 import { TRACKS, type Track } from '../music/compile.ts';
-import { LEVEL, PART } from '../music/panel.ts';
+import { LEVEL, PART, pistesDe, ROLES, trackLevel } from '../music/panel.ts';
 import { FAMILIES, voice, VOICES } from '../music/voices.ts';
 import { panOf, PARTS, type PartId, soundOf, trackState, trackVoice, volOf } from '../state/panel.ts';
 import { edit, panel, setPart, setTrack, sheet, style } from '../state/store.ts';
 import { Btn, cx, Fader, Pad, Slider, Switch } from './bits.tsx';
 import { PART_NAMES } from './voices.tsx';
-export const TRACK_NAMES: Record<Track, string> = {
-  drums: 'Batterie',
-  perc: 'Percus.',
-  bass: 'Basse',
-  oud: 'Oud',
-  strings: 'Cordes',
-  pads: 'Nappes',
-  lead: 'Mélodie',
-  chords: 'Accords',
-  piano: 'Piano',
-  back: 'Fond',
-};
 const SHORT: Record<PartId, string> = { main: 'Main 1', dual: 'Main 2', layer: 'Main 3', left: 'Gauche' };
-const MIXES: [string, string, Partial<Record<Track, number>>, Partial<Record<Track, number>>][] = [
-  [
-    'Tarab classique',
-    'Cordes et qanun devant, batterie coupée',
-    { drums: 0.3, perc: 0.59, bass: 0.61, oud: 0.59, strings: 0.68, chords: 0.59, pads: 0.34, lead: 0.58, piano: 0.34, back: 0.38 },
-    { strings: 0.42, chords: 0.34, oud: 0.24, lead: 0.36 },
-  ],
-  [
-    'Takht intime',
-    'Petit ensemble, proche',
-    { drums: 0, perc: 0.53, bass: 0.51, oud: 0.65, strings: 0.38, chords: 0.59, pads: 0, lead: 0.56, piano: 0, back: 0.26 },
-    { oud: 0.12, chords: 0.16, lead: 0.2, strings: 0.2 },
-  ],
-  [
-    'Mariage',
-    'Percussions et basse en avant',
-    { drums: 0.73, perc: 0.78, bass: 0.73, oud: 0.47, strings: 0.51, chords: 0.56, pads: 0.3, lead: 0.63, piano: 0.47, back: 0.3 },
-    {},
-  ],
-  [
-    'Khaliji',
-    'Mains et tar, cordes larges',
-    { drums: 0.61, perc: 0.77, bass: 0.66, oud: 0.53, strings: 0.61, chords: 0.49, pads: 0.42, lead: 0.51, piano: 0.42, back: 0.34 },
-    { strings: 0.4, perc: 0.16 },
-  ],
-  [
-    'Chanteur devant',
-    'Milieu dégagé pour la voix',
-    { drums: 0.56, perc: 0.56, bass: 0.59, oud: 0.38, strings: 0.42, chords: 0.37, pads: 0.36, lead: 0.31, piano: 0.34, back: 0.32 },
-    {},
-  ],
-  [
-    'Oud devant',
-    'Place libre pour l’oud',
-    { drums: 0.42, perc: 0.53, bass: 0.58, oud: 0, strings: 0.44, chords: 0.31, pads: 0.42, lead: 0.26, piano: 0.26, back: 0.42 },
-    { pads: 0.5, strings: 0.45 },
-  ],
+/** Écarts en dB par rapport à l'équilibre propre au rythme ; `null` coupe la piste. */
+const MIXES: [nom: string, effet: string, vol: Partial<Record<Track, number | null>>, rev?: Partial<Record<Track, number>>][] = [
+  ['Tarab', 'Cordes et vents devant, batterie en retrait', { drums: -9, piano: -3, oud: 1, strings: 3, lead: 2 }, { strings: 0.28, lead: 0.26 }],
+  ['Petit ensemble', 'Proche et sec, sans batterie', { drums: null, perc: -2, bass: -2, piano: -3, oud: 2, strings: -3 }, { oud: 0.05, strings: 0.08, lead: 0.1, chords: 0.05 }],
+  ['Mariage', 'Percussions et basse en avant', { drums: 2, perc: 3, bass: 2, oud: -1, strings: -1, chords: -1, piano: -1 }],
+  ['Percussions seules devant', 'Peau et mains, instruments en retrait', { perc: 3, drums: -2, oud: -4, strings: -5, lead: -4, chords: -5, piano: -5 }],
+  ['Chanteur devant', 'Milieu dégagé pour la voix', { oud: -4, strings: -4, lead: -7, chords: -3, piano: -4 }],
+  ['Oud devant', 'Place libre pour l’oud', { drums: -4, perc: -2, oud: null, strings: -2, lead: -6, chords: -4, piano: -4 }],
 ];
 function Meter({ ch, node }: { ch: number; node: { current: HTMLElement | null } }) {
   useEffect(() => {
@@ -90,26 +49,26 @@ function Strip({ k }: { k: Track | PartId }) {
         type="button"
         class="strip-name"
         onClick={() => (sheet.value = track ? 'track:' + k : 'sound:' + k)}
-        aria-label={'Régler ' + (track ? TRACK_NAMES[k as Track] : PART_NAMES[k as PartId])}
+        aria-label={'Régler ' + (track ? ROLES[k as Track] : PART_NAMES[k as PartId])}
       >
-        <b>{track ? TRACK_NAMES[k as Track] : SHORT[k as PartId]}</b>
+        <b>{track ? ROLES[k as Track] : SHORT[k as PartId]}</b>
         <small>{v.fr}</small>
       </button>
       <Fader
         value={vol}
         set={(x) => set({ vol: x })}
-        label={'Volume ' + (track ? TRACK_NAMES[k as Track] : PART_NAMES[k as PartId])}
+        label={'Volume ' + (track ? ROLES[k as Track] : PART_NAMES[k as PartId])}
         meter={meter}
-        reset={LEVEL[k]}
+        reset={track ? trackLevel(s, k as Track) : LEVEL[k]}
       />
       <Meter ch={PART[k]} node={meter} />
       <output>{Math.round(vol * 100)}</output>
       {track ? (
         <div class="ms">
-          <Pad on={t.mute} tone="grenat" tap={() => set({ mute: !t.mute })} label={'Couper ' + TRACK_NAMES[k as Track]}>
+          <Pad on={t.mute} tone="grenat" tap={() => set({ mute: !t.mute })} label={'Couper ' + ROLES[k as Track]}>
             M
           </Pad>
-          <Pad on={t.solo} tap={() => set({ solo: !t.solo })} label={'Solo ' + TRACK_NAMES[k as Track]}>
+          <Pad on={t.solo} tap={() => set({ solo: !t.solo })} label={'Solo ' + ROLES[k as Track]}>
             S
           </Pad>
         </div>
@@ -124,11 +83,14 @@ function Strip({ k }: { k: Track | PartId }) {
   );
 }
 export function MixerPage() {
-  const p = panel.value;
+  const p = panel.value,
+    s = style.value,
+    // les pistes que ce rythme n'emploie pas n'ont rien à régler
+    used = pistesDe(s);
   return (
     <div class="page mixer-page">
       <div class="strips">
-        {TRACKS.map((k) => (
+        {TRACKS.filter((k) => used.includes(k) || (k === 'back' && p.drone)).map((k) => (
           <Strip k={k} key={k} />
         ))}
         {PARTS.map((k) => (
@@ -197,7 +159,16 @@ export function MixerPage() {
               class="row"
               onClick={() =>
                 edit((q) => {
-                  for (const t of TRACKS) q.tracks[t] = { ...q.tracks[t], vol: vol[t] ?? null, rev: rev[t] ?? null, mute: false, solo: false };
+                  for (const t of TRACKS) {
+                    const v = vol[t];
+                    q.tracks[t] = {
+                      ...q.tracks[t],
+                      vol: v ? Math.min(1, trackLevel(s, t) * 10 ** (v / 20)) : null,
+                      rev: rev?.[t] ?? null,
+                      mute: v === null,
+                      solo: false,
+                    };
+                  }
                 })
               }
             >
@@ -244,7 +215,7 @@ export function TrackEditor({ k }: { k: Track }) {
   return (
     <div class="grid-ed">
       <h3 class="wide">
-        {TRACK_NAMES[k]} : {v.fr}
+        {ROLES[k]} : {v.fr}
       </h3>
       <Slider label="Volume" value={volOf(p, s, k)} min={0} max={1} set={(x) => set({ vol: x })} show={pct} />
       <Slider

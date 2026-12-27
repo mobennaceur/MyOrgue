@@ -339,6 +339,19 @@ class Pack:
     def zone(s, i, root, klo=0, khi=127, vlo=0, vhi=127, rr=(1, 0), gain=1, pan=0, loop=0, excl=0, env=(-1, 0, -1, -1, -1), fc=0):
         s.z.append((klo, khi, vlo, vhi, rr[0], rr[1], loop, excl, root, gain, pan, i, *env, fc))
 
+    def resserre(s, vise):
+        """Met toutes les notes d'un instrument à la même distance du temps : le son atteint la moitié de sa force « vise » secondes après le départ.
+        Une prise réelle commence par un souffle ou une montée d'archet ; laissée telle quelle, elle traînerait derrière la batterie."""
+        gratte = {z[11] for z in s.z if z[1] < 20}
+        for i, (y, ls, le) in enumerate(s.s):
+            if i in gratte:
+                continue
+            e = enveloppe(y, s.fs, .006)[:int(.45 * s.fs)]
+            c = int(np.argmax(e > .5 * e.max())) - int(vise * s.fs)
+            if c > .0015 * s.fs and (not le or ls - c > .05 * s.fs):
+                s.s[i] = (entree(y[c:], s.fs, min(vise * .8, .02)), ls - c if le else ls, le - c if le else le)
+        return s
+
     def etale(s, items, lo=0, hi=127):
         """items : [(note réelle, échantillon, options)] ; chaque note couvre la moitié de l'écart avec ses voisines."""
         roots = sorted({round(r) for r, _, _ in items})

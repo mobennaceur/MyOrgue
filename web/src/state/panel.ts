@@ -64,6 +64,8 @@ export interface Panel {
   drone: boolean;
   droneVol: number;
   parts: Record<PartId, PartState>;
+  /** Le son de la main droite suit le rythme, comme les réglages à une touche d'un arrangeur. S'arrête dès qu'un son est choisi à la main. */
+  assorti: boolean;
   tracks: Record<Track, TrackState>;
   split: number;
   splitOn: boolean;
@@ -134,11 +136,12 @@ export const defaults = (): Panel => ({
   drone: false,
   droneVol: 0.5,
   parts: {
-    main: partState('org_cairo', true),
+    main: partState('accordeon', true),
     dual: partState('violon', false),
     layer: partState('cordes', false),
     left: partState('cordes', false),
   },
+  assorti: true,
   tracks: Object.fromEntries(TRACKS.map((t) => [t, trackState()])) as Record<Track, TrackState>,
   split: 54,
   splitOn: false,
@@ -183,6 +186,9 @@ export function restore(raw: unknown): Panel {
     delete r.fx;
     delete r.tracks;
     r.parts = Object.fromEntries(PARTS.map((k) => [k, { ...d.parts[k], ...(k === 'left' ? {} : { v: r.parts?.[k]?.v ?? d.parts[k].v, on: r.parts?.[k]?.on ?? d.parts[k].on, oct: r.parts?.[k]?.oct ?? 0 }) }])) as Panel['parts'];
+    // l'orgue de synthèse était le son de départ : il laisse la place à l'instrument du rythme, un son choisi à la main reste
+    r.assorti = r.parts.main.v === 'org_cairo';
+    if (r.assorti) r.parts.main.v = d.parts.main.v;
     r.keepMix = false;
     r.drone = false;
     r.gen = GEN;

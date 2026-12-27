@@ -301,6 +301,8 @@ const S: Tonal[] = [
         pn [C3|C3.] a-----b-a-----b-`,
       C: `+B
         kt2 ....S.......S..s
+        ch [C\\.|x|C/.] a.ab.bac.a.b.bac
+        pn [C3|C3.] b..b..a-b..b..a-
         bs [1|5,|1'|7,] a--a--c-a--a--bd
         ld r:32 | 5:2 6:2 5:2 4:2 3:4 4:2 3:2 | 2:2 3:2 2:2 1:4 r:6`,
       D: `+C
@@ -344,9 +346,13 @@ const S: Tonal[] = [
       C: `+B
         cl ......X.....
         bs 1:4 1:2 5,:2 1:2 7,:2
+        dt Tk.kTk.kDk.k
+        ch [C3?.|C3.] a.a.b.a.a.b.
+        pn [c1|c3|c4|c5] a.b.c.d.c.b.
         ld r:24 | 5:2 5:2 6:2 5:2 4:2 3:2 | 4:2 3:2 2:2 1:4 r:2`,
       D: `+C
         dt TktkTktkDktk
+        pn [C\\.|x] b.a.a.b.a.a.
         kt3 h.g.H.h.g.H.
         ch [C3!.|C3.] ..a.b...a.b.
         ld 1':2 7:2 1':2 5:4 r:2 | 6:2 5:2 6:2 4:4 r:2 | 5:2 4:2 5:2 3:2 4:2 2:2 | 3:2 2:2 1:4 r:4`,

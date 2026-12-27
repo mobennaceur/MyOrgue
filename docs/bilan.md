@@ -1,6 +1,26 @@
 # Bilan par phase
 
-Ce bilan distingue ce qui fonctionne, ce qui a été mesuré et ce que personne n'a encore vérifié. Trois contrôles manquent : un vrai iPhone pour la version 2.0, un vrai clavier MIDI, et l'oreille d'un musicien.
+Ce bilan distingue ce qui fonctionne, ce qui a été mesuré et ce que personne n'a encore vérifié. Trois contrôles manquent : un vrai iPhone pour la version 3.0, un vrai clavier MIDI, et l'oreille d'un musicien.
+
+## Version 3.0, 27 décembre 2026
+
+Demande : reconstruire le son et les rythmes au niveau d'un arrangeur du commerce, sans nappe ni bruit ajouté.
+
+Origine des sons artificiels, trouvée à l'examen : une nappe de cordes tenue dans chaque variation, un bourdon permanent, un son de synthèse posé d'office à la main gauche, une salle de concert de 2,2 secondes sur tout, des instruments orientaux calculés, une batterie, une basse et une guitare de FluidR3, et des phrases de violon tirées au hasard par une seule recette commune à tous les rythmes.
+
+Fait :
+
+- 50 banques refaites avec des enregistrements libres : cinq batteries à plusieurs micros, percussions orientales et latines, cinq basses, sept guitares, pianos, archets, vents, cuivres, plectres ;
+- plus aucune nappe ni aucun bourdon dans les rythmes, réverbération courte, silence complet après la dernière note ;
+- 225 rythmes : 74 nouveaux (algériens, marocains, occidentaux, latins, fête), les 151 arabes réorchestrés avec 49 formations différentes ;
+- trois intros, quatre relances et trois fins par rythme, suites d'accords, 22 types d'accord reconnus, voix de guitare, basse sur la fondamentale à chaque changement ;
+- écran : intros, fins, break, Sync Start, Tap Tempo, volume de chaque section, son assorti au rythme.
+
+Comparaison avec la vidéo fournie (rythme « Muted Guitar Pop », 116 par minute) : le rythme « Pop guitare étouffée » a la même répartition à 2 dB près sous 500 Hz et de 2 à 8 kHz, 3 à 5 dB d'écart ailleurs, une dynamique voisine (19 dB contre 17) et un silence plus net entre les notes. Ni ses sons ni son rythme n'ont été copiés.
+
+Contrôlé, rythme par rythme, avec le vrai moteur (`tests/native/rythmes.py`) : les quinze sections sonnent, les intros mènent à la variation, les fins s'arrêtent seules sur la tonique puis dans le silence (moins de −66 dB), les quatre variations diffèrent, cinq accords successifs sont suivis, aucun trou pendant les changements, aucune saturation aux tempos extrêmes, aucune note tenue plus de 0,7 mesure. Aucune paire de rythmes ne dépasse 0,71 de ressemblance sur 1.
+
+Limite : la mesure ne remplace pas l'oreille. L'oud, le buzuq, le saz, le mizmar, la ghaita, le mezoued et le guembri restent des instruments voisins rapprochés, pas des prises d'origine.
 
 ## Version 2.0, 27 décembre 2026
 

@@ -64,6 +64,19 @@ const REPOS: Record<Track, string> = {
 };
 export const styleVoices = (s: Style): Record<Track, string> =>
   Object.fromEntries(TRACKS.map((t) => [t, t === 'perc' ? 'percussions' : t === 'drums' ? (s.kit ?? 'kit_studio') : (s.prog[t] ?? REPOS[t])])) as Record<Track, string>;
+/** Rôle de chaque piste dans l'orchestre. L'instrument change d'un rythme à l'autre, pas le rôle. */
+export const ROLES: Record<Track, string> = {
+  drums: 'Batterie',
+  perc: 'Percussions',
+  bass: 'Basse',
+  chords: 'Accords 1',
+  piano: 'Accords 2',
+  oud: 'Phrases 1',
+  strings: 'Phrases 2',
+  lead: 'Phrases 3',
+  pads: 'Nappes',
+  back: 'Bourdon',
+};
 /** Pistes où le rythme joue au moins une note. */
 export const pistesDe = (s: Style): Track[] => {
   const c = compile(s);

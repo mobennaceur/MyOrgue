@@ -623,6 +623,18 @@ export function Arrangeur() {
           </Btn>
         ))}
       </div>
+      <Switch
+        on={p.assorti}
+        set={(v) =>
+          set((q) => {
+            q.assorti = v;
+            if (v && s.ots[0]) q.parts.main = { ...q.parts.main, v: s.ots[0], on: true };
+          })
+        }
+        hint="Chaque rythme amène son instrument : accordéon, oud, piano, saxophone… Choisir un son à la main l’arrête."
+      >
+        Le son suit le rythme
+      </Switch>
       <h3>Hauteur</h3>
       <div class="deux">
         <Stepper

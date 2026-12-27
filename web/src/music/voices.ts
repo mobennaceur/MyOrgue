@@ -166,7 +166,7 @@ V(
   'percussions',
   'Percussions',
   'rythme',
-  'Darbouka, dohola, riq, bendir, mazhar, tabl, qraqeb, mains, congas, bongos, timbales, claves : frappes enregistrées (FreePats, VCSL, Virtuosity Drums, CC0 ; P. J. Cohen, MusicBrainz, Metzik, CC BY 4.0).',
+  'Darbouka, dohola, riq, bendir, mazhar, tabl, qraqeb, mains, congas, bongos, timbales, claves : frappes enregistrées (FreePats, VCSL, Virtuosity Drums, CC0 ; P. J. Cohen, musicbrain, Metzik, CC BY 4.0).',
   { type: 9, vel: 0.9, release: 0.4 },
   { pack: 'percussions', rev: 0.1 },
 );
@@ -208,7 +208,7 @@ V(
   'Violon oriental',
   'oriental',
   'Violon solo enregistré, VSCO 2 CE (CC0), joué lié avec portamento.',
-  { attack: 0.035, release: 0.16, vel: 0.55, mono: 1, glide: 0.055, scoop: -0.35, scoopT: 0.03 },
+  { attack: 0.012, release: 0.16, vel: 0.55, mono: 1, glide: 0.055, scoop: -0.35, scoopT: 0.03 },
   { pack: 'violon', ar: 'كمان', rev: 0.28 },
 );
 V(
@@ -216,7 +216,7 @@ V(
   'Kamanja',
   'oriental',
   'Violon enregistré (VSCO 2 CE, CC0), timbre serré de la kamanja tenue à la verticale, comme au Maghreb.',
-  { attack: 0.04, release: 0.16, vel: 0.55, mono: 1, glide: 0.07, scoop: -0.5, scoopT: 0.04 },
+  { attack: 0.014, release: 0.16, vel: 0.55, mono: 1, glide: 0.07, scoop: -0.5, scoopT: 0.04 },
   { pack: 'kamanja', ar: 'كمنجة', rev: 0.24 },
 );
 V(
@@ -330,7 +330,7 @@ V(
   'Violons de l’orchestre',
   'cordes',
   'Pupitre de violons enregistré (VSCO 2 CE, CC0), jeu lié à l’unisson.',
-  { attack: 0.05, release: 0.16, vel: 0.55, mono: 1, glide: 0.05, scoop: -0.25, scoopT: 0.04 },
+  { attack: 0.016, release: 0.16, vel: 0.55, mono: 1, glide: 0.05, scoop: -0.25, scoopT: 0.04 },
   { pack: 'firqa', ar: 'كمنجات الفرقة', rev: 0.2 },
 );
 // ----- claviers -----
@@ -372,7 +372,7 @@ V(
   'Ensemble de cordes',
   'cordes',
   'Violoncelles, altos et violons enregistrés (VSCO 2 CE, CC0).',
-  { attack: 0.07, release: 0.26, vel: 0.6 },
+  { attack: 0.03, release: 0.26, vel: 0.6 },
   { pack: 'cordes', ar: 'وتريات', rev: 0.2 },
 );
 V(
@@ -380,7 +380,7 @@ V(
   'Choeurs',
   'cordes',
   'Choeur mixte enregistré (FluidR3, MIT).',
-  { attack: 0.1, release: 0.4, vel: 0.5 },
+  { attack: 0.04, release: 0.4, vel: 0.5 },
   { pack: 'choeur', ar: 'كورال', rev: 0.26 },
 );
 V(
@@ -821,7 +821,7 @@ V(
   'guembri',
   'Guembri',
   'basse',
-  'Grande lyre basse pincée aux doigts (Horse Pulse, Karoryfer, CC0), jouée une dixième plus bas : le son sourd et court du guembri.',
+  'Grande lyre basse pincée aux doigts (Horse Pulse, Karoryfer, CC0), jouée une neuvième plus bas : le son sourd et court du guembri.',
   { decay: 0, release: 0.1, vel: 0.7 },
   { pack: 'guembri', ar: 'كمبري', rev: 0.03 },
 );
@@ -846,7 +846,7 @@ V(
   'Harmonica',
   'vent',
   'Hohner Special 20 enregistré (VCSL, CC0).',
-  { attack: 0.02, release: 0.07, vel: 0.5, mono: 1, glide: 0.03, scoop: -0.6, scoopT: 0.04 },
+  { attack: 0.01, release: 0.07, vel: 0.5, mono: 1, glide: 0.03, scoop: -0.6, scoopT: 0.04 },
   { pack: 'harmonica', ar: 'هارمونيكا', rev: 0.14 },
 );
 V(
@@ -918,7 +918,7 @@ V(
   'Saxophone ténor',
   'vent',
   'Saxophone ténor enregistré avec vibrato (VCSL, CC0).',
-  { attack: 0.02, release: 0.09, vel: 0.6, mono: 1, glide: 0.035, scoop: -0.5, scoopT: 0.04 },
+  { attack: 0.01, release: 0.09, vel: 0.6, mono: 1, glide: 0.035, scoop: -0.5, scoopT: 0.04 },
   { pack: 'saxo_tenor', ar: 'ساكسفون تينور', rev: 0.18 },
 );
 V(

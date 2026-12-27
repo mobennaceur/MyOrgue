@@ -324,7 +324,7 @@ export const RECETTES: Recette[] = [
     'kurd',
     'stambeli',
     'Guembri et chqacheq. Aucune notation publiée trouvée : à valider avec un maalem.',
-    { plus: 'qr O.XO.XO.XO.X\nB: qr2 OxXOxXOxXOxX\nB: cl X..X..X..X..\nC: cl X.XX.XX.XX.X\nD: tl2 D.tT.tD.tT.t' },
+    { plus: 'qr O.XO.XO.XO.X\nB: qr2 OxXOxXOxXOxX\nB: cl X..X..X..X..\nD: cl2 X.XX.XX.XX.X\nD: tl2 D.tT.tD.tT.t' },
   ),
   /* ---------- Oriental ---------- */
   ch(
@@ -602,7 +602,7 @@ export const RECETTES: Recette[] = [
     'husayni',
     'dabke',
     'Trois doums de suite : danse de la Jazira, partagée avec l’Irak.',
-    { vars: [{ id: '2', fr: 'doums séparés', f: 'D.D...D.T...T...' }] },
+    { plus: 'C: rq J.i.J.iJJ.i.J.iJ\nD: cl2 ..Y...Y...Y.Y.Y.', vars: [{ id: '2', fr: 'doums séparés', f: 'D.D...D.T...T...' }] },
   ),
   sy(
     'sy_malfouf',
@@ -1046,7 +1046,7 @@ export const RECETTES: Recette[] = [
     'rast',
     'choeur',
     'Trois temps assis, tar et tabl bahri.',
-    { plus: 'bh D...D.......\ncl X...........' },
+    { plus: 'bh D...D.......\ncl X...........\nC: mr ..t.T...t.T.\nD: cl2 ..Y...Y...Y.\nD: mr2 .t...tkt...t' },
   ),
   kh(
     'kh_naggazi',
@@ -1074,7 +1074,7 @@ export const RECETTES: Recette[] = [
     'rast',
     'choeur',
     'Danse rapide des Dawassir : tar régulier, tabl syncopé.',
-    { plus: 'bh D.....T.D.......\ncl X.......X.......' },
+    { plus: 'bh D.....T.D.......\ncl X.......X.......\nC: mr ..T...T...T..TkT\nD: cl2 ....Y.......Y.Y.\nD: sg X...x...X...x.x.' },
   ),
   kh('ardah', 'Ardah koweïtienne', 'عرضة كويتية', '6/8', 'D.T.D...T...', [46, 86, 62], 'doc', 'rast', 'choeur', 'Danse des sabres, six croches.', {
     vars: [{ id: 'lente', fr: 'à trois temps larges', f: 'D...D...T...' }],

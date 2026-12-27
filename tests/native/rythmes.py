@@ -46,9 +46,13 @@ def controle(id):
             if len(b): dit(int(b[np.argmax(b[:, 0])][3]) % 12 == base, f'{NOMS[i]} ne finit pas sur la tonique')
     arret(); o.run(1)
     # 2. variations réellement différentes
-    def empreinte(i): r = ev[i]; t0 = r[:, 0].min() if len(r) else 0; return {(int(p), int(k), int(round((t - t0) % B / B * 48))) for t, _, p, k, _, _ in r}
+    # comparées mesure par mesure, sur la durée commune aux quatre
+    tout = int(np.lcm.reduce(s['bars'][1:5]))
+    def empreinte(i):
+        r = ev[i]; t0 = r[:, 0].min() if len(r) else 0; n = s['bars'][i]
+        return {(int(p), int(k), int(round(((t - t0) / B + x * n) * 48))) for t, _, p, k, _, _ in r for x in range(tout // n)}
     E = [empreinte(i) for i in range(1, 5)]; M['ecarts'] = [round(1 - len(a & b) / max(1, len(a | b)), 2) for a, b in zip(E, E[1:])]
-    for k, x in enumerate(M['ecarts']): dit(x >= .12, f'{"ABC"[k]} et {"BCD"[k]} presque identiques ({x})')
+    for k, x in enumerate(M['ecarts']): dit(x >= .18, f'{"ABC"[k]} et {"BCD"[k]} presque identiques ({x})')
     M['densite'] = [round(len(ev[i]) / s['bars'][i]) for i in range(1, 5)]
     # 3. fond sonore, pistes tenues
     cmd(CMD_SECTION, SEC_B); cmd(CMD_START); o.run(B); notes(); y = o.run(min(B * 4, 10)); r = notes(); c = court(y); M['fond'] = round(db(np.percentile(c, 5)) - db(rms(y.mean(0))), 1); M['lufs'] = round(lufs(y), 1); M['crete'] = round(db(np.abs(y).max()), 1)

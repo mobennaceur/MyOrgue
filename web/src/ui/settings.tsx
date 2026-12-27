@@ -342,20 +342,24 @@ export function SettingsPage() {
       </div>
       <h2>D’où viennent les sons</h2>
       <p class="note">
-        <b>Enregistrés</b> : violon, cordes, flûte et contrebasse de VSCO 2 Community Edition ; piano de concert, piano droit, darbouka, daf et
-        petites percussions de VCSL (Versilian Studios, domaine public CC0). Accordéon, basse, guitare, piano électrique, choeur et batterie de
-        FluidR3 (Frank Wen, licence MIT).
+        <b>Enregistrés</b> : tous les instruments de l’accompagnement. Naked Drums (Wilkinson Audio, CC BY 4.0) ; Virtuosity Drums, VCSL et VSCO 2 CE
+        (Versilian Studios, CC0) ; Swirly Drums, Meatbass, Shinyguitar, Black and Green Guitars et Horse Pulse (Karoryfer, CC0) ; Meta Open Sound
+        (CC0) ; FreePats (CC0) ; Ganjo et Body Percussion (CC0) ; Salamander Grand Piano (Alexander Holm, CC BY 3.0) ; jRhodes3c, d’après jRhodes3d
+        (Jeffrey Learman, CC BY 4.0) ; TinySOL (Ircam, CC BY 4.0) ; qanun et bendir de Barış Bozkurt (CC0) ; ney d’avnonsen (CC0) et d’ajaysm (CC BY
+        4.0) ; darbouka de P. J. Cohen, riq de musicbrain, mazhar de Metzik (CC BY 4.0) ; choeur de FluidR3 (Frank Wen, MIT). Ces sons ont été coupés,
+        accordés et égalisés.
       </p>
       <p class="note">
-        <b>Modélisés</b> : oud, qanun, buzuq, saz, nay, ney, mizmar et zurna. Ce sont des calculs de cordes et de tuyaux, pas des enregistrements. Le
-        modèle de l’oud vient de Mizan, calibré sur trois ouds réels ; les autres sont des réglages d’auteur.
+        <b>Rapprochés</b> : l’oud est fait de cordes de nylon jouées au plectre ; le buzuq, le saz et le mandole, de cordes d’acier ; le mizmar, la zurna,
+        la ghaita et le mezoued, d’un chalumeau de cornemuse ; le guembri, d’une lyre pincée. Aucun enregistrement libre et complet de ces instruments
+        n’a été trouvé.
       </p>
       <p class="note">
-        <b>Synthèse</b> : orgues, nappes, cuivres et basse synthé, mezoued. Aucune banque d’un clavier du commerce n’est copiée.
+        <b>Synthèse</b> : orgues, nappes et sons synthé, à la main droite seulement. Aucune banque d’un clavier du commerce n’est copiée.
       </p>
       <h2>Limites connues</h2>
       <ul class="plain">
-        <li>Les instruments modélisés n’ont pas la richesse d’un enregistrement : une banque SoundFont d’oud ou de qanun peut les remplacer.</li>
+        <li>Une banque SoundFont d’oud, de buzuq ou de mizmar, si vous en avez une, remplace les sons rapprochés.</li>
         <li>Les rythmes marqués « à valider à l’oreille » sont des versions d’auteur, faute de notation publiée.</li>
         {!isApp() && <li>Écran verrouillé, l’accompagnement continue à partir d’iOS 18.4. Avant cette version, iOS coupe le son.</li>}
         <li>

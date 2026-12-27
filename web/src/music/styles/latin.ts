@@ -20,6 +20,8 @@ const S: Tonal[] = [
         mc xoXoxoXo`,
       C: `+B
         bs [1|5,|3|2] a--bb--a | a--cb--d
+        kt3 hghgHghg
+        ch [C.|C] a..a.a.a | .a.a..a.
         pn [C?] a--.a--- | ..a--.a-
         ld r:16 | r:2 5:1 6:2 1':3 | 7:2 6:1 5:3 r:2`,
       D: `+C
@@ -36,15 +38,18 @@ const S: Tonal[] = [
     percu: 'cj',
     sec: {
       A: `cj B..b..S.B..b..S.
-        mc XxxxXxxxXxxxXxxx
+        mc X.x.X.x.X.x.X.x.
         bs [1|5,] a--..ab-..a---..
         ch [c1|c3|c4|c5] a..b.cd...b.c.d.`,
       B: `+A
+        mc XxxxXxxxXxxxXxxx
         cv X..X...X..X.....
         pn [C?.|C?] a..a...b--......`,
       C: `+B
         cj B..bs.S.B.sb..Ss
         bs [1|5,|1'|7,] a--..ab-.ca---d.
+        ch [c1|c3|c4|c5|c6] a..c.de...c.e.c.
+        pn [C?.|C?] a--.a..b-.a.b--.
         ld r:48 | r:4 5:2 6:2 1':3 6:3 r:2`,
       D: `+C
         cg m.o.S.mOO.m.S.OO
@@ -74,6 +79,8 @@ const S: Tonal[] = [
         kt1 n..nL..nn..nL.lL
         bs [1|5,|1'] a--bb-caa--bb-ca
         kt2 x.xS.xxSx.xS.xSx
+        ou [C3.] aaa.aaa.aaa.aaa.
+        pn [C.] a.aa..a..aa.a...
         ld (1 3 5)!.:3 (1 3 5).:1 r:2 (1 4 6)!.:2 r:8 | r:16 | (7, 2 4).:3 (7, 2 4).:3 (1 3 5)!:4 r:6 | r:16`,
     },
   },
@@ -93,11 +100,15 @@ const S: Tonal[] = [
         ch [C5/.|C4\\.] a..b.b.a..b.b.b.`,
       C: `+B
         kt2 SssSssSsSssSssSs
+        tp r.RrrR.rR.r.RrR.
+        ch [C5/.|C4\\.] a.bb.ba.bb.ba.b.
         cg o.OO.o.OO.o.OO.o
         ld r:48 | 5:3 5:1 6:2 5:2 1':4 r:4`,
       D: `+C
         sf X..X..X.....X.X. | L............... | X..X..X.....X.X. | ................
         kt1 l..lL.L.l..lL.LL
+        ag HHL.LLH.HHL.LL.L
+        cg oOOooOOooOOooOOo
         ld 3':3 3':1 2':2 1':2 2':4 r:4 | r:16 | 2':3 1':1 7:2 6:2 5:4 r:4 | r:16`,
     },
   },
@@ -149,6 +160,7 @@ const S: Tonal[] = [
         ld r:16 | 5:2 6:1 5:2 3:3 | 4:2 3:1 2:2 1:3`,
       D: `+C
         cb X.x.X.x.
+        ch [C4/.|C4\\.] .ba.b.ab | .bab..ab
         bs 1:3 5,:3 1:2 | r:3 5,:3 7,:2
         ld 1':1 2':1 3':2 1':1 6:3 | r:8 | 5:1 6:1 1':2 6:1 5:3 | r:8`,
     },
@@ -173,6 +185,7 @@ const S: Tonal[] = [
         pn [C3.|C3!.] ..a.a.bb`,
       D: `+C
         cb X.xxX.xx
+        pn [C3.|C3!.] .aa..aab
         ld r:8 | 5':1 5':1 6':1 5':1 3':2 r:2 | r:8 | 4':1 3':1 2':2 1':2 r:2
         bs 1:2 1:1 3:1 5:2 6:1 5:1 | 4:2 4:1 3:1 2:2 5,:1 7,:1`.replace('4:2 4:1 3:1 2:2 5,:1 7,:1', '1:2 1:1 3:1 5:2 5,:1 7,:1'),
     },
@@ -216,6 +229,8 @@ const S: Tonal[] = [
         ou [C5!/|C4\\.|x] ....a..b....a.bb`,
       C: `+B
         bs [1|5,|1'|7,] a--..aa-b-.c..ad
+        ch [C!/|C\\.|x|C/.] a..bdcb.a.dbacb.
+        ou [C5!/|C4\\.|x] ..a...b.a...b.ab
         cj B..sS.B.S.sbB.Ss
         ld r:48 | 5:1 6:1 5:1 4:1 3:2 4:2 5:4 r:4`,
       D: `+C
@@ -240,10 +255,12 @@ const S: Tonal[] = [
         cg m.S.m.OOm.S.m.OO`,
       C: `+B
         bs [1|5,|3] a---c---b---b.b.
+        tl T..TT.D.TT.TD.DD
         ld [1|3|5|1'] abcdcbcbabcdcbcb | ................
         pn [(1 1' 3')|(3 5)|(5, 5)] a..bc..b.c.b.c.b`,
       D: `+C
         cb X...X...X...X.X.
+        pn [(1 1' 3')|(3 5)|(5, 5)|(2 4)] a.bcab.c.d.cbd.b
         st r:16 | (1 3 5)!.:2 r:1 (1 3 5).:1 r:2 (1 4 6).:2 r:8
         ld [1|3|5|1'|6|4] abcdcbcbabcdcbcb | afedefefbcdcb...`,
     },
@@ -256,19 +273,23 @@ const S: Tonal[] = [
     percu: 'bg',
     sec: {
       A: `bg H.hhH.hhH.hhL.ll
-        ca X.xxX.xxX.xxX.xx
+        ca x.x.x.x.x.x.x.x.
         bs [1|3|5] a-..b-..c-......
-        ou [c3|c4|c5|c6] a.bcb.cda.bcb...`,
+        ou [c3|c4|c5|c6] a.b.c.b.a.b.c...`,
       B: `+A
+        ca X.xxX.xxX.xxX.xx
+        ou [c3|c4|c5|c6] a.bcb.cda.bcb...
         kt1 K.......K.......
         ch [C4\\.|x] ..a...a...a.b.b.`.replace('kt1 K.......K.......\n        ', ''),
       C: `+B
         bs [1|3|5|6] a-..b-..c-..d.c.
+        cb X.x.X.x.X.x.X.x.
+        ch [C4\\.|x|C4/.] ..ac..a.b.ac..ac
         ld r:48 | 5:2 6:1 5:1 3:2 5:2 1':4 r:4`,
       D: `+C
         bg HhhhHhhhHhhhLlLl
         ou [c3|c4|c5|c6] abcdcbcdabcdcbcb
-        cb ............X... | ............X.X.
+        cb X.xxX.x.X.xxX.X.
         ld r:16 | r:8 3':1 2':1 1':2 2':4 | r:16 | 7:2 6:1 5:1 4:2 3:2 2:4 r:4`,
     },
   },
@@ -310,9 +331,14 @@ const S: Tonal[] = [
         kt2 ..s...ss
         pn [C3.] ..a.a.a.`,
       C: `+B
+        kt2 ..s.s.ss
+        bs [1|5,|3|6,] a-ac-b-d
+        ch [C3.|C3?.] ab.aab.a
         ld r:16 | 5:1 6:1 5:1 3:1 5:2 1':2 | 7:1 6:1 5:1 4:1 3:2 r:2`,
       D: `+C
         kt2 s.sSs.sS
+        pn [C3.] .aa.a.aa
+        ch [C3.|C3?.] a.baab.a
         st r:4 3:1 4:1 5:2 | r:8 | r:4 2:1 3:1 1:2 | r:8
         ld 1':1 2':1 3':2 2':1 1':1 6:2 | r:8 | 5:1 6:1 1':2 6:1 5:1 3:2 | r:8`,
     },
@@ -334,6 +360,8 @@ const S: Tonal[] = [
       C: `+B
         kt1 K..k....K..k..k.
         bs [1|5,|1'|7,] a--..aa-a--.b-cd
+        ch [C4\\.|x|C4/.] .bab..ab.bab..ab
+        pn [C?|C.] a-----a---a-b...
         ld r:48 | 5:3 6:1 1':4 6:2 5:2 3:2 r:2`,
       D: `+C
         kt2 ...S..S....S..S.
@@ -359,6 +387,8 @@ const S: Tonal[] = [
       C: `+B
         kt4 ....C.......C...
         bs [1|5,|1'|3|7,] a..a..b.d..b.ce.
+        ch [C4\\.|x|C4/.] a.bca.bca.bca.bc
+        pn [C3.] .a..a.a..a..a.a.
         ld r:32 | (1 3 5).:3 (1 3 5).:3 (1 4 6).:2 (1 3 5):4 r:4 | r:16`,
       D: `+C
         kt3 h.H.h.H.h.H.h.H.
@@ -388,6 +418,8 @@ const S: Tonal[] = [
       D: `+C
         kt3 h.H.h.H.h.H.h.H.
         cb X...X...X...X...
+        ch [C!/|C\\.|x|C/.] a.dbacbbda.bacbb
+        pn [C3.|C3] a..a..b.a..a..b.
         st (1 3 5)!.:2 r:1 (1 3 5).:1 r:12 | r:16 | (1 4 6)!.:2 r:1 (1 4 6).:1 r:2 (1 3 5).:2 r:8 | r:16
         ld r:16 | r:6 5:2 6:2 1':4 r:2 | r:16 | 7:3 6:1 5:4 3:4 r:4`,
     },
@@ -408,6 +440,8 @@ const S: Tonal[] = [
       C: `+B
         kt4 ....C.......C...
         bs [1|5,|3] a-----a-c--...b-
+        ch [c1|c3|c4|c5] a..c..d.b..d..c.
+        pn [C3.] ...a..a....a..a.
         ld r:48 | 5:3 3:3 5:2 6:4 5:4`,
       D: `+C
         kt3 hgghgghghgghgghg

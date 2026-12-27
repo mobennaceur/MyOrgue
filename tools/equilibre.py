@@ -17,6 +17,8 @@ def lufs(y, sr=48000):
     r = -.691 + 10 * np.log10(g.mean()) - 10; g = p[L > r]
     return float(-.691 + 10 * np.log10(g.mean()))
 
+nom = lambda n: next((v['id'] for v in VO if v['n'] == int(n)), '')
+
 def bandeleger(ids, sr=48000):
     """Ne charge que les sons nécessaires à ces rythmes."""
     o = Orgue(sr); n = {int(c[2]) for i in ids for c in ST[i]['cmds'] if c[0] == CMD_PART_PROG}
@@ -36,11 +38,13 @@ def mesure(id):
         for sec in (SEC_B, SEC_D):
             o.cmd(CMD_CH_PARAM, i, CH_SOLO, 1); o.cmd(CMD_SECTION, sec); o.cmd(CMD_START); L.append(lufs(o.run(min(7, max(2.2, bar(s) * s['bars'][sec]))))); o.cmd(CMD_STOP); o.run(.35); o.cmd(CMD_CH_PARAM, i, CH_SOLO, 0)
         L = [x for x in L if x > -58]
-        if L: r[t] = round(float(10 ** ((BUT[t] - max(np.mean(L), max(L) - 1.5)) / 40)), 3)  # le volume du moteur agit au carré
+        # une contrebasse ou un guembri accompagne ; une basse électrique porte le rythme avec la batterie
+        but = BUT[t] - (1.8 if t == 'bass' and ST[id]['harm'] == 'modal' and not any(c[0] == CMD_PART_PROG and c[1] == OP_BASS and nom(c[2]).startswith('basse') for c in ST[id]['cmds']) else 0)
+        if L: r[t] = round(float(10 ** ((but - max(np.mean(L), max(L) - 1.5)) / 40)), 3)  # le volume du moteur agit au carré
     return id, r
 
 if __name__ == '__main__':
-    P = R + '/web/src/music/styles/niveaux.json'; ids = sys.argv[1:] or list(ST); old = json.load(open(P)) if sys.argv[1:] else {}
+    P = R + '/web/src/music/styles/niveaux.json'; ids = sys.argv[1:] or list(ST); old = json.load(open(P))  # les styles exportés portent déjà ces corrections : la mesure les complète
     with Pool(os.cpu_count()) as pool:
         for id, r in pool.imap_unordered(mesure, ids, 4):
             o = old.get(id, {}); old[id] = {t: round(max(.35, min(2.2, k * o.get(t, 1))), 3) for t, k in r.items()}

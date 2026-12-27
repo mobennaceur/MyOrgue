@@ -22,17 +22,15 @@ await power(p);
 await ecoute(p);
 // ----- rythmes -----
 await onglet('Rythmes');
-const familles = ['Tunisien', 'Oriental', 'Libanais', 'Syrien', 'Égyptien', 'Khaliji', 'Libyen'];
+const familles = ['Tunisien', 'Oriental', 'Libanais', 'Syrien', 'Égyptien', 'Khaliji', 'Libyen', 'Algérien', 'Marocain', 'Occidental', 'Latin', 'Fête et mariage'];
 ok(
   'familles dans l’ordre demandé',
-  JSON.stringify((await p.locator('.familles b').allInnerTexts()).slice(0, 7)) === JSON.stringify(familles),
+  JSON.stringify((await p.locator('.familles b').allInnerTexts()).slice(0, familles.length)) === JSON.stringify(familles),
   (await p.locator('.familles b').allInnerTexts()).join(', '),
 );
-const page = await p.locator('body').innerText();
-ok('aucune famille algérienne ou marocaine', !/alg[ée]ri|maroc/i.test(page));
 let total = 0,
   nv = 0;
-for (const f of familles) {
+for (const f of process.env.FAMILLE ? [process.env.FAMILLE] : familles) {
   await p.getByRole('tab', { name: new RegExp(f + '$') }).click();
   const L = p.locator('.rythme'),
     n = await L.count(),

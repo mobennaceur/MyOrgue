@@ -132,9 +132,10 @@ def orientales(SRC):
     sh = [F(f'HDrumS_Hit_v3_rr{r}_Sum') for r in (1, 2)]
     lm = [F(f'HDrumL_HitMuted_v3_rr{r}_Sum') for r in (1, 2)]
     peau = lambda y, g=8: clair(y, 1800, g)
-    poser(P, 20, [(0, 66, [peau(y, 4) for y in dl2]), (67, 127, [peau(y, 5) for y in dl])], -.5, pan=-.18, seuil=-46, maxi=.8)
-    poser(P, 21, [(0, 127, [peau(transpose(y, 2), 9) for y in sm])], -4, pan=-.18, maxi=.3)
-    poser(P, 22, [(0, 127, [peau(transpose(fondu(y[:int(.16 * FS)], FS, .08), 3.4), 9) for y in sm])], -8, pan=-.18, maxi=.18)
+    DOUM, TAK = (-40, -1.2, -13, -14, -14, -16, -21, -27, -37), (-55, -28, -12, -7, -6, -6, -8.5, -12.5, -20)
+    poser(P, 20, [(0, 66, vise([peau(y, 4) for y in dl2], DOUM)), (67, 127, vise([peau(y, 5) for y in dl], DOUM))], -.5, pan=-.18, seuil=-46, maxi=.8)
+    poser(P, 21, [(0, 127, vise([peau(transpose(y, 2), 9) for y in sm], TAK, .8))], -4, pan=-.18, maxi=.3)
+    poser(P, 22, [(0, 127, vise([peau(transpose(fondu(y[:int(.16 * FS)], FS, .08), 3.4), 9) for y in sm], TAK, .8))], -8, pan=-.18, maxi=.18)
     mz = rq(103)[-3:]
     cg = lambda i, t=.4: un(cy4[i % len(cy4)], -2, t)
     poser(P, 23, [(0, 127, [marie((clair(y, 1500, 6), 1), (cg(i), .24)) for i, y in enumerate(mz)])], -.5, pan=-.24, seuil=-42, maxi=.7)
@@ -148,10 +149,10 @@ def orientales(SRC):
         timbre = [attaque(coupe_bas(une(lire(SRC + '/naked/' + x['mics']['bot'][0])[0]), FS, 1500), FS) for x in J if x['key'] == 38 and x['lo'] in (28, 53)][:5]
     gres = lambda i, t: amortit(timbre[i % len(timbre)], FS, .02, t)
     bd = [un(liste(f'{R}percussion/101_*')[0])] + [transpose(y, d) for y, d in zip(dl, (1.2, 1.4))]
-    poser(P, 26, [(0, 127, [marie((clair(amortit(y, FS, .1, .7), 1500, 5), 1), (gres(i, .5), .17)) for i, y in enumerate(bd)])], 0, pan=-.16, seuil=-44, maxi=.75)
+    poser(P, 26, [(0, 127, vise([marie((clair(amortit(y, FS, .1, .7), 1500, 5), 1), (gres(i, .5), .24)) for i, y in enumerate(bd)], (-38, -1, -14, -18, -19, -21, -24, -28, -36)))], 0, pan=-.16, seuil=-44, maxi=.75)
     bt = [un(liste(f'{R}percussion/102_*')[0])] + [transpose(y, 1) for y in sh]
-    poser(P, 27, [(0, 127, [marie((clair(amortit(y, FS, .05, .4), 1800, 8), 1), (gres(i + 2, .3), .34)) for i, y in enumerate(bt)])], -3, pan=-.16, seuil=-46, maxi=.45)
-    poser(P, 28, [(0, 127, [marie((clair(fondu(y[:int(.14 * FS)], FS, .08), 1800, 8), 1), (gres(i, .15), .3)) for i, y in enumerate([transpose(y, 1.6) for y in sm[:3]])])], -7, pan=-.16, maxi=.18)
+    poser(P, 27, [(0, 127, vise([marie((clair(amortit(y, FS, .05, .4), 1800, 8), 1), (gres(i + 2, .3), .4)) for i, y in enumerate(bt)], (-45, -18, -12, -7, -6, -7, -10, -13, -20), .8))], -3, pan=-.16, seuil=-46, maxi=.45)
+    poser(P, 28, [(0, 127, vise([marie((clair(fondu(y[:int(.14 * FS)], FS, .08), 1800, 8), 1), (gres(i, .15), .34)) for i, y in enumerate([transpose(y, 1.6) for y in sm[:3]])], (-52, -34, -14, -7, -5, -7, -10, -13, -20), .8))], -7, pan=-.16, maxi=.18)
     # ---------- gros tambours à deux peaux : mailloche d'un côté, baguette fine de l'autre ----------
     B = lambda v, r: un(f'{M}Bass Drum 1/BDrumNew_hit_v{v}_rr{r}_Sum.wav')
     bois = [un(p) for p in liste(N + 'Membranophones/Struck Membranophones/Snare Drum, Rope Tension/**/*stick_Main*.wav', N + 'Membranophones/Struck Membranophones/Snare Drum, Rope Tension/RopeSnare_stick_Main*.wav')]
@@ -164,22 +165,22 @@ def orientales(SRC):
     poser(P, 31, [(0, 127, st)], -3.5, pan=.02, maxi=.22)
     poser(P, 32, [(0, 127, [fondu(y[:int(.12 * FS)], FS, .07) for y in st[2:]])], -9, pan=.02, maxi=.14)
     poser(P, 98, [(0, 127, [marie((amortit(B(5, r), FS, .12, .7), 1), (peau(transpose(dl[r - 1], -4), 4), .5)) for r in (1, 2)])], .5, seuil=-46, maxi=.8)
-    poser(P, 99, [(0, 127, [peau(transpose(y, 2), 8) for y in lm])], -3, maxi=.35)
+    poser(P, 99, [(0, 127, vise([peau(transpose(y, 2), 8) for y in lm], (-41, -7, -9, -9, -8, -8.5, -11, -15.5, -24), .8))], -3, maxi=.35)
     # tar khaliji : grand cadre sans cymbalettes
-    poser(P, 94, [(0, 127, [peau(amortit(transpose(y, -1.8), FS, .12, .8), 5) for y in dl])], 0, pan=-.2, seuil=-46, maxi=.9)
-    poser(P, 95, [(0, 127, [peau(transpose(y, 4.5), 9) for y in lm])], -3.5, pan=-.2, maxi=.3)
-    poser(P, 96, [(0, 127, [peau(transpose(fondu(y[:int(.16 * FS)], FS, .09), 6.5), 9) for y in lm])], -8, pan=-.2, maxi=.17)
+    poser(P, 94, [(0, 127, vise([peau(amortit(transpose(y, -1.8), FS, .12, .8), 5) for y in dl], DOUM))], 0, pan=-.2, seuil=-46, maxi=.9)
+    poser(P, 95, [(0, 127, vise([peau(transpose(y, 4.5), 9) for y in lm], TAK, .8))], -3.5, pan=-.2, maxi=.3)
+    poser(P, 96, [(0, 127, vise([peau(transpose(fondu(y[:int(.16 * FS)], FS, .09), 6.5), 9) for y in lm], TAK, .8))], -8, pan=-.2, maxi=.17)
     # ---------- petits tambours ----------
     bh = liste(VP + 'bongoh/*.wav')
     bl = liste(VP + 'bongol/*.wav')
     ch = lambda L, a: [L[int(len(L) * q)] for q in a]
-    poser(P, 90, [(0, 127, [marie((un(p, 1.5), 1), (un(doom[i], 5), .5)) for i, p in enumerate(ch(bl, (.6, .72, .85)))])], -2, pan=.05, maxi=.25)
-    poser(P, 91, [(0, 127, [marie((un(p, 2), 1), (un(tak[i], 4), .6)) for i, p in enumerate(ch(bh, (.6, .72, .85)))])], -3.5, pan=.05, maxi=.2)
-    poser(P, 92, [(0, 127, [un(p, 3, .1) for p in ch(bh, (.45, .55, .65))])], -8, pan=.05, maxi=.12)
-    poser(P, 109, [(0, 127, [marie((un(p, 3), 1), (un(bl[int(len(bl) * .7)], 4), .5)) for p in doom[2:5]])], -3, pan=.3, maxi=.22)
+    poser(P, 90, [(0, 127, vise([marie((un(p, 1.5), 1), (un(doom[i], 5), .5)) for i, p in enumerate(ch(bl, (.6, .72, .85)))], (-56, -42, -5, -4, -8, -13, -18, -24, -33), .8))], -2, pan=.05, maxi=.25)
+    poser(P, 91, [(0, 127, vise([marie((un(p, 2), 1), (un(tak[i], 4), .6)) for i, p in enumerate(ch(bh, (.6, .72, .85)))], (-60, -50, -22, -9, -4.5, -5.5, -8, -12, -20), .8))], -3.5, pan=.05, maxi=.2)
+    poser(P, 92, [(0, 127, vise([marie((un(p, 3, .1), 1), (un(tak[i], 5, .1), .35)) for i, p in enumerate(ch(bh, (.45, .55, .65)))], (-60, -50, -26, -8, -4.5, -6, -10, -15, -24), .8))], -8, pan=.05, maxi=.12)
+    poser(P, 109, [(0, 127, vise([marie((un(p, 3), 1), (un(bl[int(len(bl) * .7)], 4), .5)) for p in doom[2:5]], (-52, -40, -3, -10, -9, -12, -16, -22, -31), .8))], -3, pan=.3, maxi=.22)
     poser(P, 110, [(0, 127, [un(p, 6, .16) for p in tak[:3]])], -5, pan=.3, maxi=.18)
-    poser(P, 104, [(0, 127, [transpose(y, -1) for y in timb('timb14', 4) + timb('timb14', 3)])], -3, pan=-.3, maxi=.45)
-    poser(P, 105, [(0, 127, [transpose(y, 2) for y in timb('timb13', 3) + timb('timb13', 2)])], -4, pan=-.26, maxi=.35)
+    poser(P, 104, [(0, 127, vise([transpose(y, -1) for y in timb('timb14', 4) + timb('timb14', 3)], (-54, -25, -2.5, -12, -12, -14, -18, -25, -36), .8))], -3, pan=-.3, maxi=.45)
+    poser(P, 105, [(0, 127, vise([transpose(y, 2) for y in timb('timb13', 3) + timb('timb13', 2)], (-50, -45, -4, -6, -9, -11, -14, -19, -30), .8))], -4, pan=-.26, maxi=.35)
     # ---------- métal, mains, grains ----------
     fc = un(I + 'Finger Cymbals/Fing_Cymb.wav')
     poser(P, 84, [(0, 127, [transpose(fc, d) for d in (0, .25)])], -13, pan=.36, excl=3, maxi=1.1, bas=700, seuil=-46)

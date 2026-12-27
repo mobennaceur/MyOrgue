@@ -191,6 +191,18 @@ export function orne(bar: string, niveau: 0 | 1 | 2 | 3): string {
   }
   return a.join('');
 }
+/** Frappes légères posées juste après une frappe forte : le tambour se répond, au lieu de prendre son élan. */
+export function echo(bar: string): string {
+  const a = [...bar];
+  for (let i = 0; i < a.length; i++) {
+    if (!forte(bar[i])) continue;
+    let L = 0;
+    while (i + 1 + L < a.length && bar[i + 1 + L] === '.') L++;
+    if (L >= 2) a[i + 1] = 'k';
+    if (L >= 4) a[i + 2] = 't';
+  }
+  return a.join('');
+}
 export interface Mesure {
   n: number;
   /** Pas par temps et par croche. */
@@ -286,7 +298,7 @@ function ligneAccords(regle: Accords, bar: string, m: Mesure, niv: number, i: nu
       for (const at of [...D, ...T]) if (at % m.croche && !L.some((p) => Math.abs(p.at - at) < 1)) L.push({ at, d: 'C4\\.', max: 1 });
       return pose(L, m.n, m.spb);
     case 'arpege': {
-      const o = ternaire ? ['c1', 'c3', 'c4', 'c5', 'c4', 'c3'] : ['c1', 'c3', 'c4', 'c3', 'c5', 'c3', 'c4', 'c3'];
+      const o = ternaire ? (niv === 2 ? ['c1', 'c4', 'c3', 'c5', 'c3', 'c4'] : ['c1', 'c3', 'c4', 'c5', 'c4', 'c3']) : niv === 2 ? ['c1', 'c4', 'c3', 'c5', 'c4', 'c3', 'c5', 'c4'] : ['c1', 'c3', 'c4', 'c3', 'c5', 'c3', 'c4', 'c3'];
       for (let at = 0, k = 0; at < m.n; at += m.croche, k++) L.push({ at, d: o[k % o.length] + (k ? '?' : ''), max: m.croche * 2 });
       return pose(L, m.n, m.croche * 2);
     }
@@ -296,7 +308,7 @@ function ligneAccords(regle: Accords, bar: string, m: Mesure, niv: number, i: nu
       return pose(L, m.n, m.spb);
     default: { // qanun : octaves brisées, accentuées sur les frappes fortes ; une descente termine la phrase
       const pas = vite || m.croche < 2 ? m.croche : m.croche / 2,
-        o = ['1', '5', "1'", '5'],
+        o = niv === 2 ? ["1'", '5', '3', '5'] : ['1', '5', "1'", '5'],
         run = niv >= 3 && i === N - 1 ? m.n - Math.min(m.n / 2, 8 * pas) : m.n;
       for (let at = 0, k = 0; at < run; at += pas, k++) {
         const c = bar[at];
@@ -314,6 +326,14 @@ function ligneRiff(regle: Riff, bar: string, m: Mesure, niv: number, i: number, 
   const S = espacees(frappes(bar, /[DTSK]/), m.croche),
     L: Place[] = [];
   if (regle === 'octaves') {
+    // variation C : l'octave se brise, le grave puis sa réponse une croche plus loin
+    if (niv === 2) {
+      S.slice(0, 6).forEach((at, k) => {
+        L.push({ at, d: bar[at] === 'D' ? '1,' : k % 2 ? '5' : "1'", max: m.croche });
+        if (bar[at] === 'D' && at + m.croche < m.n && !S.some((x) => Math.abs(x - at - m.croche) < m.croche)) L.push({ at: at + m.croche, d: '1?', max: m.croche });
+      });
+      return pose(L, m.n, m.spb);
+    }
     S.slice(0, niv ? 6 : 3).forEach((at, k) => L.push({ at, d: niv >= 3 ? (bar[at] === 'D' ? '(1, 1)' : k % 2 ? '(5, 1)' : '(5, 5)') : bar[at] === 'D' ? '1,' : k % 2 ? (niv >= 2 ? "1'" : '1') : '5,' }));
     return pose(L, m.n, m.spb);
   }
@@ -321,16 +341,19 @@ function ligneRiff(regle: Riff, bar: string, m: Mesure, niv: number, i: number, 
     for (let at = 0; at < m.n; at += m.croche) {
       const c = bar[at];
       if (c === 'D') L.push({ at, d: '1,!' });
-      else if (forte(c)) L.push({ at, d: niv >= 3 ? '(1 5)' : '1' });
-      else if (niv >= 1 && !vite) L.push({ at, d: niv >= 2 && (at / m.croche) % 4 === 3 ? '7,?' : '5,?' });
+      else if (!niv && frappes(bar, /D/).length) continue;
+      else if (forte(c)) L.push({ at, d: niv >= 3 ? '(1 5)' : niv === 2 && L.length % 3 === 2 ? '5' : '1' });
+      else if (niv >= 1 && !vite) L.push({ at, d: niv === 2 ? ((at / m.croche) % 2 ? '7,?' : '1?') : niv > 2 && (at / m.croche) % 4 === 3 ? '7,?' : '5,?' });
     }
     return pose(L, m.n, m.croche);
   }
   if (regle === 'golfe') {
     for (let at = 0; at < m.n; at += m.croche) {
       const c = bar[at];
-      if (forte(c)) L.push({ at, d: c === 'D' ? (niv >= 3 ? '(1, 5,)!' : '1,!') : niv >= 3 ? '(1 5)' : '1' });
-      else if (niv >= 2) L.push({ at, d: niv >= 3 && (at / m.croche) % 2 ? '5,?' : '1,?' });
+      // variation A : les doums et la dernière frappe claire, rien d'autre
+      if (!niv && c !== 'D' && at !== Math.max(...S)) continue;
+      if (forte(c)) L.push({ at, d: c === 'D' ? (niv >= 3 ? '(1, 5,)!' : '1,!') : niv >= 3 ? '(1 5)' : niv === 2 && L.length % 2 ? '5' : '1' });
+      else if (niv >= 2) L.push({ at, d: niv >= 3 && (at / m.croche) % 2 ? '5,?' : niv === 2 && (at / m.croche) % 2 ? '7,?' : '1,?' });
     }
     if (niv >= 1 && i % 2) {
       const f = m.n - Math.min(m.n / 2, 3 * m.croche);
@@ -347,7 +370,7 @@ function ligneRiff(regle: Riff, bar: string, m: Mesure, niv: number, i: number, 
       ['1', '3', '2', '1', '7,', '1'],
     ],
     c = C[(tour + (i >> 1)) % C.length];
-  S.slice(0, niv ? 6 : 4).forEach((at, k) => L.push({ at, d: c[k % c.length] + (bar[at] === 'D' ? '!' : '') }));
+  S.slice(0, niv ? 6 : Math.min(3, Math.ceil(S.length / 2))).forEach((at, k) => L.push({ at, d: c[k % c.length] + (bar[at] === 'D' ? '!' : '') }));
   return pose(L, m.n, m.croche);
 }
 /** Place une phrase sur la mesure : notes espacées régulièrement, chacune posée sur une frappe ou sur un temps. */
@@ -394,17 +417,19 @@ function roulement(n: number, m: Mesure, kit: string): string {
     .slice(-n)
     .replace(/S/g, kit === 'tb' || kit === 'dt' ? 'S' : 'T');
 }
-const riq = (bar: string, m: Mesure, fort: boolean): string =>
-  [...bar].map((c, i) => (/[TSK]/.test(c) ? 'J' : c === 'D' ? 'j' : i % m.croche === 0 ? 'i' : fort && i === m.n - 1 ? 'j' : '.')).join('');
+const riq = (bar: string, m: Mesure, fort: boolean, roule = false): string =>
+  [...bar].map((c, i) => (/[TSK]/.test(c) ? 'J' : c === 'D' ? 'j' : i % m.croche === 0 || (roule && i % m.spb === m.spb - 1) ? 'i' : fort && i === m.n - 1 ? 'j' : '.')).join('');
 const parBeat = (bar: string, m: Mesure, a: string, b: string): string =>
   [...bar].map((_, i) => (i % m.spb === 0 ? a : i % m.croche === 0 ? b : '.')).join('');
-function tempsDe(kit: string, bar: string, m: Mesure, fort: boolean): string {
-  if (kit === 'rq') return riq(bar, m, fort);
-  if (kit === 'cl') return [...bar].map((c) => (/[TS]/.test(c) ? (fort ? 'X' : 'x') : '.')).join('');
-  if (kit === 'qr') return parBeat(bar, m, 'O', 'x');
+function tempsDe(kit: string, bar: string, m: Mesure, fort: boolean, roule = false): string {
+  if (kit === 'rq') return riq(bar, m, fort, roule);
+  // « roule » : les mains se partagent en deux groupes, les métaux et les cadres ajoutent la double croche qui mène au temps
+  if (kit === 'cl') return [...bar].map((c, i) => (/[TS]/.test(c) ? (fort ? 'X' : 'x') : roule && i % m.spb === m.croche && m.spb > m.croche && !forte(c) ? 'Y' : '.')).join('');
+  const leve = (i: number) => roule && m.croche > 1 && i % m.spb === m.spb - 1;
+  if (kit === 'qr') return [...parBeat(bar, m, 'O', 'x')].map((c, i) => (c === '.' && leve(i) ? 'x' : c)).join('');
   // un tambour sur cadre double les frappes fortes et marque les croches du bout des doigts
-  if (KITS[kit].map.D) return [...bar].map((c, i) => (c === 'D' ? (fort ? 'D' : 'd') : /[TSK]/.test(c) ? (fort ? 'T' : 't') : i % m.croche === 0 ? 't' : '.')).join('');
-  return parBeat(bar, m, 'X', 'x');
+  if (KITS[kit].map.D) return [...bar].map((c, i) => (c === 'D' ? (fort ? 'D' : 'd') : /[TSK]/.test(c) ? (fort ? 'T' : 't') : roule ? (i % m.spb === m.croche || leve(i) ? 't' : '.') : i % m.croche === 0 ? 't' : '.')).join('');
+  return [...parBeat(bar, m, 'X', 'x')].map((c, i) => (c === '.' && leve(i) ? 'x' : c)).join('');
 }
 /** Remplace une frappe que ce tambour n'a pas par la plus proche : claqué, puis tak ; ka léger, puis tak léger. */
 const PROCHE: Record<string, string> = { S: 'TX', s: 'tx', P: 'TX', p: 'tx', K: 'TX', k: 'tx', D: 'OX', d: 'ox', T: 'XO', t: 'xo', '=': 'T' };
@@ -445,8 +470,14 @@ function batterie(genre: 'leger' | 'pop' | 'danse', bar: string, m: Mesure, niv:
   if (genre === 'danse') for (let t = 0; t < m.n; t += m.spb) pied[t] = 'K';
   if (clair !== undefined) main[clair] = genre === 'danse' ? 'S' : niv >= 1 ? 'S' : 'R';
   if (seconde !== undefined && niv >= 1) main[seconde] = genre === 'danse' ? 'C' : 's';
-  for (let t = 0; t < m.n; t += m.croche) char[t] = t % m.spb ? 'g' : 'h';
-  if (genre === 'danse' || niv >= 3) for (let t = m.spb / 2; t < m.n; t += m.spb) if (Number.isInteger(t) && m.spb % 2 === 0) char[t] = niv >= 3 ? 'H' : 'j';
+  // charleston fermé, puis entrouvert avec une levée en fin de mesure, puis cymbale ride
+  const [fort, faible] = genre === 'danse' ? ['h', 'g'] : ([['h', 'g'], ['h', 'g'], ['j', 'h'], ['r', 'u']] as const)[niv];
+  for (let t = 0; t < m.n; t += m.croche) char[t] = t % m.spb ? faible : fort;
+  if (genre === 'danse') for (let t = m.spb / 2; t < m.n; t += m.spb) if (Number.isInteger(t) && m.spb % 2 === 0) char[t] = niv >= 2 ? 'H' : 'j';
+  if (genre === 'danse' && niv >= 3 && m.croche > 1) for (let t = 1; t < m.n; t += 2) char[t] = 'g';
+  if (genre !== 'danse' && niv >= 2) char[m.n - m.croche] = 'H';
+  // la caisse claire se prépare d'une frappe effleurée
+  if (niv >= 2) for (const t of [clair, seconde]) if (t !== undefined && t > 0 && main[t - 1] === '.' && pied[t - 1] === '.') main[t - 1] = 'x';
   return [`kt1${n} ${pied.join('')}`, `kt2${n} ${main.join('')}`, `kt3${n} ${char.join('')}`];
 }
 const plusDe = (txt: string | undefined): Record<'A' | 'B' | 'C' | 'D', [string, string][]> => {
@@ -504,15 +535,38 @@ export function orchestre(r: Recette): Style {
       const L = Array.from({ length: n }, (_, i) => batterie(O.batterie!, fn(i), m, niv, ''));
       return [0, 1, 2].map((k) => `${L[0][k].split(' ')[0]} ${joint(L.map((x) => x[k].split(' ')[1]))}`);
     },
-    tk = (niv: 0 | 1 | 2 | 3, fin: 0 | 1 | 2 | 3) => `${kit} ${fois((i) => orne(bar(i), i === N - 1 ? fin : niv))}`,
+    tk = (niv: 0 | 1 | 2 | 3, fin: 0 | 1 | 2 | 3) => `${kit} ${fois((i) => orne(bar(i), i === N - 1 ? fin : niv === 1 && i % 2 && orne(bar(i), 1) === bar(i) ? 2 : niv))}`,
+    // variation C : l'écho ; si les frappes n'en laissent pas la place, le remplissage passe sur l'autre mesure
+    reponds = (i: number) => (echo(bar(i)) === bar(i) && i % 2 === 0 ? orne(bar(i), 2) : echo(bar(i))),
+    // la variation A se passe du dernier tambour quand l'ensemble en compte au moins trois
+    seulsA = P.A.length > 1 ? P.A.slice(0, -1) : P.A,
     // percussions d'une section : écrites à la main si le rythme les donne, sinon composées
-    perc = (s: Sec, faites: string[]): string[] => (r.main?.[s] !== undefined ? r.main[s]!.split('\n') : faites),
-    mel = (niv: number, x: { bs?: boolean; ou?: boolean; ch?: boolean; pn?: boolean }, saut = 0): string[] => [
-      ...(O.bs && x.bs !== false ? [`bs ${fois((i) => ligneBasse(O.bs!, bar(i), m, niv, i, N))}`] : []),
-      ...(O.ou && x.ou ? [`ou ${fois((i) => ligneRiff(O.ou!, bar(i), m, niv, i, tour + saut, vite))}`] : []),
-      ...(O.ch && x.ch ? [`ch ${fois((i) => ligneAccords(O.ch!, bar(i), m, niv, i, N, vite))}`] : []),
-      ...(O.pn && x.pn ? [`pn ${fois((i) => ligneAccords(O.pn!, bar(i), m, niv, i, N, vite))}`] : []),
-    ],
+    // écrites pareilles en A et en B, elles laissent leur dernier tambour attendre la variation B
+    pareilles = r.main?.A !== undefined && r.main.A === r.main.B,
+    perc = (s: Sec, faites: string[]): string[] => {
+      if (r.main?.[s] === undefined) return faites;
+      const L = r.main[s]!.split('\n'),
+        a = (k: string) => L.some((l) => l.startsWith(k));
+      if (s === 'A' && pareilles && L.length > 1) return L.slice(0, -1);
+      // écrites pareilles en B et en C, ou en C et en D : un second tambour ou des mains viennent répondre
+      if ((s === 'C' && r.main.C === r.main.B) || (s === 'D' && r.main.D === r.main.C)) {
+        const k = [O.second, 'cl', 'rq', 'sg'].find((x) => x && !a(x));
+        if (k) return [...L, `${k} ${fois((i) => replique(bar(i), m, k, s === 'D' || i === N - 1))}`];
+      }
+      return L;
+    },
+    // autre manière : les accords quittent les taks pour les contretemps, ou l'inverse ; la basse sourde ou ronde se met à répondre
+    autre = { bs: { sourde: 'ronde', ronde: 'appui' } as Partial<Record<Basse, Basse>>, ch: { taks: 'contre', contre: 'taks' } as Partial<Record<Accords, Accords>> },
+    mel = (niv: number, x: { bs?: boolean; ou?: boolean; ch?: boolean; pn?: boolean }, change = false): string[] => {
+      const B = O.bs && ((change && autre.bs[O.bs]) || O.bs),
+        [C, P] = [O.ch, O.pn].map((a) => a && ((change && autre.ch[a]) || a));
+      return [
+        ...(B && x.bs !== false ? [`bs ${fois((i) => ligneBasse(B, bar(i), m, niv, i, N))}`] : []),
+        ...(O.ou && x.ou ? [`ou ${fois((i) => ligneRiff(O.ou!, bar(i), m, niv, i, tour + (change ? 1 : 0), vite))}`] : []),
+        ...(C && x.ch ? [`ch ${fois((i) => ligneAccords(C, bar(i), m, niv, i, N, vite))}`] : []),
+        ...(P && x.pn ? [`pn ${fois((i) => ligneAccords(P, bar(i), m, niv, i, N, vite))}`] : []),
+      ];
+    },
     voixAir = O.st ? 'st' : 'ld',
     unSur2 = (i: number) => N === 1 || i % 2 === 1,
     unSur4 = (i: number) => i === N - 1,
@@ -592,7 +646,7 @@ export function orchestre(r: Recette): Style {
       ...(ni > 1 ? [`${voixAir} ${fois((i) => (i < ni / 2 ? `r:${m.n}` : chante(CHANTS[O.air][(tour + 1) % CHANTS[O.air].length][i % 4 === 3 || i === ni - 1 ? 3 : 2].split(' '), bar(i), m, art)), ni)}`] : []),
     ].join('\n'),
     A: [
-      ...perc('A', [tk(0, 1), ...P.A.map(([k, l]) => `${k} ${l}`), ...(temps && (O.ch || O.batterie) ? [`${temps} ${fois((i) => tempsDe(temps, bar(i), m, i === N - 1))}`] : [])]),
+      ...perc('A', [tk(0, 1), ...seulsA.map(([k, l]) => `${k} ${l}`), ...(temps && (O.ch || O.batterie) ? [`${temps} ${fois((i) => tempsDe(temps, bar(i), m, i === N - 1))}`] : [])]),
       ...(r.main ? [] : kitDe(0, bar)),
       ...mel(0, { ou: true, pn: !O.ou }),
     ].join('\n'),
@@ -608,13 +662,14 @@ export function orchestre(r: Recette): Style {
     ].join('\n'),
     C: [
       ...perc('C', [
-        `${kit} ${fois((i) => orne(bar(i), i === N - 1 ? 3 : i % 2 ? 2 : 1))}`,
+        // un grand cycle tient en une mesure : l'écho dans la première moitié, le remplissage dans la seconde
+        `${kit} ${N === 1 ? echo(b[0]).slice(0, m.n / 2) + orne(b[0], 3).slice(m.n / 2) : fois((i) => (i === N - 1 ? orne(bar(i), 3) : reponds(i)))}`,
         ...[...P.A, ...P.B, ...P.C].map(([k, l]) => `${k} ${l}`),
-        ...(temps ? [`${temps} ${fois((i) => tempsDe(temps, bar(i), m, true))}`] : []),
+        ...(temps ? [`${temps} ${fois((i) => tempsDe(temps, bar(i), m, true, true))}`] : []),
         ...(bas ? [`${bas} ${fois((i) => grave(bar(i)))}`] : []),
       ]),
       ...(r.main ? [] : kitDe(2, bar)),
-      ...mel(2, { ou: true, ch: true, pn: true }, 1),
+      ...mel(2, { ou: true, ch: true, pn: true }, true),
       `${voixAir} ${fois((i) => reponse(air, m, i, unSur2, N))}`,
     ].join('\n'),
     D: [

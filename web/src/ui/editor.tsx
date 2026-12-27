@@ -3,6 +3,7 @@ import { signal } from '@preact/signals';
 import * as H from '../engine/host.ts';
 import * as O from '../engine/ops.ts';
 import { compile, KITS, linesOf, type Sec, type Style } from '../music/compile.ts';
+import { styleVoices } from '../music/panel.ts';
 import { voice } from '../music/voices.ts';
 import { go, own, panel, pickStyle, say, sheet } from '../state/store.ts';
 import { Btn, cx, Icon, Seg, Stepper } from './bits.tsx';
@@ -398,9 +399,9 @@ export function StyleEditor({ id }: { id: string }) {
                 .filter(([a]) => a !== 'bs')
                 .map(
                   ([a]) =>
-                    ({ ou: voice(s.prog.oud ?? 'oud').fr, st: 'Cordes', pd: 'Nappes', ld: 'Mélodie', ch: 'Accords', pn: 'Piano', bk: 'Fond', hm: 'Suite d’accords' })[
-                      a.slice(0, 2)
-                    ],
+                    a.startsWith('hm')
+                      ? 'Suite d’accords'
+                      : voice(styleVoices(s)[({ ou: 'oud', st: 'strings', pd: 'pads', ld: 'lead', ch: 'chords', pn: 'piano', bk: 'back' } as const)[a.slice(0, 2) as 'ou']]).fr,
                 ),
             ),
           ].join(', ')}

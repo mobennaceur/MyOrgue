@@ -71,6 +71,9 @@ const S: Tonal[] = [
         cl ....X.....X.X...
         ch [C3.] ..a.a.....a.a...`,
       C: `+B
+        cl ....X.....X.X.X.
+        bs [1|5,|1'] a-----a-c---b---
+        ch [C3.] ..a...a...a...a.
         kt1 K.....K.....K...
         kt2 ..........S.S...
         st r:32 | 5:2 5:2 6:2 5:2 4:4 3:4 | 4:2 3:2 2:2 3:2 1:4 r:4`,
@@ -117,6 +120,8 @@ const S: Tonal[] = [
         kt2 g.S.g.Ss
         pn [C4/.] ..a...a.`,
       C: `+B
+        ch [C3.|C3?.] ..ab..a.
+        pn [C4/.|C4\\.] ..ab..ab
         ld r:16 | 5:1 6:1 5:1 3:1 5:2 1':2 | 7:1 6:1 5:1 4:1 3:2 r:2`,
       D: `+C
         kt2 ssSsssSs
@@ -137,6 +142,8 @@ const S: Tonal[] = [
         kt1 k...........
         ch [C3!.|C3.] ..b.a...b...`,
       C: `+B
+        bs [1|5,|3] a---c---b--- | a---b-------
+        ch [C3!.|C3.] b...a...b.b.
         ld r:24 | 5:3 6:1 5:4 3:4 | 4:3 5:1 4:4 r:4`,
       D: `+C
         kt2 s.ssS.s.s.ss
@@ -202,6 +209,9 @@ const S: Tonal[] = [
         kt2 ..s...s...s.s.
         kt1 K...K...K.....`,
       C: `+B
+        tb DkTkD.TkD.T.Tk
+        bs [1|5,|3|7,] a---b-d-a---c-
+        ch [C3.] ..a.a.a...a.aa
         ld r:14 | 5:2 4:2 3:2 4:2 5:2 4:2 3:2 | r:14 | 2:2 3:2 2:2 1:6 r:2`,
       D: `+C
         tb DkTkDkTkDkTkT=
@@ -224,9 +234,12 @@ const S: Tonal[] = [
         pn [C5/.|C4\\.] a.bba.b.`,
       C: `+B
         kt2 S.ssS.ss
+        ch [C3.] .aa..aa.
+        pn [C5/.|C4\\.] ab.ab.ab
         ld r:16 | 5:2 5:1 6:1 5:2 4:2 | 3:2 4:1 3:1 2:4`,
       D: `+C
         cs XxxxXxXx
+        ch [C3!.|C3.] ..ab..a.
         kt3 Z....... | ........ | ........ | ........
         ld 1':2 1':1 2':1 1':2 7:2 | 6:2 7:1 6:1 5:4 | 4:2 4:1 5:1 4:2 3:2 | 2:2 3:1 2:1 1:4`,
     },
@@ -245,10 +258,15 @@ const S: Tonal[] = [
         tm X...x.X...x.
         ch [C3?.] a...a.a...a.`,
       C: `+B
+        tm X..xx.X..xx.
+        ou [C4/.|C4\\.] ..b.a...b.a.
+        ch [C3?.] a.a...a.a...
         ld r:24 | 5:4 3:2 4:4 2:2 | 3:2 2:2 1:2 5,:4 r:2`,
       D: `+C
         tm X.xxx.X.xxx.
         gc B.b.b.B.b.b.
+        ch [C3?.|C3.] b..a.b..a.b.
+        ou [C4/.] a...a.a...a.
         ld 1':4 5:2 6:4 5:2 | 4:4 3:2 2:4 r:2 | 5:2 4:2 3:2 4:2 3:2 2:2 | 1:6 r:6`,
     },
   },
@@ -259,15 +277,19 @@ const S: Tonal[] = [
     ots: ['org_rotary', 'saxo_tenor', 'guitare_claire', 'piano'], suites: { i2: '1 4 57 1 / 1m 4m 57 1m', i3: '1 1 4 4 1 57 1 57 / 1m 1m 4m 4m 1m 57 1m 57' }, chant: ['ld', '1:2 1:2 3m:2 3:2 5:4 3:4', '4:2 4:2 3:2 2:2 1:4 r:4'],
     sec: {
       A: `kt1 K...K.K.K...K...
-        kt2 ....S..S....S...
+        kt2 ....S.......S...
         kt3 h.h.h.h.h.h.h.h.
         bs [1|3|5|6] a.a.b.b.c.c.d.d.
-        ch [(1, 5,)|(1, 6,)] a.a.b.b.a.a.b.b.`,
+        ch [(1, 5,)|(1, 6,)] a...b...a...b...`,
       B: `+A
+        ch [(1, 5,)|(1, 6,)] a.a.b.b.a.a.b.b.
         pn [C3.] ..a...a...a...a.
-        kt3 j.h.j.h.j.h.j.h.`,
+        kt2 ....S.S.....S.SS
+        kt3 j.h.j.h.j.h.j.H.`,
       C: `+B
-        cl ....X..X....X...
+        cl ....X.X.....X...
+        bs [1|3|5|6|1'] a.b.c.d.e.d.c.b.
+        pn [C3.] ..a.a.....a.a...
         ld r:32 | 1:2 1:2 3m:2 3:2 5:4 3:4 | 4:2 4:2 3:2 2:2 1:4 r:4`,
       D: `+C
         kt3 r.r.r.r.r.r.r.r.
