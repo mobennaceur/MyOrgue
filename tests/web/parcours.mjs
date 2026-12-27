@@ -141,7 +141,7 @@ for (const [k, intro, fin] of [
 ]) {
   await go('Intro ' + k);
   await wait(80);
-  ok(`Intro ${k} : armée à l’arrêt`, (await st(27)) === intro && (await st(ST.PLAYING)) === 0);
+  ok(`Intro ${k} : armée à l’arrêt, bouton allumé`, (await st(27)) === intro && (await st(ST.PLAYING)) === 0 && (await presse('Intro ' + k)));
   await go('Lecture');
   await p.waitForFunction(() => window.__orgue.raw[0] === 1, null, { timeout: 9000 }).catch(() => {});
   await wait(200);
