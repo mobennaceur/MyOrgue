@@ -135,8 +135,7 @@ export async function boot(): Promise<void> {
       // jusqu'à la version 1, la main gauche choisissait les accords ; ils ont maintenant leurs propres touches
       if (pr && !pr.v) q.chord = 0;
       if (!sameStyle(q.style)) q.style = 'maqsum';
-      const v = q.assorti && findStyle(q.style).ots[0];
-      if (v) q.parts.main.v = v;
+      if (q.assorti) q.parts.main.v = findStyle(q.style).ots[0] ?? q.parts.main.v;
       panel.value = q;
     }
     if (r) regs.value = [...r.map((x) => x && { ...x, panel: restore(x.panel) }), ...new Array(32).fill(null)].slice(0, 32);

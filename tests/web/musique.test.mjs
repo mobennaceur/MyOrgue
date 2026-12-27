@@ -271,6 +271,11 @@ test('notes relevées : appuis et relâchements réunis', () => {
   );
   assert.equal(Math.round(r.tempo[0].bpm), 120);
 });
+test('panneau : au départ, le son est celui que propose le premier rythme', () => {
+  const p = defaults();
+  assert.ok(p.assorti);
+  assert.equal(p.parts.main.v, styleById(p.style).ots[0]);
+});
 test('panneau : un ancien réglage incomplet reste lisible', () => {
   const p = restore({
     style: 'baladi',
