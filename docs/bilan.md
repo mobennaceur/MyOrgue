@@ -19,6 +19,7 @@ Fait :
 - darbouka, bendir, tabl, tar, naqqarat et mains ont chacun leur ligne, sans batterie ; la variation A joue la mesure de base telle qu'elle est notée ;
 - darbouka tunisienne réaccordée sur les démonstrations de Chebli, frappe claquée ajoutée à la darbouka et au bendir, frappes légères ramenées onze décibels sous les fortes dans tous les rythmes arabes ;
 - 107 autres rythmes arabes relus sur leur notation : rumba, aqsaq, fallahi, jerk, les deux mudawwar, sitt achar, boléro égyptien, zaffa des mariages, dodek et bandari corrigés, 25 rythmes sans notation vérifiable retirés, ainsi que le masmoudi saghir, qui doublait le baladi ;
+- quatre rythmes du Golfe (ardah barriya, ardah qatarie, ayyala bahriya, achouri) avaient perdu leur ligne principale, effacée par une ligne d'accompagnement du même tambour : elle est revenue, et un essai le vérifie désormais pour tous ;
 - la fiche de chaque rythme arabe nomme ses sources et y renvoie.
 
 Contrôlé : les frappes fortes de chaque rythme tunisien comparées une à une à la notation (`tests/web/musique.test.mjs`) ; les percussions rendues par le moteur comparées aux démonstrations enregistrées, tak par tak, avec une corrélation de 0,76 à 0,92 pour neuf rythmes sur onze (barwal 0,70, ghita 0,58, où la démonstration traîne un peu derrière la mesure) ; le fazzani comparé à un enregistrement de fête, frappes aux mêmes places et claqué le plus fort au même endroit ; les 190 rythmes contrôlés un par un, sans défaut.

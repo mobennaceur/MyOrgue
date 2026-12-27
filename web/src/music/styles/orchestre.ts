@@ -526,7 +526,11 @@ export function orchestre(r: Recette): Style {
     lent = (r.bpm[2] * r.beat) / 480 < 92,
     vite = ((r.bpm[2] / 60) * m.spb) / m.croche > 6.2,
     P = plusDe(r.plus),
-    dits = new Set(Object.values(P).flatMap((x) => x.map(([k]) => k.slice(0, 2)))),
+    dits = new Set(Object.values(P).flatMap((x) => x.map(([k]) => {
+      // une seconde ligne du même tambour effacerait la mesure de base
+      if (k === kit) throw new Error(`${r.id} : « plus » réécrit le tambour principal ${kit}`);
+      return k.slice(0, 2);
+    }))),
     fois = (fn: (i: number) => string, n = N) => joint(Array.from({ length: n }, (_, i) => fn(i))),
     temps = O.temps && !dits.has(O.temps) && kit !== O.temps ? O.temps : '',
     bas = O.bas && !dits.has(O.bas) && kit !== O.bas ? O.bas : '',

@@ -117,6 +117,22 @@ test('chaque rythme arabe cite la notation dont viennent ses frappes', () => {
       assert.equal(s.src, 'doc', s.id);
     }
 });
+test('la mesure de base affichée est bien jouée par un tambour, dans chaque variation', () => {
+  const classe = (c) => (c === 'D' ? 'D' : /[TSK]/.test(c) ? 'T' : '.');
+  for (const s of STYLES.filter((x) => ['charki', 'liban', 'cham', 'egypte', 'khaliji', 'libye'].includes(x.region))) {
+    const base = s.base.split('|')[0].replace(/\s/g, '');
+    for (const k of ['A', 'B', 'C', 'D']) {
+      const joue = linesOf(s, k)
+        .filter(([a]) => /^(tb|dt|tr|bn|mr|tl|nq|rq|df|bh|do|mz)\d?$/.test(a))
+        .map(([a, b]) => [a, b.replace(/\s/g, '').split('|')[0]]);
+      // toutes les frappes fortes de la base sont là ; en A et en B, ce tambour n'en ajoute aucune
+      assert.ok(
+        joue.some(([, b]) => [...base].every((c, i) => classe(c) === classe(b[i]) || (k > 'B' && (classe(c) === '.' || (classe(c) === 'T' && b[i] === '='))))),
+        `${s.id} ${k} : ${base} n'est joué par aucun tambour (${joue.map((x) => x.join(' ')).join(' ; ')})`,
+      );
+    }
+  }
+});
 /* Frappes relevées dans les notations (sources.ts), recopiées ici à la main : le tambour qui mène, puis sa mesure. */
 const NOTATIONS = {
   tn_fazzani: ['dt', 'D.T...T.D.T.S...'],

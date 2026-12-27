@@ -763,7 +763,7 @@ export const RECETTES: Recette[] = [
     'husayni',
     'choeur',
     'Ardah du désert : trois tambours s’emboîtent.',
-    { plus: 'bh D.t...d.T...\nmr ..T.d...t...' },
+    { kit: 'tr', plus: 'bh D.t...d.T...\nmr ..T.d...t...' },
   ),
   kh('kh_bahriya', 'Ardah bahriya', 'عرضة بحرية', '6/8', 'D.D...D.T...', [48, 84, 62], 'doc', 'bayati', 'choeur', 'Ardah des marins.', { kit: 'bh' }),
   kh(
@@ -835,7 +835,7 @@ export const RECETTES: Recette[] = [
     'rast',
     'choeur',
     'Chant de mariage de Bahreïn, tars et deux tabls.',
-    { plus: 'bh D.....D.....\nmr Tkt.t.Tkt.t.\nC: cl X...X.X...X.\nD: sg x.x.x.x.x.x.' },
+    { kit: 'tr', plus: 'bh D.....D.....\nmr Tkt.t.Tkt.t.\nC: cl X...X.X...X.\nD: sg x.x.x.x.x.x.' },
   ),
   kh(
     'kh_arda_qatar',
@@ -848,7 +848,7 @@ export const RECETTES: Recette[] = [
     'rast',
     'choeur',
     'Grand ensemble de tars à grelots, tabl et cymbales.',
-    { swing: 0.58, plus: 'bh D.....D.....\nmr dtd.t.dtd.t.\nsg x..xx.x..xx.' },
+    { kit: 'tr', swing: 0.58, plus: 'bh D.....D.....\nmr dtd.t.dtd.t.\nsg x..xx.x..xx.' },
   ),
   kh(
     'kh_janoubi',
@@ -875,7 +875,7 @@ export const RECETTES: Recette[] = [
     'rast',
     'choeur',
     'Grande danse des Émirats, version des villes côtières.',
-    { plus: 'bh D.T.T.D.....T...\nsg x.xxx.x.x.xxx.x.' },
+    { kit: 'tr', plus: 'bh D.T.T.D.....T...\nsg x.xxx.x.x.xxx.x.' },
   ),
   kh(
     'kh_ayyala_barriya',
