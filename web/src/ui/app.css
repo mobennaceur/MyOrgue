@@ -771,12 +771,6 @@ h3 {
   font-style: normal;
   color: var(--jade);
 }
-.s-metre {
-  color: var(--laiton);
-}
-.s-oreille {
-  color: #f0a27c;
-}
 .row .o-enr {
   color: var(--jade);
 }
@@ -1949,6 +1943,10 @@ div.wide > * + * {
   height: 5px;
   background: #7fa09d;
 }
+.frappes i.s::before {
+  outline: 1.5px solid var(--cuivre);
+  outline-offset: 2.5px;
+}
 .frappes.dense i.d::before {
   width: 9px;
   height: 9px;
@@ -2574,7 +2572,6 @@ div.wide > * + * {
   font-size: 15px;
   line-height: 1.35;
 }
-.fiche-faits .s-oreille,
 .propose {
   color: #ffc58f;
 }
@@ -2582,6 +2579,10 @@ div.wide > * + * {
   font-style: normal;
   font-weight: 400;
   font-size: 12.5px;
+}
+.note.sources a {
+  color: var(--laiton);
+  text-underline-offset: 3px;
 }
 /* ---- répertoire ---- */
 .artistes {

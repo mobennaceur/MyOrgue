@@ -6,7 +6,7 @@ import { compile, type Style, type Track, TRACKS } from '../music/compile.ts';
 import { maqamById, type System, tune } from '../music/maqam.ts';
 import { chartOf, type Piece, PIECES, pieceStyles } from '../music/pieces.ts';
 import { corrige, type Correction, type Fiche, ficheById, pieceDe } from '../music/repertoire.ts';
-import { styleById, STYLES } from '../music/styles/index.ts';
+import { REGIONS, styleById, STYLES } from '../music/styles/index.ts';
 import { voice } from '../music/voices.ts';
 import * as db from './db.ts';
 import { centsTable, defaults, type Panel, type PartId, type PartState, partState, restore, type TrackState, trackState } from './panel.ts';
@@ -140,6 +140,8 @@ export async function boot(): Promise<void> {
     }
     if (r) regs.value = [...r.map((x) => x && { ...x, panel: restore(x.panel) }), ...new Array(32).fill(null)].slice(0, 32);
     if (pr) prefs.value = { ...prefs.value, ...pr, ...(pr.v ? {} : { region: 'tunisie' }), ...(pr.v >= 3 ? {} : { ecoute: 'orchestre' as const, v: 3 }) };
+    // une famille retirée depuis ramène à la première
+    if (prefs.value.region !== 'favoris' && !REGIONS.some((r) => r.id === prefs.value.region)) prefs.value = { ...prefs.value, region: 'tunisie' };
     if (co) corrections.value = co;
     if (od) oud.value = { ...oud.value, ...od, parts: { ...oud.value.parts, ...od.parts } };
     if (f) favs.value = f;

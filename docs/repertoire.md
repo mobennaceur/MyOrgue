@@ -18,7 +18,7 @@ Aucun enregistrement n'est copié. L'extrait est lu en direct chez Apple, avec l
 - Fakarouni (فكروني), 1966 : Rast, Maqsum et Darij masri et Wahda (proposé), monologue, sans extrait
 - Fat el miad (فات الميعاد), 1967 : Sikah, Maqsum et Wahda Kebira (proposé), monologue
 - Hazihi laylati (هذه ليلتي), 1968 : Bayati, Wahda et Maqsum (proposé), qasida
-- Howa sahih el hawa ghallab (هو صحيح الهوى غلاب), 1960 : Saba, Wahda et Masmoudi Saghir (proposé), taqtouqa
+- Howa sahih el hawa ghallab (هو صحيح الهوى غلاب), 1960 : Saba, Wahda et Baladi (proposé), taqtouqa
 - Lessa faker (لسه فاكر), 1960 : Ajam, Wahda et Maqsum (proposé), taqtouqa
 - Hob eih (حب إيه), 1960 : Bayati, Maqsum et Wahda (proposé), taqtouqa
 - Lel sabr hodoud (للصبر حدود), 1964 : Huzam, Maqsum et Wahda (proposé), taqtouqa

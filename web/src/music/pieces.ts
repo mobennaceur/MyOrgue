@@ -398,7 +398,7 @@ export const PIECES: Piece[] = [
     lead: 'qanun',
     about: 'Qudud alépins : départ posé, puis malfouf de plus en plus serré.',
     styles: [
-      { base: 'qudud', phrases: { C: 'ch@ 1:1 1:1 2:1 3:1 4:2 3:2 | 4:1 3:1 2:1 3:1 2:4' } },
+      { base: 'maqsum', phrases: { C: 'ch@ 1:1 1:1 2:1 3:1 4:2 3:2 | 4:1 3:1 2:1 3:1 2:4' } },
       { base: 'malfouf', bpm: 112 },
     ],
     plan: P(`
@@ -655,7 +655,7 @@ export const PIECES: Piece[] = [
     region: 'Tunisie',
     maqam: 'husayni',
     tonic: 2,
-    bpm: 62,
+    bpm: 50,
     lead: 'kamanja',
     about: 'Petite nouba : btayhi, barwal puis khatm.',
     styles: [{ base: 'tn_btayhi' }, { base: 'tn_barwal', bpm: 124 }, { base: 'tn_khatm', bpm: 168 }],
@@ -679,7 +679,7 @@ export const PIECES: Piece[] = [
     region: 'Tunisie',
     maqam: 'bayati',
     tonic: 2,
-    bpm: 112,
+    bpm: 174,
     lead: 'mezoued',
     about: 'Fazzani de fête, mezoued et bendir.',
     styles: [{ base: 'tn_fazzani' }],
@@ -702,10 +702,10 @@ export const PIECES: Piece[] = [
     region: 'Libye',
     maqam: 'kurd',
     tonic: 2,
-    bpm: 84,
-    lead: 'org_rotary',
-    about: 'Reggae libyen puis marskawi.',
-    styles: [{ base: 'ly_reggae' }, { base: 'ly_marzqawi', bpm: 95 }],
+    bpm: 96,
+    lead: 'accordeon',
+    about: 'Fazzani libyen, puis chaabi à deux temps.',
+    styles: [{ base: 'ly_fazzani' }, { base: 'ly_chaabi', bpm: 110 }],
     plan: P(`
       Introduction 0 I 11
       Couplet 0 A 11774411
@@ -713,9 +713,9 @@ export const PIECES: Piece[] = [
       Couplet 0 B* 11774411
       Refrain 0 D* 11772211
       Transition 0 F 1
-      Couplet 1 B 11447711
-      Refrain 1 C* 11447711
-      Refrain 1 D* 11447711
+      Couplet 1 B 1111444477771111
+      Refrain 1 C* 1111444477771111
+      Refrain 1 D* 1111444477771111
       Final 1 E 11`),
   },
 ];

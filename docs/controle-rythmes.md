@@ -1,6 +1,6 @@
 # Contrôle des rythmes, un par un
 
-225 rythmes joués par le vrai moteur, avec les sons livrés : 225 sans défaut. Mesures refaites par `python3 tests/native/rythmes.py`, puis `node --no-warnings tools/listes.mjs`.
+190 rythmes joués par le vrai moteur, avec les sons livrés : 190 sans défaut. Mesures refaites par `python3 tests/native/rythmes.py`, puis `node --no-warnings tools/listes.mjs`.
 
 Pour chaque rythme, le contrôle vérifie que :
 
@@ -17,33 +17,29 @@ Lecture du tableau : **notes** par mesure dans les variations A, B, C et D ; **�
 
 | Rythme | Tempos essayés | Notes A, B, C, D | Écarts | Tenue | Voix | Résultat |
 | --- | --- | --- | --- | --- | --- | --- |
-| Fazzani | 84 à 150 | 14, 30, 33, 35 | 58 %, 24 %, 29 % | 0,25 | 16 | conforme |
-| Saadaoui | 60 à 120 | 15, 37, 61, 50 | 59 %, 64 %, 65 % | 0,37 | 10 | conforme |
-| Mrabbaa | 80 à 140 | 37, 58, 77, 76 | 36 %, 46 %, 32 % | 0,13 | 15 | conforme |
-| Mrabbaa bédoui | 76 à 130 | 12, 25, 31, 44 | 54 %, 54 %, 57 % | 0,25 | 9 | conforme |
-| Bounawara | 80 à 140 | 14, 37, 42, 48 | 61 %, 60 %, 54 % | 0,34 | 12 | conforme |
-| Alleji | 70 à 130 | 28, 49, 48, 60 | 43 %, 49 %, 45 % | 0,17 | 14 | conforme |
-| Mdawer hawzi | 56 à 104 | 14, 29, 36, 37 | 51 %, 43 %, 53 % | 0,45 | 17 | conforme |
-| Bouhalla | 66 à 120 | 9, 23, 33, 30 | 61 %, 64 %, 60 % | 0,68 | 10 | conforme |
-| Halla | 66 à 120 | 11, 29, 34, 37 | 62 %, 62 %, 57 % | 0,45 | 11 | conforme |
-| Ghita | 66 à 124 | 10, 19, 22, 28 | 51 %, 26 %, 28 % | 0,6 | 12 | conforme |
-| Souga | 80 à 136 | 7, 18, 25, 38 | 62 %, 45 %, 51 % | 0,34 | 6 | conforme |
-| Harbi | 84 à 140 | 12, 26, 32, 48 | 55 %, 49 %, 58 % | 0,25 | 10 | conforme |
-| Kerkennien | 80 à 150 | 5, 13, 16, 21 | 59 %, 30 %, 43 % | 0,22 | 8 | conforme |
-| Jerd | 130 à 250 | 6, 19, 20, 31 | 68 %, 51 %, 45 % | 0,27 | 10 | conforme |
-| Chaabi tunisien moderne | 90 à 140 | 28, 56, 60, 67 | 53 %, 22 %, 24 % | 0,13 | 14 | conforme |
-| Msaddar | 40 à 84 | 29, 53, 78, 92 | 45 %, 66 %, 63 % | 0,3 | 13 | conforme |
-| Tawq du msaddar | 60 à 120 | 18, 32, 43, 54 | 45 %, 62 %, 61 % | 0,6 | 22 | conforme |
-| Btayhi | 44 à 92 | 17, 38, 56, 59 | 55 %, 61 %, 60 % | 0,45 | 13 | conforme |
-| Dkhoul barwal | 66 à 120 | 11, 30, 37, 44 | 63 %, 47 %, 60 % | 0,45 | 9 | conforme |
-| Barwal | 90 à 170 | 14, 26, 36, 42 | 45 %, 54 %, 55 % | 0,45 | 23 | conforme |
-| Draj | 50 à 96 | 14, 42, 51, 61 | 66 %, 53 %, 59 % | 0,3 | 8 | conforme |
-| Khafif | 84 à 160 | 24, 52, 73, 90 | 53 %, 69 %, 61 % | 0,3 | 19 | conforme |
-| Khatm | 120 à 220 | 12, 20, 26, 30 | 43 %, 36 %, 56 % | 0,6 | 13 | conforme |
-| Abyat | 66 à 120 | 13, 29, 34, 50 | 55 %, 43 %, 52 % | 0,25 | 12 | conforme |
-| Manoubia | 60 à 116 | 14, 34, 38, 61 | 58 %, 54 %, 62 % | 0,25 | 16 | conforme |
-| Mashad | 66 à 120 | 8, 28, 32, 50 | 70 %, 52 %, 47 % | 0,34 | 8 | conforme |
-| Stambeli | 80 à 150 | 26, 44, 48, 65 | 27 %, 39 %, 25 % | 0,15 | 10 | conforme |
+| Fazzani | 136 à 200 | 12, 30, 35, 39 | 58 %, 21 %, 21 % | 0,45 | 12 | conforme |
+| Saadaoui | 68 à 124 | 16, 34, 40, 45 | 54 %, 20 %, 19 % | 0,37 | 10 | conforme |
+| Mrabbaa tounsi | 68 à 130 | 14, 36, 40, 45 | 59 %, 18 %, 18 % | 0,45 | 9 | conforme |
+| Mrabbaa bédoui | 70 à 130 | 14, 19, 22, 27 | 30 %, 24 %, 32 % | 0,22 | 7 | conforme |
+| Bounawara | 74 à 140 | 12, 30, 34, 38 | 61 %, 19 %, 21 % | 0,45 | 8 | conforme |
+| Alleji | 62 à 124 | 12, 28, 31, 35 | 57 %, 22 %, 21 % | 0,37 | 13 | conforme |
+| Ghita | 58 à 120 | 13, 16, 21, 24 | 28 %, 25 %, 23 % | 0,6 | 8 | conforme |
+| Bouhalla | 62 à 120 | 11, 16, 20, 24 | 32 %, 21 %, 25 % | 0,45 | 9 | conforme |
+| Halla | 62 à 120 | 8, 23, 27, 31 | 63 %, 21 %, 21 % | 0,45 | 10 | conforme |
+| Kerkennien | 80 à 150 | 9, 12, 16, 18 | 25 %, 25 %, 23 % | 0,22 | 9 | conforme |
+| Mdawer hawzi | 92 à 170 | 24, 38, 46, 60 | 37 %, 38 %, 43 % | 0,3 | 18 | conforme |
+| Mdawer tounsi | 56 à 120 | 18, 31, 34, 46 | 44 %, 37 %, 43 % | 0,6 | 25 | conforme |
+| Msaddar | 38 à 74 | 22, 53, 74, 91 | 58 %, 62 %, 51 % | 0,17 | 11 | conforme |
+| Btayhi | 38 à 76 | 17, 46, 58, 73 | 63 %, 52 %, 49 % | 0,25 | 16 | conforme |
+| Dkhoul barwal | 70 à 130 | 16, 32, 39, 54 | 49 %, 35 %, 45 % | 0,45 | 17 | conforme |
+| Barwal | 74 à 150 | 12, 29, 34, 41 | 60 %, 50 %, 50 % | 0,79 | 22 | conforme |
+| Draj | 48 à 96 | 19, 37, 48, 68 | 50 %, 42 %, 48 % | 0,3 | 12 | conforme |
+| Khatm | 110 à 200 | 8, 22, 34, 42 | 62 %, 67 %, 54 % | 0,33 | 22 | conforme |
+| Mjarred des Issaouia | 130 à 250 | 8, 14, 17, 20 | 21 %, 39 %, 31 % | 0,18 | 6 | conforme |
+| Stambeli : soudani | 84 à 118 | 12, 18, 24, 24 | 22 %, 47 %, 64 % | 0,2 | 6 | conforme |
+| Stambeli : mothalleth | 84 à 124 | 16, 24, 32, 32 | 40 %, 32 %, 52 % | 0,14 | 8 | conforme |
+| Stambeli : saadaoui | 70 à 108 | 16, 24, 32, 32 | 45 %, 39 %, 50 % | 0,14 | 8 | conforme |
+| Stambeli : Bou Saadia | 58 à 88 | 20, 30, 40, 40 | 36 %, 34 %, 54 % | 0,14 | 6 | conforme |
 
 ## Oriental
 
@@ -56,20 +52,18 @@ Lecture du tableau : **notes** par mesure dans les variations A, B, C et D ; **�
 | Wahda | 48 à 100 | 15, 37, 50, 57 | 59 %, 62 %, 53 % | 0,45 | 12 | conforme |
 | Wahda Kebira | 56 à 104 | 30, 46, 56, 69 | 38 %, 28 %, 39 % | 0,22 | 9 | conforme |
 | Masmoudi Kebir | 66 à 130 | 31, 76, 106, 118 | 59 %, 63 %, 59 % | 0,22 | 20 | conforme |
-| Masmoudi Saghir | 56 à 100 | 21, 40, 56, 64 | 47 %, 56 %, 45 % | 0,34 | 14 | conforme |
 | Ayoub | 76 à 160 | 13, 29, 32, 37 | 56 %, 30 %, 40 % | 0,45 | 20 | conforme |
 | Karachi | 80 à 160 | 12, 23, 28, 35 | 48 %, 57 %, 60 % | 0,25 | 16 | conforme |
 | Chiftetelli | 56 à 110 | 22, 68, 62, 90 | 67 %, 61 %, 62 % | 0,11 | 10 | conforme |
 | Katakofti | 76 à 140 | 20, 40, 48, 56 | 49 %, 58 %, 62 % | 0,45 | 18 | conforme |
-| Rumba orientale | 76 à 126 | 18, 32, 52, 56 | 44 %, 68 %, 73 % | 0,45 | 17 | conforme |
+| Rumba orientale | 76 à 126 | 18, 31, 52, 55 | 44 %, 69 %, 68 % | 0,45 | 17 | conforme |
 | Valse orientale | 90 à 190 | 15, 30, 38, 45 | 51 %, 73 %, 59 % | 0,6 | 16 | conforme |
 | Fox et longa | 90 à 190 | 12, 22, 28, 28 | 45 %, 40 %, 29 % | 0,34 | 20 | conforme |
-| Jerk | 96 à 160 | 20, 36, 50, 57 | 53 %, 67 %, 73 % | 0,22 | 12 | conforme |
+| Jerk | 96 à 160 | 21, 36, 50, 56 | 54 %, 69 %, 74 % | 0,13 | 13 | conforme |
 | Samaï thaqil | 120 à 260 | 19, 40, 45, 52 | 52 %, 38 %, 51 % | 0,18 | 11 | conforme |
-| Samaï darij | 90 à 180 | 7, 23, 28, 39 | 70 %, 50 %, 55 % | 0,6 | 15 | conforme |
+| Samaï darij | 90 à 180 | 6, 24, 28, 38 | 73 %, 57 %, 56 % | 0,6 | 14 | conforme |
 | Yuruk samaï | 60 à 130 | 10, 19, 22, 32 | 45 %, 48 %, 60 % | 0,45 | 13 | conforme |
-| Sankin samaï | 60 à 130 | 24, 52, 73, 88 | 53 %, 69 %, 64 % | 0,3 | 17 | conforme |
-| Aqsaq | 140 à 320 | 12, 31, 40, 51 | 60 %, 63 %, 62 % | 0,15 | 12 | conforme |
+| Aqsaq | 140 à 320 | 12, 31, 37, 50 | 61 %, 66 %, 63 % | 0,15 | 10 | conforme |
 | Jurjina | 160 à 340 | 12, 35, 47, 56 | 67 %, 55 %, 54 % | 0,13 | 9 | conforme |
 | Dhikr à trois temps | 66 à 140 | 12, 16, 17, 27 | 21 %, 40 %, 55 % | 0,3 | 7 | conforme |
 
@@ -79,36 +73,27 @@ Lecture du tableau : **notes** par mesure dans les variations A, B, C et D ; **�
 | --- | --- | --- | --- | --- | --- | --- |
 | Dabké nawari | 90 à 160 | 18, 39, 44, 56 | 54 %, 53 %, 57 % | 0,17 | 12 | conforme |
 | Dabké à six temps | 90 à 160 | 21, 56, 58, 82 | 63 %, 59 %, 64 % | 0,11 | 15 | conforme |
-| Dalouna | 90 à 144 | 30, 54, 54, 72 | 46 %, 56 %, 45 % | 0,17 | 14 | conforme |
-| Hawwara | 96 à 150 | 14, 34, 39, 46 | 58 %, 31 %, 32 % | 0,37 | 21 | conforme |
-| Dabké baalbakiyé | 96 à 150 | 22, 67, 76, 87 | 66 %, 22 %, 29 % | 0,25 | 22 | conforme |
-| Zaffé libanaise | 90 à 140 | 28, 45, 54, 54 | 41 %, 41 %, 49 % | 0,34 | 28 | conforme |
 | Dabké moderne | 110 à 160 | 41, 72, 92, 91 | 46 %, 33 %, 30 % | 0,22 | 35 | conforme |
 | Maqsum de la chanson libanaise | 76 à 126 | 23, 40, 58, 60 | 44 %, 50 %, 46 % | 0,45 | 18 | conforme |
 | Malfouf libanais | 100 à 170 | 18, 37, 50, 51 | 56 %, 41 %, 33 % | 0,32 | 44 | conforme |
-| Valse libanaise | 90 à 180 | 15, 28, 42, 44 | 46 %, 68 %, 57 % | 0,6 | 17 | conforme |
-| Boléro libanais | 66 à 112 | 20, 36, 56, 54 | 44 %, 66 %, 57 % | 0,45 | 18 | conforme |
+| Valse libanaise | 90 à 180 | 15, 28, 42, 44 | 46 %, 68 %, 56 % | 0,6 | 17 | conforme |
+| Boléro libanais | 66 à 112 | 20, 36, 56, 54 | 44 %, 66 %, 58 % | 0,45 | 18 | conforme |
 
 ## Syrien
 
 | Rythme | Tempos essayés | Notes A, B, C, D | Écarts | Tenue | Voix | Résultat |
 | --- | --- | --- | --- | --- | --- | --- |
 | Nawari du Cham | 90 à 156 | 32, 46, 54, 64 | 31 %, 41 %, 31 % | 0,13 | 14 | conforme |
-| Dabké houranaise | 90 à 144 | 12, 24, 29, 44 | 49 %, 54 %, 61 % | 0,25 | 9 | conforme |
 | Joubi de l’Euphrate | 90 à 150 | 26, 46, 64, 72 | 48 %, 42 %, 44 % | 0,11 | 29 | conforme |
-| Arada de Damas | 84 à 132 | 20, 33, 38, 54 | 37 %, 30 %, 35 % | 0,22 | 10 | conforme |
-| Qudud d’Alep | 70 à 126 | 22, 36, 55, 62 | 41 %, 50 %, 45 % | 0,45 | 19 | conforme |
 | Malfouf des qudud | 84 à 150 | 13, 23, 30, 36 | 45 %, 58 %, 62 % | 0,68 | 20 | conforme |
-| Wahda alépine | 56 à 104 | 8, 26, 32, 42 | 71 %, 51 %, 53 % | 0,34 | 7 | conforme |
-| Mudawwar chami | 70 à 140 | 59, 110, 151, 180 | 46 %, 63 %, 63 % | 0,15 | 19 | conforme |
+| Mudawwar chami | 70 à 140 | 46, 92, 129, 153 | 50 %, 64 %, 64 % | 0,18 | 18 | conforme |
 | Mudawwar halabi | 70 à 140 | 35, 62, 64, 106 | 44 %, 48 %, 64 % | 0,15 | 9 | conforme |
 | Dawr hindi | 140 à 300 | 10, 28, 37, 46 | 64 %, 54 %, 55 % | 0,26 | 11 | conforme |
 | Nawakht | 60 à 130 | 12, 22, 26, 41 | 47 %, 49 %, 62 % | 0,26 | 6 | conforme |
 | Muhajjar | 66 à 130 | 54, 100, 113, 143 | 46 %, 42 %, 58 % | 0,13 | 13 | conforme |
 | Murabba | 66 à 130 | 23, 39, 50, 78 | 41 %, 54 %, 68 % | 0,14 | 6 | conforme |
-| Rawan halabi | 66 à 130 | 27, 83, 92, 126 | 67 %, 50 %, 59 % | 0,14 | 12 | conforme |
 | Mukhammas | 66 à 130 | 61, 112, 123, 158 | 46 %, 46 %, 59 % | 0,11 | 14 | conforme |
-| Sitt achar halabi | 66 à 130 | 31, 102, 113, 149 | 70 %, 46 %, 54 % | 0,11 | 18 | conforme |
+| Sitt achar halabi | 120 à 240 | 29, 102, 112, 150 | 72 %, 46 %, 55 % | 0,06 | 13 | conforme |
 | Dharafat | 120 à 290 | 18, 50, 66, 75 | 64 %, 49 %, 57 % | 0,14 | 19 | conforme |
 | Awis | 120 à 280 | 16, 32, 35, 52 | 48 %, 48 %, 58 % | 0,16 | 8 | conforme |
 | Thurayya | 120 à 280 | 13, 25, 37, 42 | 47 %, 68 %, 66 % | 0,36 | 16 | conforme |
@@ -120,19 +105,18 @@ Lecture du tableau : **notes** par mesure dans les variations A, B, C et D ; **�
 | Maqsum égyptien | 80 à 130 | 27, 48, 66, 86 | 43 %, 53 %, 50 % | 0,34 | 24 | conforme |
 | Wahda égyptienne (tarab) | 50 à 96 | 18, 34, 39, 48 | 46 %, 35 %, 48 % | 0,45 | 8 | conforme |
 | Wahda sunbati | 40 à 90 | 12, 32, 39, 50 | 65 %, 47 %, 62 % | 0,45 | 10 | conforme |
-| Boléro égyptien | 70 à 116 | 16, 36, 46, 45 | 58 %, 55 %, 59 % | 0,45 | 14 | conforme |
+| Boléro égyptien | 70 à 116 | 18, 38, 44, 50 | 52 %, 60 %, 58 % | 0,45 | 17 | conforme |
 | Darij masri | 56 à 116 | 16, 32, 44, 54 | 52 %, 54 %, 52 % | 0,3 | 23 | conforme |
-| Mudawwar masri | 70 à 140 | 51, 127, 161, 184 | 60 %, 68 %, 62 % | 0,15 | 20 | conforme |
+| Mudawwar masri | 70 à 140 | 54, 126, 161, 184 | 57 %, 69 %, 62 % | 0,15 | 17 | conforme |
 | Baladi égyptien (tet) | 64 à 116 | 17, 32, 52, 59 | 47 %, 48 %, 38 % | 0,34 | 12 | conforme |
 | Saidi égyptien | 84 à 136 | 25, 35, 50, 64 | 29 %, 38 %, 27 % | 0,12 | 11 | conforme |
-| Fallahi | 90 à 170 | 15, 30, 36, 40 | 50 %, 36 %, 42 % | 0,45 | 20 | conforme |
+| Fallahi | 90 à 170 | 16, 30, 36, 42 | 47 %, 32 %, 40 % | 0,45 | 20 | conforme |
 | Ghawazi | 80 à 140 | 20, 48, 43, 62 | 58 %, 58 %, 59 % | 0,34 | 14 | conforme |
 | Zaffa | 70 à 130 | 30, 54, 66, 78 | 45 %, 25 %, 32 % | 0,34 | 15 | conforme |
 | Rifaïya | 76 à 150 | 9, 17, 21, 29 | 47 %, 41 %, 50 % | 0,45 | 16 | conforme |
 | Bambi | 80 à 150 | 31, 52, 60, 68 | 40 %, 49 %, 49 % | 0,34 | 16 | conforme |
 | Jerk nubien | 90 à 140 | 18, 56, 62, 73 | 68 %, 42 %, 30 % | 0,22 | 20 | conforme |
 | Chaabi moderne | 90 à 140 | 26, 46, 66, 78 | 44 %, 53 %, 44 % | 0,22 | 18 | conforme |
-| Mahragan | 100 à 160 | 20, 40, 54, 68 | 49 %, 59 %, 66 % | 0,22 | 17 | conforme |
 
 ## Khaliji
 
@@ -176,7 +160,7 @@ Lecture du tableau : **notes** par mesure dans les variations A, B, C et D ; **�
 | Ardah qatarie | 42 à 76 | 16, 29, 32, 38 | 45 %, 21 %, 29 % | 0,45 | 10 | conforme |
 | Janoubi | 84 à 136 | 10, 24, 29, 37 | 58 %, 58 %, 53 % | 0,23 | 7 | conforme |
 | Ayyala bahriya | 80 à 124 | 11, 30, 34, 42 | 63 %, 31 %, 37 % | 0,22 | 9 | conforme |
-| Ayyala barriya | 84 à 136 | 23, 34, 44, 62 | 31 %, 50 %, 54 % | 0,15 | 10 | conforme |
+| Ayyala barriya | 84 à 136 | 18, 26, 42, 60 | 31 %, 51 %, 58 % | 0,15 | 9 | conforme |
 | Habban | 60 à 100 | 14, 28, 34, 48 | 51 %, 38 %, 33 % | 0,22 | 11 | conforme |
 | Liwa | 72 à 116 | 21, 40, 54, 74 | 48 %, 41 %, 30 % | 0,23 | 17 | conforme |
 | Liwa à six croches | 70 à 116 | 19, 30, 34, 40 | 40 %, 29 %, 27 % | 0,45 | 14 | conforme |
@@ -191,36 +175,8 @@ Lecture du tableau : **notes** par mesure dans les variations A, B, C et D ; **�
 
 | Rythme | Tempos essayés | Notes A, B, C, D | Écarts | Tenue | Voix | Résultat |
 | --- | --- | --- | --- | --- | --- | --- |
-| Chaabi libyen | 84 à 150 | 12, 28, 32, 34 | 55 %, 53 %, 59 % | 0,25 | 14 | conforme |
-| Marskawi | 70 à 120 | 16, 58, 65, 75 | 74 %, 23 %, 28 % | 0,22 | 25 | conforme |
-| Danse tripolitaine | 90 à 150 | 12, 32, 40, 48 | 60 %, 22 %, 38 % | 0,34 | 10 | conforme |
-| Reggae libyen | 64 à 110 | 14, 35, 45, 58 | 60 %, 64 %, 69 % | 0,34 | 13 | conforme |
-| Tripolitain ancien | 60 à 110 | 20, 26, 30, 40 | 20 %, 27 %, 40 % | 0,45 | 9 | conforme |
-| Malouf libyen : mrabba’ | 70 à 140 | 14, 34, 41, 51 | 60 %, 48 %, 57 % | 0,3 | 18 | conforme |
-| Malouf libyen : alaji | 80 à 150 | 8, 22, 32, 27 | 62 %, 43 %, 47 % | 0,45 | 13 | conforme |
-
-## Algérien
-
-| Rythme | Tempos essayés | Notes A, B, C, D | Écarts | Tenue | Voix | Résultat |
-| --- | --- | --- | --- | --- | --- | --- |
-| Raï | 78 à 126 | 38, 64, 93, 108 | 41 %, 43 %, 25 % | 0,36 | 18 | conforme |
-| Raï de Témouchent | 88 à 150 | 23, 50, 52, 63 | 54 %, 53 %, 46 % | 0,3 | 20 | conforme |
-| Chaâbi algérois | 56 à 112 | 21, 39, 54, 74 | 46 %, 48 %, 43 % | 0,34 | 15 | conforme |
-| Berouali | 92 à 160 | 18, 34, 43, 54 | 48 %, 22 %, 38 % | 0,3 | 23 | conforme |
-| Alaoui | 72 à 124 | 10, 18, 24, 32 | 44 %, 27 %, 31 % | 0,34 | 12 | conforme |
-| Kabyle | 84 à 150 | 44, 61, 84, 97 | 28 %, 27 %, 28 % | 0,17 | 23 | conforme |
-
-## Marocain
-
-| Rythme | Tempos essayés | Notes A, B, C, D | Écarts | Tenue | Voix | Résultat |
-| --- | --- | --- | --- | --- | --- | --- |
-| Chaâbi marocain | 84 à 176 | 18, 40, 51, 69 | 56 %, 23 %, 32 % | 0,3 | 27 | conforme |
-| Chaâbi haddari | 76 à 140 | 13, 25, 36, 58 | 48 %, 39 %, 51 % | 0,22 | 20 | conforme |
-| Aïta marsaouia | 120 à 230 | 20, 30, 43, 62 | 33 %, 35 %, 41 % | 0,27 | 12 | conforme |
-| Aïta, partie vive | 96 à 180 | 19, 31, 43, 57 | 39 %, 28 %, 37 % | 0,15 | 14 | conforme |
-| Gnawa | 76 à 150 | 10, 18, 28, 37 | 62 %, 54 %, 24 % | 0,3 | 12 | conforme |
-| Reggada | 88 à 150 | 17, 36, 48, 67 | 53 %, 28 %, 34 % | 0,3 | 19 | conforme |
-| Ahidous | 92 à 150 | 12, 24, 32, 53 | 50 %, 26 %, 42 % | 0,15 | 13 | conforme |
+| Chaabi libyen | 84 à 150 | 14, 42, 46, 52 | 68 %, 18 %, 31 % | 0,25 | 22 | conforme |
+| Fazzani libyen | 76 à 140 | 8, 17, 22, 27 | 52 %, 32 %, 34 % | 0,45 | 11 | conforme |
 
 ## Occidental
 
@@ -285,9 +241,8 @@ Lecture du tableau : **notes** par mesure dans les variations A, B, C et D ; **�
 
 | Rythme | Tempos essayés | Notes A, B, C, D | Écarts | Tenue | Voix | Résultat |
 | --- | --- | --- | --- | --- | --- | --- |
-| Mariage tunisien | 104 à 156 | 20, 45, 58, 76 | 56 %, 23 %, 32 % | 0,06 | 14 | conforme |
-| Mariage oriental | 96 à 140 | 21, 47, 57, 74 | 55 %, 35 %, 23 % | 0,34 | 18 | conforme |
-| Dakka marrakchia | 84 à 170 | 14, 25, 39, 56 | 44 %, 40 %, 30 % | 0,3 | 21 | conforme |
+| Mariage tunisien : fazzani, zokra et tabl | 140 à 200 | 18, 24, 29, 35 | 26 %, 26 %, 27 % | 0,45 | 12 | conforme |
+| Mariage oriental : zaffa | 96 à 140 | 22, 48, 64, 82 | 54 %, 27 %, 22 % | 0,23 | 20 | conforme |
 | Fête | 116 à 140 | 28, 52, 60, 72 | 46 %, 24 %, 27 % | 0,06 | 17 | conforme |
 | Polka | 100 à 144 | 12, 23, 37, 42 | 48 %, 37 %, 35 % | 0,22 | 20 | conforme |
 | Mazurka | 96 à 156 | 10, 14, 19, 30 | 29 %, 54 %, 44 % | 0,3 | 16 | conforme |

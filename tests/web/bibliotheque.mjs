@@ -22,7 +22,7 @@ await power(p);
 await ecoute(p);
 // ----- rythmes -----
 await onglet('Rythmes');
-const familles = ['Tunisien', 'Oriental', 'Libanais', 'Syrien', 'Égyptien', 'Khaliji', 'Libyen', 'Algérien', 'Marocain', 'Occidental', 'Latin', 'Fête et mariage'];
+const familles = ['Tunisien', 'Oriental', 'Libanais', 'Syrien', 'Égyptien', 'Khaliji', 'Libyen', 'Occidental', 'Latin', 'Fête et mariage'];
 ok(
   'familles dans l’ordre demandé',
   JSON.stringify((await p.locator('.familles b').allInnerTexts()).slice(0, familles.length)) === JSON.stringify(familles),

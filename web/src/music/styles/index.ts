@@ -2,25 +2,23 @@ import type { Region, Source, Style } from '../compile.ts';
 import { LEVANT } from './levant.ts';
 import { KHALIJI } from './khaliji.ts';
 import { EGYPTE } from './egypte.ts';
-import { LIBYE, SCENE, TUNISIE } from './tunisie-libye.ts';
+import { LIBYE, SCENE } from './libye.ts';
+import { STAMBELI, TUNISIENS } from './tunisie.ts';
 import { RECETTES, VARIANTES } from './recettes.ts';
-import { MAGHREB } from './maghreb.ts';
 import { OCCIDENT } from './occident.ts';
 import { LATIN } from './latin.ts';
 import { FETE } from './fete.ts';
 import { linesOf } from '../compile.ts';
 import { type ENSEMBLES, orchestre, percussionsDe, varier } from './orchestre.ts';
-/** Familles, dans l'ordre demandé : de la Tunisie au Golfe, puis le Maghreb, l'Occident et les fêtes. */
+/** Familles, dans l'ordre demandé : de la Tunisie au Golfe, puis la Libye, l'Occident et les fêtes. */
 export const REGIONS: { id: Region; fr: string; ar: string; about: string }[] = [
-  { id: 'tunisie', fr: 'Tunisien', ar: 'تونسي', about: 'Populaire, malouf et chants de confrérie' },
+  { id: 'tunisie', fr: 'Tunisien', ar: 'تونسي', about: 'Mezoued, fêtes, malouf et confréries' },
   { id: 'charki', fr: 'Oriental', ar: 'شرقي', about: 'Les grands rythmes charki' },
   { id: 'liban', fr: 'Libanais', ar: 'لبناني', about: 'Dabké et chanson libanaise' },
   { id: 'cham', fr: 'Syrien', ar: 'شامي', about: 'Rythmes du Cham, qudud et mouachahat' },
   { id: 'egypte', fr: 'Égyptien', ar: 'مصري', about: 'Classiques et populaires' },
   { id: 'khaliji', fr: 'Khaliji', ar: 'خليجي', about: 'Le Golfe, pays par pays' },
-  { id: 'libye', fr: 'Libyen', ar: 'ليبي', about: 'Chaabi, marskawi et malouf' },
-  { id: 'algerie', fr: 'Algérien', ar: 'جزائري', about: 'Raï, chaâbi, alaoui et kabyle' },
-  { id: 'maroc', fr: 'Marocain', ar: 'مغربي', about: 'Chaâbi, aïta, gnawa et reggada' },
+  { id: 'libye', fr: 'Libyen', ar: 'ليبي', about: 'Chaabi et fazzani libyen' },
   { id: 'occident', fr: 'Occidental', ar: 'غربي', about: 'Pop, rock, slow, disco, jazz, valse et tango' },
   { id: 'latin', fr: 'Latin', ar: 'لاتيني', about: 'Bossa, samba, salsa, rumba, zouk' },
   { id: 'fete', fr: 'Fête et mariage', ar: 'أفراح', about: 'Mariages, danses populaires et folklore' },
@@ -28,35 +26,29 @@ export const REGIONS: { id: Region; fr: string; ar: string; about: string }[] = 
 ];
 /** Rangement de la bibliothèque : famille, sous-famille, rythmes dans l'ordre d'affichage. */
 const CLASSEMENT: [Region, string, string, string][] = [
-  [
-    'tunisie',
-    'Populaire et mezoued',
-    'شعبي ومزود',
-    'tn_fazzani tn_saadaoui tn_mrabbaa tn_bedoui tn_bounawara tn_alleji tn_hawzi tn_bouhalla tn_halla tn_ghita tn_souga tn_harbi tn_kerkennien tn_jerd tn_chaabi',
-  ],
-  ['tunisie', 'Malouf', 'مالوف', 'tn_msaddar tn_touq tn_btayhi tn_dkhoul tn_barwal tn_draj tn_khafif tn_khatm'],
-  ['tunisie', 'Soufi et stambeli', 'صوفي وسطمبالي', 'tn_abyat tn_manoubia tn_mashad tn_stambeli'],
+  ['tunisie', 'Mezoued et fêtes', 'مزود وأفراح', 'tn_fazzani tn_saadaoui tn_mrabbaa tn_bedoui tn_bounawara tn_alleji tn_ghita tn_bouhalla tn_halla tn_kerkennien'],
+  ['tunisie', 'Chanson citadine et malouf', 'أغنية المدينة والمالوف', 'tn_hawzi tn_mdawer tn_msaddar tn_btayhi tn_dkhoul tn_barwal tn_draj tn_khatm'],
+  ['tunisie', 'Confréries et stambeli', 'طرق صوفية وسطمبالي', 'tn_mjarred tn_soudani tn_mothalleth tn_saadaoui_stambeli tn_bousaadia'],
   [
     'charki',
     'Grands rythmes',
     'الإيقاعات الكبرى',
-    'maqsum baladi saidi malfouf wahda wahda_kebira masmoudi masmoudi_saghir ayoub karachi chiftetelli katakofti',
+    'maqsum baladi saidi malfouf wahda wahda_kebira masmoudi ayoub karachi chiftetelli katakofti',
   ],
   ['charki', 'Rumba, valse et jerk', 'رومبا وفالس وجيرك', 'rumba valse fox jerk'],
-  ['charki', 'Samaï et mètres composés', 'سماعي وأوزان مركبة', 'eg_samai samai_darij yuruk sankin aqsaq jurjina derviche'],
-  ['liban', 'Dabké et fêtes', 'دبكة وأعراس', 'dabke dabke6 lb_dalouna lb_hawwara lb_baalbek lb_zaffe lb_pop'],
+  ['charki', 'Samaï et mètres composés', 'سماعي وأوزان مركبة', 'eg_samai samai_darij yuruk aqsaq jurjina derviche'],
+  ['liban', 'Dabké et fêtes', 'دبكة وأعراس', 'dabke dabke6 lb_pop'],
   ['liban', 'Chanson libanaise', 'أغنية لبنانية', 'lb_rahbani lb_malfouf lb_valse lb_bolero'],
-  ['cham', 'Populaire du Cham', 'شعبي شامي', 'sy_nawari sy_hawran sy_joubi sy_arada'],
-  ['cham', 'Qudud d’Alep', 'قدود حلبية', 'qudud sy_malfouf sy_wahda'],
+  ['cham', 'Populaire du Cham et qudud', 'شعبي شامي وقدود', 'sy_nawari sy_joubi sy_malfouf'],
   [
     'cham',
     'Mouachahat',
     'موشحات',
-    'sy_mudawwar sy_mudawwar_halabi sy_dawr_hindi sy_nawakht sy_muhajjar sy_murabba sy_rawan sy_mukhammas sy_sitt_achar sy_dharafat sy_awis sy_thurayya',
+    'sy_mudawwar sy_mudawwar_halabi sy_dawr_hindi sy_nawakht sy_muhajjar sy_murabba sy_mukhammas sy_sitt_achar sy_dharafat sy_awis sy_thurayya',
   ],
   ['egypte', 'Classique et tarab', 'كلاسيكي وطرب', 'eg_maqsum eg_wahda eg_sunbati eg_bolero eg_darij eg_mudawwar'],
   ['egypte', 'Populaire', 'شعبي', 'eg_baladi eg_saidi fallahi eg_ghawazi eg_zaffa eg_rifaa eg_bambi eg_nubi'],
-  ['egypte', 'Moderne', 'حديث', 'eg_chaabi eg_mahragan'],
+  ['egypte', 'Moderne', 'حديث', 'eg_chaabi'],
   ['khaliji', 'Chanson du Golfe', 'أغنية خليجية', 'khaliji khaliji_arabi khaliji_rumba khaliji_moderne kh_dodek kh_charh kh_darij kh_bandari'],
   ['khaliji', 'Arabie saoudite', 'السعودية', 'khabeeti kh_majrour kh_dana kh_najdi kh_janoub kh_baha kh_bicha kh_habachi kh_hasawi'],
   [
@@ -68,13 +60,7 @@ const CLASSEMENT: [Region, string, string, string][] = [
   ['khaliji', 'Bahreïn et Qatar', 'البحرين وقطر', 'kh_besta kh_achouri kh_arda_qatar kh_janoubi'],
   ['khaliji', 'Émirats et Oman', 'الإمارات وعُمان', 'kh_ayyala kh_ayyala_barriya kh_habban liwa kh_liwa6 kh_razha kh_mdima'],
   ['khaliji', 'Hadramaout et Yémen', 'حضرموت واليمن', 'kh_adani kh_sanaani kh_yamani kh_dan'],
-  ['libye', 'Populaire', 'شعبي', 'ly_chaabi ly_marzqawi ly_kaska ly_reggae'],
-  ['libye', 'Tripoli et malouf', 'طرابلسي ومالوف', 'ly_trabelsi ly_malouf ly_alaji'],
-  ['algerie', 'Raï', 'راي', 'dz_rai dz_rai_trompette'],
-  ['algerie', 'Chaâbi d’Alger', 'شعبي جزائري', 'dz_chaabi dz_berouali'],
-  ['algerie', 'Alaoui et Kabylie', 'علاوي وقبائلي', 'dz_alaoui dz_kabyle'],
-  ['maroc', 'Chaâbi et aïta', 'شعبي وعيطة', 'ma_chaabi ma_haddari ma_aita ma_aita_vive'],
-  ['maroc', 'Gnawa, reggada et ahidous', 'كناوة وركادة وأحيدوس', 'ma_gnawa ma_reggada ma_ahidous'],
+  ['libye', 'Populaire', 'شعبي', 'ly_chaabi ly_fazzani'],
   ['occident', 'Pop', 'بوب', 'pop_etouffee pop_8 pop_16 pop_acoustique'],
   ['occident', 'Rock', 'روك', 'rock rock_roll rock_ballade'],
   ['occident', 'Slow et ballades', 'سلو وبالاد', 'slow_rock slow_italien ballade_piano ballade_68'],
@@ -86,7 +72,7 @@ const CLASSEMENT: [Region, string, string, string][] = [
   ['latin', 'Cuba et Caraïbes', 'كوبا والكاريبي', 'salsa son_cubain chacha rumba_bolero merengue bachata cumbia'],
   ['latin', 'Antilles', 'جزر الأنتيل', 'beguine zouk_love zouk_beton'],
   ['latin', 'Chanson latine', 'أغنية لاتينية', 'latin_pop latin_urbain rumba_gitane'],
-  ['fete', 'Mariages', 'أعراس', 'mariage_tunisien mariage_oriental dakka fete_moderne'],
+  ['fete', 'Mariages', 'أعراس', 'mariage_tunisien mariage_oriental fete_moderne'],
   ['fete', 'Danses populaires', 'رقصات شعبية', 'polka mazurka tarentelle farandole sirtaki balkan paso_doble twist'],
 ];
 /** Orchestre de chaque rythme : deux rythmes proches n'ont ni les mêmes instruments ni la même façon d'accompagner. */
@@ -94,33 +80,30 @@ const ORCHESTRES: Record<string, keyof typeof ENSEMBLES> = Object.fromEntries(
   Object.entries({
     // Égypte et rythmes charki
     danse: 'maqsum baladi malfouf karachi eg_bambi',
-    tarab_danse: 'masmoudi_saghir eg_maqsum',
+    tarab_danse: 'eg_maqsum',
     baladi_sax: 'eg_baladi',
     saidi: 'saidi ayoub eg_ghawazi fallahi',
-    zaffe: 'eg_zaffa lb_zaffe',
+    zaffe: 'eg_zaffa',
     nawari: 'eg_saidi sy_nawari',
     tarab: 'wahda masmoudi eg_mudawwar eg_darij',
     tarab_guitare: 'eg_wahda eg_bolero katakofti',
     tarab_oud: 'wahda_kebira eg_sunbati',
     roman: 'chiftetelli',
-    chaabi: 'jerk eg_chaabi eg_mahragan',
+    chaabi: 'jerk eg_chaabi',
     nubie: 'eg_nubi',
     bolero: 'rumba',
     valse: 'valse',
     longa: 'fox',
     turc: 'aqsaq derviche',
-    irak: 'jurjina sy_wahda',
+    irak: 'jurjina',
     // Liban et Syrie
-    dabke: 'dabke dabke6 lb_dalouna',
-    baalbek: 'lb_baalbek lb_hawwara',
+    dabke: 'dabke dabke6',
     liban: 'lb_pop lb_malfouf',
-    rahbani: 'lb_rahbani lb_bolero lb_valse qudud',
-    hawran: 'sy_hawran',
+    rahbani: 'lb_rahbani lb_bolero lb_valse',
     joubi: 'sy_joubi',
-    arada: 'sy_arada',
-    takht: 'eg_samai sy_mudawwar sy_muhajjar sy_mukhammas sy_thurayya sy_malfouf sankin',
+    takht: 'eg_samai sy_mudawwar sy_muhajjar sy_mukhammas sy_thurayya sy_malfouf',
     takht_riq: 'yuruk sy_mudawwar_halabi sy_murabba sy_nawakht sy_awis',
-    takht_daf: 'samai_darij sy_rawan sy_sitt_achar sy_dharafat sy_dawr_hindi',
+    takht_daf: 'samai_darij sy_sitt_achar sy_dharafat sy_dawr_hindi',
     // Golfe
     khaliji: 'khaliji kh_darij khabeeti kh_dana sawt sawt_arabi kh_khayyali kh_besta kh_yamani',
     golfe: 'khaliji_arabi khaliji_rumba khaliji_moderne kh_dodek kh_charh kh_bandari kh_habachi kh_adani',
@@ -133,18 +116,9 @@ const ORCHESTRES: Record<string, keyof typeof ENSEMBLES> = Object.fromEntries(
     choeur: 'samri10 kh_hasawi kh_farissah kh_ayyala_barriya',
     mer: 'liwa kh_liwa6 kh_mdima',
     habban: 'kh_habban kh_hadadi',
-    // Tunisie et Libye
-    mezoued: 'tn_saadaoui tn_bounawara tn_bouhalla tn_halla ly_chaabi',
-    rboukh: 'tn_fazzani tn_mrabbaa tn_alleji tn_chaabi',
-    zokra: 'tn_ghita tn_souga tn_kerkennien ly_kaska',
-    bedoui: 'tn_bedoui tn_harbi',
-    malouf: 'tn_msaddar tn_touq tn_btayhi tn_barwal tn_khafif ly_malouf',
-    malouf_nouba: 'tn_hawzi tn_draj tn_dkhoul tn_khatm ly_trabelsi ly_alaji',
-    soufi: 'tn_abyat tn_manoubia eg_rifaa',
-    issaouia: 'tn_mashad tn_jerd',
-    stambeli: 'tn_stambeli',
-    libye: 'ly_marzqawi',
-    reggae: 'ly_reggae',
+    // Libye, dhikr, scène
+    libye: 'ly_chaabi',
+    soufi: 'eg_rifaa',
     rai: 'scene_rai',
   } satisfies Partial<Record<keyof typeof ENSEMBLES, string>>).flatMap(([e, L]) => L.split(' ').map((id) => [id, e as keyof typeof ENSEMBLES])),
 );
@@ -205,16 +179,12 @@ const habiller = (s: Style): Style => {
   const f = s.base ?? deLaMain(s);
   return { ...orchestre({ ...s, ens, f: f || 'D' + '.'.repeat(s.steps - 1), vars: s.vars ?? VARIANTES[s.id], maqam: s.maqam ?? 'bayati', main: percussionsDe(s, linesOf) }), ots: s.ots };
 };
-const TOUS = new Map<string, Style>([...[...KHALIJI, ...LEVANT, ...EGYPTE, ...LIBYE, ...TUNISIE].map(habiller), ...RECETTES.map((r) => orchestre({ ...r, ens: ORCHESTRES[r.id] ?? r.ens })), ...MAGHREB, ...OCCIDENT, ...LATIN, ...FETE].map((s) => [s.id, s]));
+const TOUS = new Map<string, Style>([...[...KHALIJI, ...LEVANT, ...EGYPTE, ...LIBYE].map(habiller), ...RECETTES.map((r) => orchestre({ ...r, ens: ORCHESTRES[r.id] ?? r.ens })), ...TUNISIENS.map(orchestre), ...STAMBELI, ...OCCIDENT, ...LATIN, ...FETE].map((s) => [s.id, s]));
 const NOMS: Record<string, [fr: string, ar: string]> = {
   dabke: ['Dabké nawari', 'دبكة نواري'],
   dabke6: ['Dabké à six temps', 'دبكة سداسية'],
   eg_samai: ['Samaï thaqil', 'سماعي ثقيل'],
   fallahi: ['Fallahi', 'فلاحي'],
-  tn_fazzani: ['Fazzani', 'فزّاني'],
-  tn_btayhi: ['Btayhi', 'بطايحي'],
-  tn_barwal: ['Barwal', 'برول'],
-  tn_khatm: ['Khatm', 'ختم'],
   khaliji: ['Khaliji', 'خليجي'],
   samri: ['Samri', 'سامري'],
 };
@@ -227,11 +197,11 @@ export const STYLES: Style[] = CLASSEMENT.flatMap(([region, genre, , ids]) =>
 );
 export const GENRES: { region: Region; fr: string; ar: string }[] = CLASSEMENT.map(([region, fr, ar]) => ({ region, fr, ar }));
 export const SOURCES: Record<Source, { fr: string; about: string }> = {
-  doc: { fr: 'Frappes documentées', about: 'Les frappes de base figurent dans une notation publiée.' },
-  metre: { fr: 'Mètre documenté', about: 'Le mètre et le tempo sont documentés ; le placement des frappes est reconstitué.' },
-  oreille: { fr: 'À valider à l’oreille', about: 'Aucune notation publiée trouvée : à corriger avec un musicien de la région.' },
+  doc: { fr: 'Notation publiée', about: 'Les frappes de base viennent d’une notation publiée ou d’une mesure faite sur un enregistrement.' },
+  usage: { fr: 'Modèle courant', about: 'Modèle d’usage courant dans ce style.' },
   perso: { fr: 'Ma création', about: 'Rythme créé dans MyOrgue.' },
 };
+export { refsDe, REFS } from './sources.ts';
 const parId = new Map<string, Style>([...STYLES, ...SCENE.map(habiller)].map((s) => [s.id, s])),
   variantes = new Map<string, Style>();
 /** « maqsum » ou « maqsum~orne ». Un nom inconnu, d'une ancienne version par exemple, rend le maqsum. */

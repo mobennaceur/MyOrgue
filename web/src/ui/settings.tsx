@@ -15,7 +15,7 @@ import { restore } from '../state/panel.ts';
 import { scales } from './maqam.tsx';
 import { Btn, Icon, Seg, Slider, Switch } from './bits.tsx';
 import { installing } from './install.tsx';
-export const VERSION = '3.0.0';
+export const VERSION = '3.1.0';
 const saving = signal(false);
 /** Range toutes les banques de sons dans l'appareil pour jouer sans connexion. */
 async function offline() {
@@ -351,7 +351,7 @@ export function SettingsPage() {
       </p>
       <p class="note">
         <b>Rapprochés</b> : l’oud est fait de cordes de nylon jouées au plectre ; le buzuq, le saz et le mandole, de cordes d’acier ; le mizmar, la zurna,
-        la ghaita et le mezoued, d’un chalumeau de cornemuse ; le guembri, d’une lyre pincée. Aucun enregistrement libre et complet de ces instruments
+        la zokra et le mezoued, d’un chalumeau de cornemuse ; le guembri, d’une lyre pincée. Aucun enregistrement libre et complet de ces instruments
         n’a été trouvé.
       </p>
       <p class="note">

@@ -423,7 +423,7 @@ export const FICHES: Fiche[] = [
     'Bayram el Tounsi',
     'Zakaria Ahmed',
     'saba',
-    'wahda masmoudi_saghir',
+    'wahda baladi',
     'taqtouqa',
     68,
     { annee: 1960, doc: 'mf', lead: 'kamanja' },

@@ -1,31 +1,56 @@
 // Écrit docs/rythmes.md et docs/repertoire.md à partir des bibliothèques : node --no-warnings tools/listes.mjs
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
-import { GENRES, REGIONS, SOURCES, STYLES, styleById } from '../web/src/music/styles/index.ts';
+import { GENRES, refsDe, REFS, REGIONS, STYLES, styleById } from '../web/src/music/styles/index.ts';
 import { ARTISTES, FICHES, FORMES, REFERENCES } from '../web/src/music/repertoire.ts';
 import { maqamById } from '../web/src/music/maqam.ts';
 const E = JSON.parse(readFileSync(new URL('../web/src/music/extraits.json', import.meta.url), 'utf8')),
   R = REGIONS.filter((r) => r.id !== 'perso'),
-  de = (s) => STYLES.filter((x) => x.src === s).length,
   nv = STYLES.reduce((n, s) => n + (s.vars?.length ?? 0), 0);
+const ARABES = ['tunisie', 'charki', 'liban', 'cham', 'egypte', 'khaliji', 'libye'],
+  arabes = STYLES.filter((s) => ARABES.includes(s.region) || s.id.startsWith('mariage')),
+  deux = arabes.filter((s) => refsDe(s.id).length > 1).length;
 let t = `# Les rythmes
 
-${STYLES.length} rythmes et ${nv} variantes, rangés dans l'ordre demandé. Pour chacun : le nom, la mesure, le degré de certitude et les variantes.
+${STYLES.length} rythmes et ${nv} variantes, rangés dans l'ordre demandé.
 
-- **Documenté** (${de('doc')}) : ${SOURCES.doc.about.toLowerCase()}
-- **Mètre documenté** (${de('metre')}) : ${SOURCES.metre.about.toLowerCase()}
-- **À valider** (${de('oreille')}) : ${SOURCES.oreille.about.toLowerCase()}
+Les ${arabes.length} rythmes arabes ont chacun une source : une notation publiée, ou une mesure faite sur un enregistrement. ${deux} en ont au moins deux qui concordent. Un rythme dont les frappes n'étaient confirmées nulle part a été retiré.
 
-L'orchestration, les relances et les variations A à D sont de MyOrgue. Les frappes viennent surtout du livre « The Percussion Ensemble of the Arabian Peninsula », du recueil PDD, de MaqamWorld, de mawsouaa.tn, de M. Frishkopf (université d'Alberta) et de la thèse de M. J. Dashti (Sheffield, 2025).
+L'orchestration, les ornements, les relances et les variations A à D sont de MyOrgue. Les rythmes occidentaux, latins et les danses suivent les modèles courants de leur genre.
+
+Dans les frappes : D doum, T tak, S طقّ (frappe claquée), K ka, point silence, minuscule frappe légère.
 `;
-const S = { doc: 'documenté', metre: 'mètre documenté', oreille: 'à valider', perso: '' };
 for (const r of R) {
   t += `\n## ${r.fr} (${r.ar})\n`;
   for (const g of GENRES.filter((x) => x.region === r.id)) {
     t += `\n**${g.fr}**\n\n`;
-    for (const s of STYLES.filter((x) => x.region === r.id && x.genre === g.fr))
-      t += `- ${s.fr} (${s.ar}), ${s.meter}, ${S[s.src]}${s.vars?.length ? ` ; variantes : ${s.vars.map((v) => v.fr).join(', ')}` : ''}\n`;
+    for (const s of STYLES.filter((x) => x.region === r.id && x.genre === g.fr)) {
+      const L = refsDe(s.id);
+      t += `- ${s.fr} (${s.ar}), ${s.meter}${L.length ? `, \`${s.base}\`` : ''}, ${s.bpm[0]} à ${s.bpm[1]}${L.length ? ` ; d'après ${L.map((x) => x.court).join(', ')}` : ''}${s.vars?.length ? ` ; variantes : ${s.vars.map((v) => v.fr).join(', ')}` : ''}\n`;
+    }
   }
 }
+t += `
+## Comment les rythmes tunisiens ont été vérifiés
+
+Les dix rythmes notés par Nasreddine Chebli sont aussi joués par lui : chaque démonstration a été repliée sur sa mesure pour relever la place, la force et le timbre de chaque frappe, puis comparée à MyOrgue. Le fazzani a été vérifié de la même façon sur un enregistrement de fête, « Lelliri yamma ». La darbouka tunisienne de MyOrgue a été réaccordée sur ces mesures : doum à 116 Hz, tak sans grave, frappes légères onze décibels sous les fortes. Aucun de ces enregistrements n'est dans l'application ni dans le dépôt.
+
+Le stambeli suit les durées mesurées par Richard Jankowsky : ses coups ne tombent ni en trois ni en quatre parts égales.
+
+## Rythmes retirés faute de notation vérifiable
+
+- **Tunisie** : khafif, souga, harbi, abyat, manoubia, mashad, tawq du msaddar et « chaabi tunisien moderne ». Les frappes de certains n'étaient données que par un recueil étranger, sans rien de tunisien pour les confirmer. Le jerbi manque aussi : lui et la souga existent bien (enregistrements d'Aisha Ali à Sfax, 1973 et 1977), mais aucune notation sûre n'a été trouvée.
+- **Libye** : tripolitain, marskawi, danse tripolitaine, reggae libyen, malouf libyen. Une thèse de l'université du Soudan sur les percussions de Tripoli en note la plupart, frappe par frappe (https://repository.sustech.edu/handle/123456789/25910) ; ce dépôt ne répondait pas le 27 décembre 2026.
+- **Liban, Syrie, Égypte** : dalouna, hawwara, dabké baalbakiyé, zaffé libanaise, dabké houranaise, arada, qudud, wahda alépine, rawan, sankin, mahragan. Le masmoudi saghir est le baladi joué lentement : il ne fait plus doublon.
+- **Maroc et Algérie** : familles retirées. Le raï reste employé dans les chansons de Khaled.
+
+## Sources
+
+${Object.values(REFS)
+  .map((x) => `- ${x.fr}${x.lien ? ` : ${x.lien}` : ''}`)
+  .join('\n')}
+- Mohamed Khmakhem, formes chantées de la musique populaire tunisienne, revue الثقافة الشعبية n° 23, 2013 : emplois, instruments et modes
+- Aisha Ali, « Tunisian Rhythms », enregistrements de terrain, Sfax, 1973 et 1977 : liste des rythmes joués, https://aishaali.com/product/tunisian-rhythms/
+`;
 t += `
 ## Corriger un rythme
 

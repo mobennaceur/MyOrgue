@@ -1,6 +1,6 @@
 # MyOrgue
 
-Clavier arrangeur pour téléphone et ordinateur : 61 touches, quarts de ton réels, 225 rythmes orientaux, maghrébins, occidentaux, latins et de fête, joués par des instruments enregistrés, un répertoire de 83 chansons à étudier et 21 maqâms.
+Clavier arrangeur pour téléphone et ordinateur : 61 touches, quarts de ton réels, 190 rythmes orientaux, occidentaux, latins et de fête, joués par des instruments enregistrés, un répertoire de 83 chansons à étudier et 21 maqâms.
 
 Le son vient d'un moteur unique écrit en C++. L'application iPhone l'utilise en natif, la version Safari l'utilise en WebAssembly. L'écran est le même dans les deux cas.
 
@@ -17,7 +17,7 @@ Il existe aussi une **application native**, à signer avec un identifiant Apple.
 ## Quatre pages
 
 - **Jouer** : un rythme, un son, un maqâm, un tempo. Trois intros, quatre variations, relance, break, trois fins, Sync Start, Tap Tempo, un volume par section de l'orchestre, sept touches d'accord et le clavier.
-- **Rythmes** : tunisien, oriental, libanais, syrien, égyptien, khaliji, libyen, algérien, marocain, occidental, latin, fête et mariage. Chaque rythme s'écoute d'un toucher, en percussions seules ou avec l'orchestre, et montre ses frappes, sa mesure et ses variantes.
+- **Rythmes** : tunisien, oriental, libanais, syrien, égyptien, khaliji, libyen, occidental, latin, fête et mariage. Chaque rythme s'écoute d'un toucher, en percussions seules ou avec l'orchestre, et montre ses frappes, sa mesure, ses variantes et, pour les rythmes arabes, la notation dont elles viennent.
 - **Répertoire** : Oum Kalthoum, Abdelhalim Hafez, Khaled, Hussain Al Jassmi, Abdelmajid Abdallah et Abd Errab Idris. Chaque chanson a un extrait officiel, ses rythmes, son maqâm, son plan partie par partie et un accompagnement original à jouer ou à transformer.
 - **Plus** : mode oud, maqâms, arrangeur, sons superposés, mixage, effets, mémoires, enregistrements, réglages.
 
@@ -39,9 +39,9 @@ Sur un ordinateur, la rangée Q à M joue les notes, Espace lance et met en paus
 
 - La version Safari et l'application native sont essayées sur un iPhone simulé par GitHub Actions. Le retard réel, le Bluetooth et les appels restent à vérifier sur un vrai téléphone.
 - Les sons ont été contrôlés par la mesure (hauteur, niveau, saturation), pas à l'oreille.
-- Dix rythmes arabes sont marqués « à valider à l'oreille » : aucune notation publiée n'a été trouvée. D'autres ont un mètre documenté, mais des frappes reconstituées. Le détail est dans [docs/rythmes.md](docs/rythmes.md).
+- Chaque rythme arabe cite sa source. Ceux qu'aucune notation publiée ni aucun enregistrement mesuré ne confirmait ont été retirés : khafif et souga pour la Tunisie, tripolitain, marskawi et malouf pour la Libye, entre autres. Le jerbi manque pour la même raison. La liste est dans [docs/rythmes.md](docs/rythmes.md).
 - Dans le répertoire, 51 maqâms sur 83 viennent d'une source publiée, mais 8 rythmes seulement. Les autres sont marqués « proposé » et se corrigent en bas de la fiche. Le détail est dans [docs/repertoire.md](docs/repertoire.md).
-- L'oud, le buzuq, le saz, le mandole, le mizmar, la zurna, la ghaita, le mezoued et le guembri sont faits d'instruments voisins réellement enregistrés, faute de prises libres. Une banque SoundFont peut les remplacer, dans Réglages. Voir [docs/sons-et-licences.md](docs/sons-et-licences.md).
+- L'oud, le buzuq, le saz, le mandole, le mizmar, la zurna, la zokra, le mezoued et le guembri sont faits d'instruments voisins réellement enregistrés, faute de prises libres. Une banque SoundFont peut les remplacer, dans Réglages. Voir [docs/sons-et-licences.md](docs/sons-et-licences.md).
 
 ## Organisation du dépôt
 

@@ -10,8 +10,13 @@ PISTES = ['drums', 'perc', 'bass', 'oud', 'strings', 'pads', 'lead', 'chords', '
 # une batterie de jazz ou des balais accompagnent, une fanfare les pousse ; congas et maracas colorent une batterie qui porte déjà le rythme
 KIT = {'kit_jazz': -24.5, 'kit_balais': -26}
 A_PART = {'marche': -22, 'marche_68': -22, 'paso_doble': -23, 'polka': -24, 'balkan': -23.5, 'swing': -23, 'ballade_piano': -24, 'slow_rock': -23}
-PERCU = {'peau': (-21, -21), 'conga': (-24.5, -22), 'petites': (-28, -23)}  # avec batterie, sans batterie
+PERCU = {'peau': (-21, -19.5), 'conga': (-24.5, -22), 'petites': (-28, -23)}  # avec batterie, sans batterie
+# rythmes de Tunisie et de Libye : darbouka et bendir devant, tout le reste derrière eux
+TAMBOURS = {'perc': -19.5, 'bass': -23.5, 'oud': -29.5, 'strings': -29.5, 'lead': -27.5, 'chords': -31.5}
 BUT = {'drums': -21.5, 'perc': -21, 'bass': -21.5, 'oud': -26, 'strings': -27, 'pads': -30, 'lead': -25.5, 'chords': -28, 'piano': -28.5, 'back': -30}
+
+# stambeli : le guembri mène, le fer des chqacheq l'entoure
+STAMBELI = {'perc': -21, 'bass': -19.5}
 
 def lufs(y, sr=48000):
     z = signal.lfilter([1, -2, 1], [1, -1.99004745483398, .99007225036621], signal.lfilter([1.53512485958697, -2.69169618940638, 1.19839281085285], [1, -1.69065929318241, .73248077421585], y, axis=1), axis=1) ** 2
@@ -44,7 +49,10 @@ def mesure(id):
         L = [x for x in L if x > -58]
         # une contrebasse ou un guembri accompagne ; une basse électrique porte le rythme avec la batterie
         S = ST[id]; base = A_PART.get(id, KIT.get(S['kit'], BUT[t])) if t == 'drums' else PERCU[S['percu']]['drums' not in S['pistes']] if t == 'perc' else BUT[t]
-        but = base - (1.8 if t == 'bass' and ST[id]['harm'] == 'modal' and not any(c[0] == CMD_PART_PROG and c[1] == OP_BASS and nom(c[2]).startswith('basse') for c in ST[id]['cmds']) else 0)
+        if S['region'] in ('tunisie', 'libye') or id == 'mariage_tunisien': base = TAMBOURS[t]
+        gu = any(c[0] == CMD_PART_PROG and c[1] == OP_BASS and nom(c[2]) == 'guembri' for c in S['cmds'])
+        if gu and S['region'] == 'tunisie': base = STAMBELI[t]
+        but = base - (1.8 if t == 'bass' and not gu and ST[id]['harm'] == 'modal' and not any(c[0] == CMD_PART_PROG and c[1] == OP_BASS and nom(c[2]).startswith('basse') for c in ST[id]['cmds']) else 0)
         if L: r[t] = round(float(10 ** ((but - max(np.mean(L), max(L) - 1.5)) / 40)), 3)  # le volume du moteur agit au carré
     return id, r
 

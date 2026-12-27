@@ -166,7 +166,7 @@ V(
   'percussions',
   'Percussions',
   'rythme',
-  'Darbouka, dohola, riq, bendir, mazhar, tabl, qraqeb, mains, congas, bongos, timbales, claves : frappes enregistrées (FreePats, VCSL, Virtuosity Drums, CC0 ; P. J. Cohen, musicbrain, Metzik, CC BY 4.0).',
+  'Darbouka, dohola, riq, bendir, mazhar, tabl, chqacheq, mains, congas, bongos, timbales, claves : frappes enregistrées (FreePats, VCSL, Virtuosity Drums, CC0 ; P. J. Cohen, musicbrain, Metzik, CC BY 4.0).',
   { type: 9, gain: 2, vel: 0.9, release: 0.4 },
   { pack: 'percussions', rev: 0.1 },
 );
@@ -215,7 +215,7 @@ V(
   'kamanja',
   'Kamanja',
   'oriental',
-  'Violon enregistré (VSCO 2 CE, CC0), timbre serré de la kamanja tenue à la verticale, comme au Maghreb.',
+  'Violon enregistré (VSCO 2 CE, CC0), timbre serré de la kamanja tenue à la verticale, comme dans le malouf.',
   { attack: 0.014, release: 0.16, vel: 0.55, mono: 1, glide: 0.07, scoop: -0.5, scoopT: 0.04 },
   { pack: 'kamanja', ar: 'كمنجة', rev: 0.24 },
 );
@@ -851,19 +851,19 @@ V(
 );
 V(
   'mandole',
-  'Mandole algérien',
+  'Mandole',
   'oriental',
-  'Cordes d’acier enregistrées (Meta Open Sound, CC0), doublées en choeurs graves : l’instrument du chaâbi d’Alger.',
+  'Cordes d’acier enregistrées (Meta Open Sound, CC0), doublées en choeurs graves.',
   { ...PL, release: 0.16, vel: 0.72 },
   { pack: 'mandole', ar: 'مندول', rev: 0.1 },
 );
 V(
   'ghaita',
-  'Ghaita',
+  'Zokra',
   'oriental',
-  'Deux chalumeaux à anche double enregistrés, joués ensemble comme au Maghreb (FreePats, CC0).',
+  'Deux chalumeaux à anche double enregistrés, joués ensemble : le son des fêtes tunisiennes et de Kerkennah (FreePats, CC0).',
   { attack: 0.006, release: 0.04, vel: 0.3, vib: 5, vibRate: 5.8, vibDelay: 0.25, vibFade: 0.4, mono: 1, glide: 0.02, scoop: -0.6, scoopT: 0.02 },
-  { pack: 'ghaita', ar: 'غيطة', rev: 0.1 },
+  { pack: 'ghaita', ar: 'زكرة', rev: 0.1 },
 );
 V(
   'cordes_courtes',

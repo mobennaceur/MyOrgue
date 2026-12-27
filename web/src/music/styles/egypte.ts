@@ -261,51 +261,6 @@ export const EGYPTE: Style[] = [
     },
   },
   {
-    id: 'eg_bolero',
-    fr: 'Boléro égyptien',
-    ar: 'بوليرو مصري',
-    region: R,
-    meter: '4/4',
-    num: 4,
-    beat: 480,
-    steps: 16,
-    bpm: [70, 116, 88],
-    src: 'oreille',
-    about: 'Couleur latine des comédies musicales des années 40 et 50. Orchestration d’auteur.',
-    prog: { ...takht, lead: 'violon', piano: 'droit', chords: 'accordeon' },
-    ots: ['violon', 'accordeon', 'droit', 'nay'],
-    maqam: 'nahawand',
-    sec: {
-      I: `st 5:6~ 4:2~ 3:4~ 2:4~ | 3:2~ 2:2~ 1:4~ 1:8
-        pn 1:2 5:2 8:2 5:2 3':2 8:2 5:2 3:2 | 1:2 5:2 8:2 5:2 1':8
-        bs 1:8 5,:8 | 1:8 1:8`,
-      A: `tb D.tkT.T.D.D.T.t. | D.tkT.T.D.D.T.tk
-        sh X.xxX.x.X.x.X.x.
-        bs 1:6 5,:2 1:4 5,:4 | 1:6 5,:2 1:4 7,:4
-        pn r:4 C.:4 r:2 C.:2 C.:4
-        pd C?:32`,
-      B: `+A
-        ch r:4 C:4 r:4 C:4
-        ou 1:2 1:2 5,:4 1:4 5,:4`,
-      C: `+B
-        st 5:8~ 6:4~ 5:4~ | 4:8~ 3:8~ | 4:8~ 5:4~ 4:4~ | 3:4~ 2:4~ 1:8`,
-      D: `+C
-        kt K.....R.K.K.R...
-        ld r:12 5':2~ 6':2~ | 5':4~ 4':4~ 3':8 | r:12 4':2~ 5':2~ | 4':4~ 3':2~ 2':2~ 1':8`,
-      F: `tb D.tkT=T.D=T=T=T=
-        bs 1:6 5,:2 6,:4 7,:4`,
-      K: `tb D...............
-        pn C:12 r:4
-        bs 1:12 r:4
-        st 1:12 r:4`,
-      E: `tb D.tkT.T.D.D.T.t. | D...............
-        bs 1:6 5,:2 5,:8 | 1:16
-        st 3:4~ 2:4~ 1:4~ 7,:4~ | 1:16
-        pn 1:2 3:2 5:2 8:2 5:2 3:2 2:2 7,:2 | C:16
-        pd C:32`,
-    },
-  },
-  {
     id: 'eg_zaffa',
     fr: 'Zaffa',
     ar: 'زفة',
@@ -399,50 +354,6 @@ export const EGYPTE: Style[] = [
         tb D.T.tkT.D=T=T=T= | D...D...........
         bs 1:4 1:2 5,:2 1:4 5,:4 | 1:4 1:12
         ld 4:1 3:1 4:1 5:1 4:2 3:2 2:2 1:2 7,:4 | 1:4 1:12`,
-    },
-  },
-  {
-    id: 'eg_mahragan',
-    fr: 'Mahragan',
-    ar: 'مهرجان',
-    region: R,
-    meter: '4/4',
-    num: 4,
-    beat: 480,
-    steps: 16,
-    bpm: [100, 160, 128],
-    src: 'oreille',
-    about: 'Électro-chaabi des quartiers populaires, sur une cellule de saidi. Version d’auteur.',
-    prog: club,
-    ots: ['syn_lead', 'syn_oriental', 'mizmar', 'org_chaabi'],
-    maqam: 'kurd',
-    sec: {
-      I: `kt K...K...K...K... | K...K...K.K.KKSS
-        ld 1:1 1:1 1:1 1:1 2:1 2:1 1:2 3:1 3:1 2:1 1:1 2:4 | 1:1 1:1 1:1 1:1 2:1 2:1 1:2 7,:2 7,:2 1:4`,
-      A: `kt K..KC.K.K...C... | K..KC.K.K...C.S.
-        tb D.T...D.D...T.tk
-        bs 1:2 r:1 1:1 r:2 1:2 1:2 r:2 5,:2 7,:2
-        pd C?:32`,
-      B: `+A
-        ch r:2 C.:1 r:1 r:2 C.:1 r:1 r:2 C.:1 r:1 r:2 C.:2
-        kt K..KCgK.Kg.gC.g. | K..KCgK.Kg.gC.SH`,
-      C: `+B
-        ld 1:1 1:1 1:1 1:1 2:1 2:1 1:2 3:1 3:1 2:1 1:1 2:4 | 1:1 1:1 1:1 1:1 2:1 2:1 1:2 7,:2 7,:2 1:4
-        ou 1:1 5,:1 1:1 1:1 5,:1 1:1 1:1 5,:1 1:1 5,:1 1:1 1:1 5,:1 7,:1 1:2`,
-      D: `+C
-        tb D=T=tkD=D=tkT=tk
-        st 1:1. r:3 1:1. r:3 2:1. r:3 3:1. 2:1. 1:2
-        cl ..X...X...X...X.
-        pn 5:1 5:1 5:1 4:1 3:1 4:1 5:2 4:1 4:1 4:1 3:1 2:4 | 3:1 3:1 3:1 2:1 1:1 2:1 3:2 2:2 7,:2 1:4`,
-      F: `kt KKKKSSSSKKSSSSSS
-        tb D=T=D=T=D=T=T=TS
-        bs 1:1 1:1 1:1 1:1 3:1 3:1 3:1 3:1 2:1 2:1 2:1 2:1 7,:2 7,:2`,
-      K: `kt K...............
-        bs 1:8 r:8
-        cl ....X.X.X.X.XXXX`,
-      E: `kt K..KC.K.KKSSSSSS | Z...............
-        bs 1:2 r:1 1:1 r:2 1:2 1:2 7,:2 5,:4 | 1:16
-        ld 3:1 3:1 2:1 1:1 2:2 1:2 7,:2 7,:2 1:4 | 1:16`,
     },
   },
 ];

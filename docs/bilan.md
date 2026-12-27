@@ -1,6 +1,29 @@
 # Bilan par phase
 
-Ce bilan distingue ce qui fonctionne, ce qui a été mesuré et ce que personne n'a encore vérifié. Trois contrôles manquent : un vrai iPhone pour la version 3.0, un vrai clavier MIDI, et l'oreille d'un musicien.
+Ce bilan distingue ce qui fonctionne, ce qui a été mesuré et ce que personne n'a encore vérifié. Trois contrôles manquent : un vrai iPhone depuis la version 3.0, un vrai clavier MIDI, et l'oreille d'un musicien.
+
+## Version 3.1, 27 décembre 2026
+
+Demande : les rythmes tunisiens ne ressemblaient à rien, les familles marocaine et algérienne n'avaient pas à être là, et les sources étaient à vérifier.
+
+Défauts trouvés à l'examen :
+
+- le fazzani, le saadaoui, le btayhi, le barwal, le khatm et le khafif portaient la bonne mesure mais des frappes placées par supposition ; le fazzani tournait en plus à deux temps et trop lentement ;
+- une batterie, des phrases et des frappes légères presque aussi fortes que les autres couvraient la mesure de base ;
+- la darbouka tunisienne était un doumbek d'aluminium à peine baissé.
+
+Fait :
+
+- familles marocaine et algérienne retirées ;
+- 23 rythmes tunisiens réécrits d'après des notations tunisiennes : partitions et démonstrations de Nasreddine Chebli, études de Hatem Lammous, Rochdi Toumi et Fethi Zghonda, mesures de Richard Jankowsky pour le stambeli ;
+- darbouka, bendir, tabl, tar, naqqarat et mains ont chacun leur ligne, sans batterie ; la variation A joue la mesure de base telle qu'elle est notée ;
+- darbouka tunisienne réaccordée sur les démonstrations de Chebli, frappe claquée ajoutée à la darbouka et au bendir, frappes légères ramenées onze décibels sous les fortes dans tous les rythmes arabes ;
+- 107 autres rythmes arabes relus sur leur notation : rumba, aqsaq, fallahi, jerk, les deux mudawwar, sitt achar, boléro égyptien, zaffa des mariages, dodek et bandari corrigés, 25 rythmes sans notation vérifiable retirés, ainsi que le masmoudi saghir, qui doublait le baladi ;
+- la fiche de chaque rythme arabe nomme ses sources et y renvoie.
+
+Contrôlé : les frappes fortes de chaque rythme tunisien comparées une à une à la notation (`tests/web/musique.test.mjs`) ; les percussions rendues par le moteur comparées aux démonstrations enregistrées, tak par tak, avec une corrélation de 0,76 à 0,92 pour neuf rythmes sur onze (barwal 0,70, ghita 0,58, où la démonstration traîne un peu derrière la mesure) ; le fazzani comparé à un enregistrement de fête, frappes aux mêmes places et claqué le plus fort au même endroit ; les 190 rythmes contrôlés un par un, sans défaut.
+
+Limite : le jerbi, le khafif et la souga tunisiens, ainsi que la plupart des rythmes libyens, attendent une notation ou un enregistrement. L'oreille d'un musicien reste le dernier juge.
 
 ## Version 3.0, 27 décembre 2026
 

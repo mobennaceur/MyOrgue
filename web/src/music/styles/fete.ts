@@ -1,4 +1,4 @@
-/* Fêtes, mariages et danses populaires. Les rythmes maghrébins de fête reprennent des frappes documentées ailleurs dans la bibliothèque (fazzani, dakka en six-huit). */
+/* Fêtes, mariages et danses populaires. Le mariage tunisien, un fazzani de zokra et tabl, est dans tunisie.ts. */
 import { tonal, type Tonal } from './tonal.ts';
 type M = Tonal['m'];
 const B2: M = [2, 480, 8],
@@ -7,79 +7,29 @@ const B2: M = [2, 480, 8],
   D68: M = [2, 720, 12];
 const S: Tonal[] = [
   {
-    id: 'mariage_tunisien', fr: 'Mariage tunisien', ar: 'عرس تونسي', region: 'fete', meter: '4/4', m: Q, bpm: [104, 156, 128], src: 'doc', maqam: 'bayati', modal: true,
-    about: 'Le fazzani des noces, ghaita et tabl d’abord, puis mezoued, batterie et mains.', jeu: 'danse', kit: 'kit_danse',
-    prog: { bass: 'basse', oud: 'guitare_claire', lead: 'ghaita', strings: 'mezoued', chords: 'accordeon' }, floor: { oud: 48, lead: 65, strings: 65, chords: 57 },
-    ots: ['ghaita', 'mezoued', 'org_chaabi', 'zurna'], chant: ['ld', "5:2 5:1 6:1 5:2 4:2 3:2 4:2 5:4", '4:2 3:1 2:1 3:2 2:2 1:4 r:4'],
-    sec: {
-      A: `dt D.T...T...T.T...
-        tl D...T...D.D.T...
-        bs [1|5,] a.a...b...b.a...
-        ou [1|5,|1'] a.c...c...b.c...`,
-      B: `+A
-        dt D.TkTkT.tkT.T.tk
-        cl ....X.......X...
-        kt1 K...K...K...K...
-        ch [C3.] ..a...a...a...a.`,
-      C: `+B
-        kt2 ....S.......S...
-        kt3 h.j.h.j.h.j.h.j.
-        ld r:32 | 5:2 5:1 6:1 5:2 4:2 3:2 4:2 5:4 | 4:2 3:1 2:1 3:2 2:2 1:4 r:4`,
-      D: `+C
-        dt DkTkTkT=tkTkTkT=
-        cl X.X.X.X.X.X.XXXX
-        kt3 h.H.h.H.h.H.h.H.
-        st 1':2 1':1 7:1 1':2 7:2 5:2 7:2 1':4 | 7:2 6:1 5:1 6:2 5:2 4:4 r:4 | r:32`,
-    },
-  },
-  {
-    id: 'dakka', fr: 'Dakka marrakchia', ar: 'دقة مراكشية', region: 'fete', meter: '6/8', m: D68, bpm: [84, 170, 122], src: 'metre', maqam: 'husayni', modal: true,
-    about: 'Taarijas, qraqeb, grand bendir et mains des fêtes de Marrakech ; le tempo monte. Mètre documenté, frappes reconstituées.', jeu: 'percu',
-    prog: { bass: 'guembri', lead: 'ghaita', oud: 'mandole' }, floor: { bass: 33, lead: 65, oud: 48 },
-    ots: ['ghaita', 'kamanja', 'mezoued', 'org_chaabi'], chant: ['ld', '5:2 5:1 4:1 5:2 4:2 3:2 4:2', '3:2 2:2 3:2 1:4 r:2'],
-    sec: {
-      A: `ta T.t.T.D.T.t.
-        bn D.....D.....
-        cl X...X...X...
-        bs 1!:4 r:2 1:4 7,:2`,
-      B: `+A
-        qr O.x.X.O.x.X.
-        ta TktkT.DkTktk`,
-      C: `+B
-        dt T.tkt.T.D.k.
-        bs 1!:2 1?:2 3:2 1:4 7,:2 | 5,:4 7,:2 1:6
-        ou [1|1'] a.b.a.b.a.a.`,
-      D: `+C
-        bn D.T.TkD.T.T.
-        qr OxxOxxOxxOxx
-        cl X.X.X.X.X.X.
-        ld r:24 | 5:2 5:1 4:1 5:2 4:2 3:2 4:2 | 3:2 2:2 3:2 1:4 r:2`,
-    },
-  },
-  {
-    id: 'mariage_oriental', fr: 'Mariage oriental', ar: 'عرس شرقي', region: 'fete', meter: '4/4', m: Q, bpm: [96, 140, 116], src: 'doc', maqam: 'nahawand', modal: true,
-    about: 'L’entrée des mariés à l’égyptienne : tabl, mazhar, mizmar, puis batterie et violons.', jeu: 'marche', kit: 'kit_rock',
+    id: 'mariage_oriental', fr: 'Mariage oriental : zaffa', ar: 'زفّة شرقية', region: 'fete', meter: '4/4', m: Q, bpm: [96, 140, 116], src: 'doc', maqam: 'nahawand', modal: true,
+    about: 'L’entrée des mariés à l’égyptienne, sur les frappes de la zaffa : tabl, mazhar, mizmar, puis batterie et violons.', jeu: 'marche', kit: 'kit_rock',
     prog: { bass: 'basse', oud: 'qanun', strings: 'firqa', lead: 'mizmar', chords: 'accordeon' }, floor: { oud: 60, strings: 60, lead: 65, chords: 57 },
     ots: ['mizmar', 'org_zaffa', 'accordeon', 'violon'], chant: ['ld', '5:2 5:2 6:2 5:2 4:4 3:4', '4:2 3:2 2:2 3:2 1:8'],
     sec: {
-      A: `tl D.ttt.D.t.T.T...
+      A: `tl D.TtT.T.D.T.T...
         mz D.......D...T...
-        bs [1|5,] a-----a-....b---
-        ou [1|1'] a.b.b.a.b.b.b...`,
+        bs [1|5,] a---b-..a---b---
+        ou [1|1'] a.b.b.b.a.b.b...`,
       B: `+A
-        tb D.TkT.D.tkT.T.tk
-        cl ....X.....X.X...
-        ch [C3.] ..a.a.....a.a...`,
+        tb D.TkT.T.D.T.T.tk
+        cl ....X.X...X.X...
+        ch [C3.] ....a.a...a.a...`,
       C: `+B
-        cl ....X.....X.X.X.
-        bs [1|5,|1'] a-----a-c---b---
-        ch [C3.] ..a...a...a...a.
-        kt1 K.....K.....K...
-        kt2 ..........S.S...
+        cl ....X.X...X.X.X.
+        bs [1|5,|1'] a---c-b-a---b-c-
+        ch [C3.] ..a.a.a...a.a.a.
+        kt1 K.......K.......
+        kt2 ....S.......S...
         st r:32 | 5:2 5:2 6:2 5:2 4:4 3:4 | 4:2 3:2 2:2 3:2 1:4 r:4`,
       D: `+C
         sg O.X.X.O.X.X.X.X.
-        tb DkTkTkDktkTkTkT=
+        tb DkTkTkTkDkTkTkT=
         ld r:16 | 1':1 1':1 7:2 1':2 7:2 6:2 5:2 r:4 | r:16 | 3:2 4:2 3:2 2:2 1:4 r:4`,
     },
   },
