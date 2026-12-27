@@ -148,7 +148,7 @@ Lecture du tableau : **notes** par mesure dans les variations A, B, C et D ; **�
 | Samri ancien à dix temps | 80 à 160 | 16, 32, 72, 70 | 50 %, 56 %, 52 % | 0,09 | 9 | conforme |
 | Dosari | 140 à 210 | 14, 27, 35, 50 | 50 %, 57 %, 44 % | 0,23 | 18 | conforme |
 | Ardah koweïtienne | 46 à 86 | 9, 26, 30, 39 | 65 %, 40 %, 44 % | 0,45 | 11 | conforme |
-| Ardah barriya | 48 à 84 | 8, 24, 29, 35 | 67 %, 30 %, 36 % | 0,45 | 9 | conforme |
+| Ardah barriya | 48 à 84 | 14, 32, 37, 41 | 58 %, 29 %, 28 % | 0,45 | 12 | conforme |
 | Ardah bahriya | 48 à 84 | 11, 17, 20, 32 | 35 %, 45 %, 53 % | 0,45 | 13 | conforme |
 | Qadri bahri | 50 à 88 | 17, 26, 33, 50 | 34 %, 39 %, 57 % | 0,25 | 11 | conforme |
 | Qadri rifaï | 64 à 108 | 16, 27, 31, 44 | 40 %, 48 %, 55 % | 0,34 | 7 | conforme |
@@ -156,10 +156,10 @@ Lecture du tableau : **notes** par mesure dans les variations A, B, C et D ; **�
 | Khamari | 76 à 132 | 9, 16, 20, 28 | 45 %, 46 %, 50 % | 0,45 | 11 | conforme |
 | Farissah | 56 à 100 | 8, 20, 23, 35 | 62 %, 45 %, 42 % | 0,45 | 9 | conforme |
 | Besta | 80 à 124 | 26, 49, 62, 76 | 47 %, 51 %, 49 % | 0,34 | 21 | conforme |
-| Achouri | 50 à 88 | 14, 19, 25, 37 | 50 %, 43 %, 45 % | 0,45 | 14 | conforme |
-| Ardah qatarie | 42 à 76 | 16, 29, 32, 38 | 45 %, 21 %, 29 % | 0,45 | 10 | conforme |
+| Achouri | 50 à 88 | 14, 28, 36, 49 | 50 %, 41 %, 38 % | 0,45 | 16 | conforme |
+| Ardah qatarie | 42 à 76 | 21, 38, 40, 44 | 45 %, 26 %, 23 % | 0,45 | 11 | conforme |
 | Janoubi | 84 à 136 | 10, 24, 29, 37 | 58 %, 58 %, 53 % | 0,23 | 7 | conforme |
-| Ayyala bahriya | 80 à 124 | 11, 30, 34, 42 | 63 %, 31 %, 37 % | 0,22 | 9 | conforme |
+| Ayyala bahriya | 80 à 124 | 18, 42, 44, 50 | 59 %, 35 %, 28 % | 0,22 | 11 | conforme |
 | Ayyala barriya | 84 à 136 | 18, 26, 42, 60 | 31 %, 51 %, 58 % | 0,15 | 9 | conforme |
 | Habban | 60 à 100 | 14, 28, 34, 48 | 51 %, 38 %, 33 % | 0,22 | 11 | conforme |
 | Liwa | 72 à 116 | 21, 40, 54, 74 | 48 %, 41 %, 30 % | 0,23 | 17 | conforme |
