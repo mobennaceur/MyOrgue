@@ -1970,7 +1970,14 @@ div.wide > * + * {
 /* ---- rythme, son, maqâm ---- */
 .trois {
   display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 7px;
+}
+.trois > * {
+  grid-column: 1 / -1;
+}
+.trois > .demi {
+  grid-column: auto;
 }
 .choix {
   display: grid;
@@ -2019,18 +2026,54 @@ div.wide > * + * {
   font-size: 16px;
   white-space: nowrap;
 }
+/* sur un téléphone, son et gamme partagent une ligne : on touche le nom pour choisir */
+@container jouer (max-width: 699px) {
+  .choix.demi {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 0 12px;
+  }
+  .choix.demi .choix-f {
+    display: none;
+  }
+  .choix.demi .choix-c {
+    min-height: 50px;
+  }
+  .choix.demi .choix-c b {
+    font-size: 15.5px;
+  }
+  .choix.demi .choix-c .ar {
+    display: none;
+  }
+}
 /* ---- tempo ---- */
 .tempo {
   display: grid;
-  gap: 2px;
+  grid-template-columns: minmax(0, 1fr) 84px 44px;
+  gap: 6px;
+  align-items: stretch;
+}
+.tempo input {
+  grid-column: 1 / -1;
+}
+.tempo .tap {
+  white-space: normal;
+  line-height: 1.15;
+  text-align: center;
+  font-size: 13.5px;
+  border-radius: 9px;
+}
+.tempo .encore {
+  min-width: 0;
+  padding: 0;
+  border-radius: 9px;
 }
 .tempo .stepper {
-  grid-template-columns: 68px minmax(0, 1fr) 68px;
+  grid-template-columns: 54px minmax(0, 1fr) 54px;
   border-radius: 9px;
 }
 .tempo .stepper .pad {
   font-size: 26px;
-  min-height: 54px;
+  min-height: 50px;
 }
 .tempo .stepper-mid b {
   font-size: 27px;
@@ -2081,11 +2124,17 @@ div.wide > * + * {
 /* ---- lecture ---- */
 .transport {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 2.1fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr);
   gap: 7px;
 }
+.transport .sync {
+  flex-direction: column;
+  gap: 3px;
+  line-height: 1.1;
+}
 .transport .pad {
-  min-height: 60px;
+  min-width: 0;
+  min-height: 58px;
   border-radius: 9px;
   font-size: 14px;
 }
@@ -2105,8 +2154,108 @@ div.wide > * + * {
 }
 .variations {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(0, 1.75fr) minmax(0, 1.15fr) minmax(0, 0.9fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(0, 1.5fr) minmax(0, 1.2fr);
   gap: 6px;
+}
+/* ---- intros et fins ---- */
+.sections {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr) 44px;
+  gap: 10px;
+}
+.sections .groupe {
+  display: grid;
+  grid-template-columns: auto repeat(3, minmax(0, 1fr));
+  align-items: center;
+  gap: 5px;
+}
+.sections small {
+  font-size: 13px;
+  color: var(--brume);
+  padding-right: 3px;
+}
+.sections .pad {
+  min-width: 0;
+  min-height: 42px;
+  padding: 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+.sections .volumes-ouvre {
+  background: var(--tole);
+}
+.volumes-ligne {
+  display: none;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+}
+.volumes-ligne label {
+  display: grid;
+  min-width: 0;
+}
+.volumes-ligne span {
+  font-size: 12px;
+  line-height: 1.2;
+  color: var(--brume);
+  text-align: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.volumes-ligne input {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 32px;
+  margin: 0;
+  background: none;
+  touch-action: none;
+}
+.volumes-ligne input::-webkit-slider-runnable-track {
+  height: 5px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--laiton) var(--b), var(--puits) var(--b));
+}
+.volumes-ligne input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px;
+  height: 22px;
+  margin-top: -8.5px;
+  border-radius: 4px;
+  background: var(--nacre);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+}
+.volumes-ligne input::-moz-range-track {
+  height: 5px;
+  border-radius: 3px;
+  background: var(--puits);
+}
+.volumes-ligne input::-moz-range-progress {
+  height: 5px;
+  border-radius: 3px;
+  background: var(--laiton);
+}
+.volumes-ligne input::-moz-range-thumb {
+  width: 16px;
+  height: 22px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--nacre);
+}
+@container jouer (max-width: 699px) and (min-height: 536px) {
+  .volumes-ligne {
+    display: grid;
+  }
+}
+.volumes {
+  display: grid;
+  gap: 6px;
+}
+.volumes .slider input {
+  height: 40px;
+}
+.affiche-ligne em.accord {
+  color: var(--laiton);
 }
 .variations .pad {
   min-width: 0;
@@ -2120,7 +2269,7 @@ div.wide > * + * {
 /* ---- clavier ---- */
 .accords {
   display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
+  grid-template-columns: repeat(7, minmax(0, 1fr)) 40px;
   gap: 4px;
   padding: 6px var(--sr) 6px var(--sl);
 }
@@ -2133,6 +2282,18 @@ div.wide > * + * {
 }
 .accords .base:not(.on) {
   color: var(--laiton);
+}
+.accords .gauche {
+  color: var(--brume);
+}
+.accords .gauche.on {
+  background: var(--laiton);
+  color: var(--encre);
+  box-shadow: none;
+}
+.accords .gauche .icon {
+  width: 20px;
+  height: 20px;
 }
 .accords .pad.on {
   background: var(--tole3);
@@ -2678,16 +2839,21 @@ a.btn {
   .tempo .stepper-mid b {
     font-size: 23px;
   }
+  .tempo input {
+    display: none;
+  }
   .transport .pad {
     min-height: 50px;
   }
   .variations .pad {
     min-height: 42px;
   }
+  .sections .pad {
+    min-height: 38px;
+  }
 }
 @container jouer (max-width: 699px) and (max-height: 466px) {
-  .affiche .dial,
-  .tempo input {
+  .affiche .dial {
     display: none;
   }
   .affiche {
@@ -2735,10 +2901,14 @@ a.btn {
     min-height: 42px;
   }
   .transport .pad {
-    min-height: 44px;
+    min-height: 42px;
   }
-  .variations .pad {
-    min-height: 38px;
+  .variations .pad,
+  .sections .pad {
+    min-height: 36px;
+  }
+  .jouer {
+    gap: 5px;
   }
   .choix-c small,
   .avec-morceau ~ .tempo small {
@@ -2783,8 +2953,12 @@ a.btn {
     display: none;
   }
   .trois {
-    grid-row: 1 / 4;
+    grid-row: 1 / 5;
+    grid-template-columns: minmax(0, 1fr);
     gap: 4px;
+  }
+  .trois > .demi {
+    grid-column: 1 / -1;
   }
   .choix-f {
     min-height: 40px;
@@ -2796,12 +2970,18 @@ a.btn {
     display: none;
   }
   .tempo {
-    grid-template-columns: 1.1fr 1fr;
-    align-items: center;
-    gap: 10px;
+    grid-template-columns: minmax(0, 1fr) 92px 44px;
+    gap: 6px;
+  }
+  .tempo input {
+    display: none;
   }
   .tempo .stepper {
     grid-template-columns: 44px minmax(0, 1fr) 44px;
+  }
+  .sections .pad {
+    min-height: 34px;
+    font-size: 14px;
   }
   .tempo .stepper .pad {
     min-height: 38px;
@@ -2843,6 +3023,9 @@ a.btn {
 }
 /* ---- tablette et ordinateur ---- */
 @media (min-width: 700px) and (min-height: 541px) {
+  .volumes-ligne {
+    display: grid;
+  }
   .jouer {
     max-width: 820px;
     margin: 0 auto;
@@ -2900,7 +3083,7 @@ a.btn {
     width: 100%;
     display: grid;
     grid-template-columns: minmax(290px, 0.95fr) minmax(320px, 1.1fr) minmax(330px, 1.1fr);
-    grid-template-areas: 'affiche trois tempo' 'affiche trois lecture' 'affiche trois variations';
+    grid-template-areas: 'affiche trois tempo' 'affiche trois sections' 'affiche trois variations' 'affiche trois lecture' 'affiche trois volumes';
     align-content: center;
     gap: 14px 20px;
     padding: 14px 24px;
@@ -2929,8 +3112,22 @@ a.btn {
   }
   .trois {
     grid-area: trois;
+    grid-template-columns: minmax(0, 1fr);
     align-content: center;
     gap: 12px;
+  }
+  .trois > .demi {
+    grid-column: 1 / -1;
+  }
+  .sections {
+    grid-area: sections;
+  }
+  .volumes-ligne {
+    display: grid;
+    grid-area: volumes;
+  }
+  .sections .pad {
+    min-height: 48px;
   }
   .choix-f {
     min-height: 66px;
@@ -3038,16 +3235,23 @@ a.btn {
   }
   .jouer {
     row-gap: 4px;
-    padding-top: 4px;
+    padding-top: 3px;
     padding-bottom: 4px;
   }
-  .choix-f,
-  .transport .pad {
+  .choix-f {
     min-height: 34px;
   }
+  .transport .pad,
+  .tempo .pad,
   .tempo .stepper .pad,
   .variations .pad {
-    min-height: 32px;
+    min-height: 31px;
+  }
+  .tempo .stepper-mid b {
+    font-size: 17px;
+  }
+  .sections .pad {
+    min-height: 28px;
   }
   .accords .pad {
     min-height: 26px;

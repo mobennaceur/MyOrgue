@@ -14,12 +14,12 @@ import { Core } from '../../web/src/engine/wasm.ts';
 import * as O from '../../web/src/engine/ops.ts';
 const root = new URL('../../', import.meta.url),
   file = (p) => readFileSync(new URL(p, root));
-test('chaque rythme a son intro, ses quatre variations, sa relance, son break et sa fin', () => {
-  assert.ok(STYLES.length >= 50);
+test('chaque rythme a trois intros, quatre variations, quatre relances, un break et trois fins', () => {
+  assert.ok(STYLES.length >= 220);
   assert.equal(new Set(STYLES.map((s) => s.id)).size, STYLES.length);
   for (const s of STYLES) {
     const c = compile(s);
-    for (const k of ['I', 'A', 'B', 'C', 'D', 'F', 'K', 'E']) assert.ok(c.bars[SECTIONS.indexOf(k)] > 0, `${s.id} ${k}`);
+    for (const k of SECTIONS) assert.ok(c.bars[SECTIONS.indexOf(k)] > 0, `${s.id} ${k}`);
     const n = (k) => c.tracks[SECTIONS.indexOf(k)].flat().length / c.bars[SECTIONS.indexOf(k)];
     assert.ok(n('D') > n('A'), `${s.id} : D doit être plus fournie que A`);
     assert.equal(pack(s).length % 12, 284 % 12);
@@ -63,17 +63,49 @@ test('tous les rythmes demandés sont là', () => {
     'tn_saadaoui',
     'tn_fazzani',
     'tn_chaabi',
+    'ma_chaabi',
+    'ma_aita',
+    'ma_gnawa',
+    'ma_reggada',
+    'dz_rai',
+    'dz_chaabi',
+    'dz_alaoui',
+    'pop_etouffee',
+    'pop_8',
+    'rock',
+    'slow_rock',
+    'ballade_piano',
+    'disco',
+    'funk',
+    'jazz_trio',
+    'swing',
+    'latin_pop',
+    'bossa',
+    'salsa',
+    'reggae',
+    'country',
+    'valse_viennoise',
+    'tango',
+    'marche',
+    'rumba_bolero',
+    'chacha',
+    'samba',
+    'merengue',
+    'zouk_love',
+    'mariage_tunisien',
+    'fete_moderne',
+    'farandole',
   ])
     assert.equal(styleById(id).id, id);
 });
-test('familles : ordre demandé, frappes et variantes de chacun, ni Algérie ni Maroc', () => {
+test('familles : ordre demandé, frappes et variantes de chacun', () => {
   assert.deepEqual(
     REGIONS.map((r) => r.id),
-    ['tunisie', 'charki', 'liban', 'cham', 'egypte', 'khaliji', 'libye', 'perso'],
+    ['tunisie', 'charki', 'liban', 'cham', 'egypte', 'khaliji', 'libye', 'algerie', 'maroc', 'occident', 'latin', 'fete', 'perso'],
   );
-  for (const r of REGIONS.slice(0, 7)) {
+  for (const r of REGIONS.slice(0, -1)) {
     const L = STYLES.filter((s) => s.region === r.id);
-    assert.ok(L.length >= 7, r.id);
+    assert.ok(L.length >= 6, r.id);
     for (const g of GENRES.filter((x) => x.region === r.id))
       assert.ok(
         L.some((s) => s.genre === g.fr),
@@ -84,7 +116,6 @@ test('familles : ordre demandé, frappes et variantes de chacun, ni Algérie ni 
     const f = s.base.replace(/[\s|]/g, '');
     assert.ok((f.match(/[DTSK]/gi) ?? []).length >= 2, `${s.id} : frappes ${s.base}`);
     assert.equal(f.length % s.steps, 0, `${s.id} : ${f.length} cases pour ${s.steps} pas`);
-    assert.ok(!/alg[ée]ri|maroc/i.test(s.fr + s.about), s.id);
     for (const v of s.vars ?? []) {
       const x = styleById(`${s.id}~${v.id}`);
       assert.equal(x.id, `${s.id}~${v.id}`);

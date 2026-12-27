@@ -191,7 +191,7 @@ function MidiPlayer() {
               <small>{t.notes} notes</small>
             </div>
             {t.drums ? (
-              <small class="pill">Percussions</small>
+              <small class="pill">{t.de === undefined ? 'Batterie' : 'Percussions'}</small>
             ) : (
               <label class="field">
                 <span class="vh">Instrument de {t.name}</span>

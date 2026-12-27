@@ -1,4 +1,4 @@
-/* Rythmes composés par la fabrique à partir de leurs frappes.
+/* Rythmes mis en orchestre (orchestre.ts) à partir de leurs frappes.
    Sources des frappes :
    - PDD : « Middle Eastern Rhythms », blog Please Don't Leave the Drums (Tunisie, Golfe, Égypte, Levant) ;
    - PEAP : « The Percussion Ensemble of the Arabian Peninsula », transcriptions d'ensembles du Golfe, maîtrise de Ghannam Al Dikan pour le Koweït ;
@@ -6,7 +6,7 @@
    - Encyclopédie tunisienne (mawsouaa.tn) pour les noms et les emplois en Tunisie.
    « metre » : mètre documenté, frappes reconstituées. « oreille » : aucune notation trouvée, à valider par un musicien de la région. */
 import type { Region, Source } from '../compile.ts';
-import type { ENSEMBLES, Recette, Variante } from './fabrique.ts';
+import type { ENSEMBLES, Recette, Variante } from './orchestre.ts';
 const M: Record<string, [num: number, beat: number, steps: number]> = {
   '2/4': [2, 480, 8],
   '3/4': [3, 480, 12],
@@ -164,6 +164,8 @@ export const RECETTES: Recette[] = [
     'mezoued',
     'Deux doums d’entrée et une frappe claquée. Joué avec la ghita et le tabl.',
     {
+      kit: 'dt',
+      plus: 'tl D.....D.....',
       vars: [{ id: '2', fr: 'sans claqué', f: 'D.D.T...T.T.' }],
     },
   ),
@@ -322,7 +324,7 @@ export const RECETTES: Recette[] = [
     'kurd',
     'stambeli',
     'Guembri et chqacheq. Aucune notation publiée trouvée : à valider avec un maalem.',
-    { plus: 'qr O.XO.XO.XO.X' },
+    { plus: 'qr O.XO.XO.XO.X\nB: qr2 OxXOxXOxXOxX\nB: cl X..X..X..X..\nD: cl2 X.XX.XX.XX.X\nD: tl2 D.tT.tD.tT.t' },
   ),
   /* ---------- Oriental ---------- */
   ch(
@@ -349,13 +351,13 @@ export const RECETTES: Recette[] = [
     [76, 126, 100],
     'doc',
     'nahawand',
-    'tarab',
+    'bolero',
     'Rumba des orchestres du Caire et de Beyrouth.',
     {
       vars: [{ id: 'ornee', fr: 'ornée', f: 'D.ttT.t.T...D.t.' }],
     },
   ),
-  ch('valse', 'Valse orientale', 'فالس', '3/4', 'D...T...T...', [90, 190, 132], 'doc', 'nahawand', 'tarab', 'Un doum, deux taks.'),
+  ch('valse', 'Valse orientale', 'فالس', '3/4', 'D...T...T...', [90, 190, 132], 'doc', 'nahawand', 'valse', 'Un doum, deux taks.'),
   ch(
     'fox',
     'Fox et longa',
@@ -517,7 +519,7 @@ export const RECETTES: Recette[] = [
     [90, 180, 126],
     'doc',
     'ajam',
-    'rahbani',
+    'valse',
     'Trois temps des opérettes et des chansons de montagne.',
   ),
   lb(
@@ -529,7 +531,7 @@ export const RECETTES: Recette[] = [
     [66, 112, 84],
     'doc',
     'nahawand',
-    'rahbani',
+    'bolero',
     'Boléro des chansons lentes.',
   ),
   lb(
@@ -600,7 +602,7 @@ export const RECETTES: Recette[] = [
     'husayni',
     'dabke',
     'Trois doums de suite : danse de la Jazira, partagée avec l’Irak.',
-    { vars: [{ id: '2', fr: 'doums séparés', f: 'D.D...D.T...T...' }] },
+    { plus: 'C: rq J.i.J.iJJ.i.J.iJ\nD: cl2 ..Y...Y...Y.Y.Y.', vars: [{ id: '2', fr: 'doums séparés', f: 'D.D...D.T...T...' }] },
   ),
   sy(
     'sy_malfouf',
@@ -1044,7 +1046,7 @@ export const RECETTES: Recette[] = [
     'rast',
     'choeur',
     'Trois temps assis, tar et tabl bahri.',
-    { plus: 'bh D...D.......\ncl X...........' },
+    { plus: 'bh D...D.......\ncl X...........\nC: mr ..t.T...t.T.\nD: cl2 ..Y...Y...Y.\nD: mr2 .t...tkt...t' },
   ),
   kh(
     'kh_naggazi',
@@ -1072,7 +1074,7 @@ export const RECETTES: Recette[] = [
     'rast',
     'choeur',
     'Danse rapide des Dawassir : tar régulier, tabl syncopé.',
-    { plus: 'bh D.....T.D.......\ncl X.......X.......' },
+    { plus: 'bh D.....T.D.......\ncl X.......X.......\nC: mr ..T...T...T..TkT\nD: cl2 ....Y.......Y.Y.\nD: sg X...x...X...x.x.' },
   ),
   kh('ardah', 'Ardah koweïtienne', 'عرضة كويتية', '6/8', 'D.T.D...T...', [46, 86, 62], 'doc', 'rast', 'choeur', 'Danse des sabres, six croches.', {
     vars: [{ id: 'lente', fr: 'à trois temps larges', f: 'D...D...T...' }],
@@ -1160,7 +1162,7 @@ export const RECETTES: Recette[] = [
     'rast',
     'choeur',
     'Chant de mariage de Bahreïn, tars et deux tabls.',
-    { plus: 'bh D.....D.....\nmr Tkt.t.Tkt.t.' },
+    { plus: 'bh D.....D.....\nmr Tkt.t.Tkt.t.\nC: cl X...X.X...X.\nD: sg x.x.x.x.x.x.' },
   ),
   kh(
     'kh_arda_qatar',
@@ -1232,7 +1234,7 @@ export const RECETTES: Recette[] = [
     'Danse d’origine est-africaine : surnay, trois tambours, bidon frappé.',
     {
       swing: 0.58,
-      plus: 'mr ..tt..tT..tt..tT\nsg x.xxx.xxx.xxx.xx\nC: do ..D...D.D.dDd.D.',
+      plus: 'mr ..tt..tT..tt..tT\nsg x.xxx.xxx.xxx.xx\nC: do ..D...D.D.dDd.D.\nD: tl D.ttT.ttD.ttT.TT\nD: cl ....X.......X.X.',
     },
   ),
   kh(
@@ -1259,7 +1261,7 @@ export const RECETTES: Recette[] = [
     'rast',
     'choeur',
     'Le plus ancien chant de sabre d’Oman : kasir et rahmani.',
-    { kit: 'bh', plus: 'mr t.ttt.t.t.ttt.t.', vars: [{ id: 'qassafi', fr: 'à contretemps', f: 'D..TD.T.D..TDTT.' }] },
+    { kit: 'bh', plus: 'mr t.ttt.t.t.ttt.t.\nC: sg X...X...X...X...\nD: do D...D...D.D.D...', vars: [{ id: 'qassafi', fr: 'à contretemps', f: 'D..TD.T.D..TDTT.' }] },
   ),
   kh(
     'kh_mdima',

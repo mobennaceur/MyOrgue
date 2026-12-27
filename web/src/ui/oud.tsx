@@ -4,9 +4,12 @@ import * as H from '../engine/host.ts';
 import * as O from '../engine/ops.ts';
 import { MAQAMS, noteName, SOLFEGE, tonicName, tune } from '../music/maqam.ts';
 import { compile } from '../music/compile.ts';
+import { pistesDe } from '../music/panel.ts';
 import { chartOf } from '../music/pieces.ts';
 import { styleById } from '../music/styles/index.ts';
+import { voice } from '../music/voices.ts';
 import { clean } from '../state/files.ts';
+import { trackVoice } from '../state/panel.ts';
 import { bounce, midiBlob, midiOf } from '../state/record.ts';
 import {
   cents,
@@ -36,14 +39,7 @@ import { Ar, Btn, cx, Icon, Pad, Seg, Slider, Stepper, Switch } from './bits.tsx
 import { saveOut } from './styles.tsx';
 const PICKS = ['wahda', 'wahda_kebira', 'maqsum', 'masmoudi', 'eg_samai', 'baladi', 'malfouf', 'ayoub', 'sawt', 'samri', 'tn_btayhi', 'ly_trabelsi'],
   ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'],
-  PARTS = [
-    ['bass', 'Basse'],
-    ['pads', 'Nappes'],
-    ['strings', 'Cordes orientales'],
-    ['chords', 'Harmonie'],
-    ['oud', 'Second oud'],
-    ['lead', 'Contrechant'],
-  ] as const,
+  PARTS = ['bass', 'chords', 'strings', 'oud', 'lead'] as const,
   INTENSITY = ['Murmure', 'Calme', 'Présent', 'Ample', 'Plein orchestre'];
 export function OudPage() {
   const p = panel.value,
@@ -51,6 +47,7 @@ export function OudPage() {
     m = maqam.value,
     s = style.value,
     on = H.playing.value,
+    used = pistesDe(s),
     t = tune(m, p.tonic, p.sys),
     path = [...oudPath.value].map(Number),
     pos = on && !o.follow ? (H.chartPos.value - 1 + path.length * 12) % path.length : -1,
@@ -143,11 +140,17 @@ export function OudPage() {
       </div>
       <h2>Instruments</h2>
       <div class="chips">
-        {PARTS.map(([k, n]) => (
-          <Btn key={k} on={o.parts[k]} onClick={() => setOud({ parts: { ...o.parts, [k]: !o.parts[k] } })}>
-            {n}
-          </Btn>
-        ))}
+        {PARTS.map((k) => {
+          // les deux pistes d'accords se règlent ensemble
+          const t = used.find((x) => x === k) ?? (k === 'chords' ? used.find((x) => x === 'piano') : undefined);
+          return (
+            t && (
+              <Btn key={k} on={o.parts[k]} onClick={() => setOud({ parts: { ...o.parts, [k]: !o.parts[k] } })}>
+                {trackVoice(p, s, t) === 'oud' ? 'Second oud' : voice(trackVoice(p, s, t)).fr}
+              </Btn>
+            )
+          );
+        })}
         <Btn
           on={p.drone}
           onClick={() => {

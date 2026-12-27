@@ -12,7 +12,7 @@ struct Event {
   uint16_t dur;
   int8_t note;
   int8_t alt;
-  uint8_t vel, kind, art, pad;
+  uint8_t vel, kind, art, ms;  // ms : écart entre deux cordes d'un accord gratté, 0 = 11
 };
 static_assert(sizeof(Event) == 12, "format des notes de style");
 enum {
@@ -20,11 +20,14 @@ enum {
   K_ROOT,
   K_TONIC,
   K_CHORD,
-  K_STAB
-};  // batterie, degré depuis la fondamentale, degré depuis la tonique, voix de l'accord, accord entier
-enum { ART_LEGATO = 1, ART_TREMOLO = 2, ART_STRUM = 4, ART_GRACE = 8 };
+  K_STAB,
+  K_SET
+};  // batterie, degré depuis la fondamentale, degré depuis la tonique, voix de l'accord, accord entier, changement d'accord écrit dans une intro ou une fin
+enum { ART_LEGATO = 1, ART_TREMOLO = 2, ART_STRUM = 4, ART_GRACE = 8, ART_UP = 16 };
+/* Disposition des accords d'une piste : serrée dans une octave, six cordes de guitare, quintes de guitare saturée, large, ou sans fondamentale (piano de jazz). */
+enum { VOIC_CLOSE, VOIC_GUITAR, VOIC_POWER, VOIC_OPEN, VOIC_SHELL };
 struct StyleTrack {
-  uint8_t lo, hi, pad[2];
+  uint8_t lo, hi, voicing, pad;
 };
 struct Style {
   uint8_t* mem = nullptr;
@@ -118,7 +121,7 @@ struct Channel {
 };
 struct Sounding {
   uint32_t id = 0;
-  double end = 0;
+  double end = 0, born = 0;
   int track = 0, kind = 0, note = 0, alt = 0, key = 0, art = 0;
   float vel = 0;
 };  // note de style en cours
@@ -130,6 +133,11 @@ struct Repeat {
   uint32_t id = 0;
   bool fromKey = false;
 };
+
+inline bool isIntro(int s) { return s == SEC_INTRO || s == SEC_INTRO2 || s == SEC_INTRO3; }
+inline bool isEnding(int s) { return s == SEC_ENDING || s == SEC_ENDING2 || s == SEC_ENDING3; }
+inline bool isMain(int s) { return s >= SEC_A && s <= SEC_D; }
+inline bool isFill(int s) { return s >= SEC_FILL_A && s <= SEC_FILL_D; }
 
 class Engine {
  public:
@@ -162,7 +170,15 @@ class Engine {
   int cur = 0, wantStyle = -1;
   bool playing = false, paused = false, sync = false, autoFill = true, acmp = true, haveChord = false;
   int section = SEC_A, mainSec = SEC_A, pending = -1, afterFill = -1, bar = 0, barsPlayed = 0, idx[TRACKS] = {};
-  bool introArmed = false;
+  int introArmed = -1;
+  int chordWait = 0;  // les doigts d'un accord n'arrivent jamais ensemble : on attend quelques millisecondes avant de le lire
+  bool startWait = false;
+  bool rootDue = false;  // un accord vient de changer : la basse doit dire sa fondamentale
+  int baseRoot = 0, baseType = CH_ROOT;  // l'accord joué ; une intro ou une fin le fait marcher par sa propre suite
+  struct {
+    bool on = false;
+    int up = 0, type = 0, upMinor = 0, typeMinor = 0;
+  } walk;
   double barTick = 0, now = 0;
   float bpm = 100, human = 0.5f, thin = 0, thinGain = 1;
   bool trackOn[TRACKS];
@@ -259,8 +275,11 @@ class Engine {
   void play(int track, const Event& e);
   int place(int track, int k, bool tonic) const;
   int keyOf(int track, const Sounding& s) const;
+  int chordKeys(int track, int* v) const;
   void newChord(int root, int type);
+  void harmonize();
   void revoice();
+  void sayRoot(Sounding& s);
   void chordFromKeys();
   void updateDrone();
   void readChart();

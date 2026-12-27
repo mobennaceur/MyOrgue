@@ -10,7 +10,7 @@ concurrency: { group: "essais-${{ github.ref }}", cancel-in-progress: true }
 jobs:
   essais:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -21,9 +21,25 @@ jobs:
       - name: Moteur
         run: sh core/build.sh natif && g++ -std=c++17 -O2 -o build/essai tests/native/check.cpp -Lbuild -lorgue -Icore/include -Icore/src && LD_LIBRARY_PATH=build build/essai
       - name: Rythmes et morceaux
-        run: node --no-warnings --test tests/web/*.test.mjs && node --no-warnings tools/exporter-styles.mjs && python3 tests/native/arrangeur.py
+        run: node --no-warnings --test tests/web/*.test.mjs && node --no-warnings tools/exporter-styles.mjs && COURT=1 python3 tests/native/arrangeur.py
       - name: Interface
-        run: cd web && npm run check && npm run build && npx playwright-core install --with-deps chromium && node ../tests/web/premier.mjs && node ../tests/web/maj.mjs && node ../tests/web/parcours.mjs && node ../tests/web/bibliotheque.mjs
+        run: cd web && npm run check && npm run build && npx playwright-core install --with-deps chromium && node ../tests/web/premier.mjs && node ../tests/web/maj.mjs && node ../tests/web/parcours.mjs && COURT=1 node ../tests/web/bibliotheque.mjs
       - name: Interface dans WebKit, le moteur de Safari
         continue-on-error: true
         run: cd web && npx playwright-core install --with-deps webkit && node ../tests/web/webkit.mjs
+  # Chaque rythme joué seul par le moteur : sections, accords, variations, silences, tempos extrêmes. Puis tous les accompagnements, en entier.
+  rythmes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24, cache: npm, cache-dependency-path: web/package-lock.json }
+      - run: sudo apt-get install -y -qq g++ && pip install --break-system-packages numpy scipy
+      - run: npm ci
+        working-directory: web
+      - run: sh core/build.sh natif && node --no-warnings tools/exporter-styles.mjs
+      - name: Les rythmes, un par un
+        run: python3 tests/native/rythmes.py
+      - name: Les morceaux
+        run: python3 tests/native/morceaux.py

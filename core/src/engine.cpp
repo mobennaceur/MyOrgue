@@ -179,11 +179,11 @@ void Engine::keyDown(int key, float vel) {
   bool chordZone = acmp && chordMode > 0 && (chordMode == 2 || key < split);
   zone[key] = 0;
   if (chordZone) {
-    chordFromKeys();
+    if (chordWait <= 0) chordWait = int(0.024f * fs / BLK) + 1;
     if (chordMode != 2) {
       zone[key] = 2;
       if (partOn[3]) playRight(key, vel, OP_LEFT);
-      if (sync && !playing) begin();
+      if (sync && !playing) startWait = true;  // le rythme part avec l'accord complet
       return;
     }
   }
@@ -333,7 +333,7 @@ Style* styleFrom(const uint8_t* d, int size) {
   Head h;
   if (size < int(sizeof h)) return nullptr;
   memcpy(&h, d, sizeof h);
-  if (memcmp(h.magic, "OST1", 4) || !h.num || !h.unit) return nullptr;
+  if (memcmp(h.magic, "OST2", 4) || !h.num || !h.unit) return nullptr;
   size_t total = 0;
   for (auto& s : h.n)
     for (auto k : s) total += k;
@@ -371,20 +371,26 @@ void Engine::useStyle(int i) {
 void Engine::setSection(int s, bool keepBeat) {
   Style* y = st();
   if (!y) return;
-  if (y->bars[s] <= 0)
-    s = s >= SEC_FILL_A && s <= SEC_FILL_D && y->bars[SEC_FILL_A] > 0 ? SEC_FILL_A
-                                                                      : (s == SEC_BREAK || s == SEC_INTRO || s == SEC_ENDING ? s : mainSec);
+  if (y->bars[s] <= 0) {  // section absente du rythme : la plus proche de même nature
+    if (isFill(s)) s = SEC_FILL_A;
+    if (isIntro(s)) s = SEC_INTRO;
+    if (isEnding(s)) s = SEC_ENDING;
+  }
   if (y->bars[s] <= 0) {
-    if (s == SEC_ENDING) {
+    if (isEnding(s)) {
       halt();
       return;
     }
     s = mainSec;
   }
   section = s;
+  if (walk.on) {
+    walk.on = false;
+    harmonize();
+  }
   bar = 0;
   if (!keepBeat) barTick = 0;
-  if (s >= SEC_A && s <= SEC_D) mainSec = s;
+  if (isMain(s)) mainSec = s;
   for (int t = 0; t < TRACKS; t++) {
     int i = 0;
     while (i < y->n[s][t] && double(y->ev[s][t][i].tick) < barTick - 0.5) i++;
@@ -410,8 +416,8 @@ void Engine::begin() {
   barTick = 0;
   metroTick = 0;
   endNotes(true);
-  setSection(introArmed ? int(SEC_INTRO) : mainSec, false);
-  introArmed = false;
+  setSection(introArmed >= 0 ? introArmed : mainSec, false);
+  introArmed = -1;
   if (chartMode) readChart();
   if (metro) click(0, true);
 }
@@ -453,22 +459,22 @@ void Engine::suspend(bool on) {
 void Engine::request(int s) {
   Style* y = st();
   if (!y) return;
-  if (s >= SEC_FILL_A && s <= SEC_FILL_D) s = SEC_FILL_A;
+  if (s < 0 || s >= SEC_COUNT) return;
+  if (isFill(s)) s = SEC_FILL_A;
   if (!playing) {
-    if (s >= SEC_A && s <= SEC_D)
+    if (isMain(s))
       mainSec = s;
-    else if (s == SEC_INTRO)
-      introArmed = !introArmed;
+    else if (isIntro(s))
+      introArmed = introArmed == s ? -1 : s;
     return;
   }
-  if (s >= SEC_A &&
-      s <= SEC_D) {  // changement de variation : une relance comble la fin de la mesure, puis la variation part au premier temps
-    if (section == SEC_INTRO || !autoFill || s == section) {
+  if (isMain(s)) {  // changement de variation : une relance comble la fin de la mesure, puis la variation part au premier temps
+    if (isIntro(section) || isEnding(section) || !autoFill || s == section) {
       if (s != section)
         pending = s;
       else
         pending = -1;
-      if (section == SEC_INTRO) mainSec = s;
+      if (isIntro(section)) mainSec = s;
       return;
     }
     if (barTick > y->bar - y->beatTicks * 0.75) {
@@ -481,7 +487,7 @@ void Engine::request(int s) {
     return;
   }
   if (s == SEC_FILL_A) {
-    int back = section >= SEC_A && section <= SEC_D ? section : mainSec;
+    int back = isMain(section) ? section : mainSec;
     if (barTick > y->bar - y->beatTicks * 0.5) {
       pending = SEC_FILL_A + (back - SEC_A);
       afterFill = back;
@@ -492,7 +498,7 @@ void Engine::request(int s) {
     return;
   }
   if (s == SEC_BREAK) {
-    afterFill = section >= SEC_A && section <= SEC_D ? section : mainSec;
+    afterFill = isMain(section) ? section : mainSec;
     if (barTick > y->bar - y->beatTicks * 0.5) {
       pending = SEC_BREAK;
       return;
@@ -500,7 +506,7 @@ void Engine::request(int s) {
     setSection(SEC_BREAK, true);
     return;
   }
-  if (s == SEC_ENDING && section == SEC_ENDING) {
+  if (isEnding(s) && isEnding(section)) {
     bpm *= 0.86f;
     return;
   }  // second appui : la fin ralentit
@@ -532,7 +538,7 @@ void Engine::readChart() {
     pending = -1;
     afterFill = -1;
   }
-  if (b.flags & 1 && section >= SEC_A && section <= SEC_D) {
+  if (b.flags & 1 && isMain(section)) {
     afterFill = section;
     setSection(SEC_FILL_A + (section - SEC_A), false);
   }
@@ -555,14 +561,14 @@ void Engine::nextBar() {
   } else if (pending >= 0) {
     int s = pending;
     pending = -1;
-    if (s >= SEC_A && s <= SEC_D) afterFill = -1;
+    if (isMain(s)) afterFill = -1;
     setSection(s, false);
   } else if (bar >= y->bars[section]) {
-    if (section == SEC_ENDING) {
+    if (isEnding(section)) {
       halt();
       return;
     }
-    if (section == SEC_INTRO)
+    if (isIntro(section))
       setSection(mainSec, false);
     else if (section >= SEC_FILL_A) {
       int s = afterFill >= 0 ? afterFill : mainSec;
@@ -572,7 +578,7 @@ void Engine::nextBar() {
       setSection(section, false);
     }
   }
-  if (chartMode && !chartDone && section != SEC_ENDING) readChart();
+  if (chartMode && !chartDone && !isEnding(section)) readChart();
 }
 int Engine::place(int track, int k, bool tonic) const {
   const Style* y = style[cur];
@@ -597,13 +603,56 @@ int Engine::keyOf(int track, const Sounding& s) const {
     return k + place(track, k, true);
   }
   if (s.kind == K_ROOT) {
-    int k = harm.key(tune, s.note) + s.alt;
+    // alt de 20 à 31 : intervalle fixe au-dessus de la fondamentale (3m, 7m…), quel que soit l'accord ; note n'y porte que l'octave
+    int k = s.alt >= 20 ? harm.key(tune, 0) + s.alt - 20 + 12 * divi(s.note, 7) : harm.key(tune, s.note) + s.alt;
     return k + place(track, k, false);
   }
+  int v[8], c = chordKeys(track, v);
+  if (!c) return 48;
   const Style* y = style[cur];
-  int lo = y ? y->tr[track].lo : 48, root = harm.key(tune, 0), n = harm.tones, v[8], c = 0;
+  if (y && y->tr[track].voicing == VOIC_GUITAR) return v[modi(s.note, c)];
+  return v[modi(s.note, c)] + 12 * divi(s.note, c);
+}
+/* Notes de l'accord en cours, du grave à l'aigu, selon la disposition de la piste. */
+int Engine::chordKeys(int track, int* v) const {
+  const Style* y = style[cur];
+  int lo = y ? y->tr[track].lo : 48, mode = y ? int(y->tr[track].voicing) : int(VOIC_CLOSE), root = harm.key(tune, 0), c = 0, base = lo + modi(root - lo, 12);
+  int t3 = harm.third(), t5 = harm.fifth(), t7 = harm.seventh();
+  if (mode == VOIC_GUITAR) {  // fondamentale, quinte, octave (ou septième), tierce, quinte, octave : la forme que la main d'un guitariste déplace sur le manche
+    v[c++] = base;
+    v[c++] = base + t5;
+    v[c++] = base + (t7 >= 0 ? t7 : 12);
+    if (t3 >= 0)
+      v[c++] = base + 12 + t3;
+    else
+      v[c++] = base + 12;
+    v[c++] = base + 12 + t5;
+    v[c++] = base + 24;
+    return c;
+  }
+  if (mode == VOIC_POWER) {
+    v[c++] = base;
+    v[c++] = base + t5;
+    v[c++] = base + 12;
+    return c;
+  }
+  if (mode == VOIC_OPEN) {
+    v[c++] = base;
+    v[c++] = base + t5;
+    v[c++] = base + 12 + (t3 >= 0 ? t3 : 0);
+    if (t7 >= 0) v[c++] = base + 12 + t7;
+    return c;
+  }
+  int pick[6], n = 0;
+  if (mode == VOIC_SHELL && harm.plain && t3 >= 0) {  // sans fondamentale : tierce, sixte ou septième, neuvième
+    pick[n++] = t3;
+    pick[n++] = t5;
+    pick[n++] = t7 >= 0 ? t7 : (t3 == 3 ? 10 : 9);
+    if (t5 == 7) pick[n++] = 14;
+  } else
+    for (int i = harm.tones > 4 ? 1 : 0; i < harm.tones; i++) pick[n++] = harm.tone[i];  // un accord de neuvième laisse la fondamentale à la basse
   for (int i = 0; i < n; i++) {
-    int k = lo + modi(root + harm.tone[i] - lo, 12);
+    int k = lo + modi(root + pick[i] - lo, 12);
     bool dup = false;
     for (int j = 0; j < c; j++) dup |= v[j] == k;
     if (!dup) v[c++] = k;
@@ -614,10 +663,18 @@ int Engine::keyOf(int track, const Sounding& s) const {
       v[j] = v[j - 1];
       v[j - 1] = t;
     }
-  if (!c) return lo;
-  return v[modi(s.note, c)] + 12 * divi(s.note, c);  // accord resserré dans une octave : les voix bougent peu d'un accord à l'autre
+  return c;  // accord resserré dans une octave : les voix bougent peu d'un accord à l'autre
 }
 void Engine::play(int track, const Event& e) {
+  if (e.kind == K_SET) {
+    walk.on = true;
+    walk.up = e.note;
+    walk.type = e.alt;
+    walk.upMinor = e.vel;
+    walk.typeMinor = e.art;
+    harmonize();
+    return;
+  }
   if (!trackOn[track]) return;
   float vel = float(e.vel) / 127.f;
   vel *= 1 + human * 0.12f * rng.b();
@@ -637,10 +694,12 @@ void Engine::play(int track, const Event& e) {
     s.alt = alt;
     s.vel = vel;
     s.end = now + e.dur;
+    s.born = now;
     s.art = e.art;
+    sayRoot(s);
     int k = keyOf(track, s);
     s.key = k;
-    bool scale = !(kind == K_CHORD && harm.plain) && parts[track].v[PT_SCALE] > 0.5f;
+    bool scale = !harm.plain && parts[track].v[PT_SCALE] > 0.5f;
     k += int(parts[track].v[PT_OCTAVE]) * 12;
     float pitch = tune.pitch(k, scale);
     if (e.art & ART_TREMOLO) {
@@ -696,8 +755,13 @@ void Engine::play(int track, const Event& e) {
     stopId(id);
   };
   if (e.kind == K_STAB) {
-    int n = e.note ? e.note : harm.tones + 1;
-    for (int i = 0; i < n; i++) one(K_CHORD, i, 0, e.art & ART_STRUM ? i * int(0.013f * fs / BLK) : 0);
+    int v[8], c = chordKeys(track, v), mode = st()->tr[track].voicing, n = e.note ? e.note : c;
+    if (!e.note && mode == int(VOIC_CLOSE)) n = harm.tones + 1;
+    if (mode == VOIC_GUITAR && n > c) n = c;
+    float gap = float(e.ms ? e.ms : 11) * 0.001f * fs / BLK;
+    bool up = e.art & ART_UP;
+    int from = up && n > 4 ? n - 4 : 0;  // le coup vers le haut ne prend que les cordes aiguës, la plus aiguë d'abord
+    for (int i = from; i < n; i++) one(K_CHORD, i, 0, e.art & ART_STRUM ? int(float(up ? n - 1 - i : i) * gap) : 0);
   } else
     one(e.kind, e.note, e.alt, 0);
 }
@@ -740,24 +804,47 @@ void Engine::endNotes(bool all) {
     }
 }
 void Engine::newChord(int root, int type) {
-  harm.set(tune, root, type, harmMode);
+  baseRoot = root;
+  baseType = type;
+  harmonize();
+}
+/* Accord réel : celui des doigts, déplacé par la suite d'accords de l'intro ou de la fin s'il y en a une. */
+void Engine::harmonize() {
+  int avant = harm.pc;
+  harm.set(tune, baseRoot, baseType, harmMode);
+  if (walk.on && harmMode == HARM_WESTERN) {
+    bool minor = harm.third() == 3;
+    int up = minor ? walk.upMinor : walk.up, type = minor ? walk.typeMinor : walk.type;
+    if (up || type) harm.set(tune, modi(baseRoot + up, 12), type ? type : baseType, harmMode);
+  }
+  if (harm.pc != avant) rootDue = true;
   revoice();
+}
+/* Comme un bassiste : la première note de basse après un changement d'accord énonce la fondamentale, même si la ligne écrite passait par la quinte. */
+void Engine::sayRoot(Sounding& s) {
+  if (!rootDue || s.track != OP_BASS || s.kind != K_ROOT) return;
+  int d = modi(s.note, 7);
+  s.note += (d >= 4 ? 7 : 0) - d;
+  s.alt = 0;
+  rootDue = false;
 }
 /* L'accord change pendant que des notes d'accompagnement sonnent : elles rejoignent la nouvelle harmonie au lieu de se couper. */
 void Engine::revoice() {
   for (auto& q : snd) {
     if (!q.id || q.kind < K_ROOT || q.kind == K_TONIC) continue;
+    bool fresh = now - q.born < 100;  // la note vient de partir sur l'ancien accord : la nouvelle la remplace net
+    if (fresh || q.end - now >= 110) sayRoot(q);
     int k = keyOf(q.track, q);
     if (k == q.key) continue;
-    if (q.end - now < 70) {
+    if (!fresh && q.end - now < 110) {
       stopId(q.id);
       q.id = 0;
       continue;
     }
-    bool scale = !(q.kind == K_CHORD && harm.plain) && parts[q.track].v[PT_SCALE] > 0.5f;
+    bool scale = !harm.plain && parts[q.track].v[PT_SCALE] > 0.5f;
     int kk = k + int(parts[q.track].v[PT_OCTAVE]) * 12;
-    stopId(q.id);
-    q.id = start(q.track, tune.pitch(kk, scale), kk, q.vel * 0.88f, false);
+    stopId(q.id, fresh);
+    q.id = start(q.track, tune.pitch(kk, scale), kk, q.vel * (fresh ? 1.f : 0.8f), false);
     q.key = k;
   }
   for (auto& r : rep)
@@ -953,7 +1040,7 @@ void Engine::exec(const Cmd& c) {
       break;
     case CMD_HARMONY:
       harmMode = i;
-      newChord(harm.pc, harm.type);
+      newChord(baseRoot, baseType);
       break;
     case CMD_CHORD_MODE:
       chordMode = i;
@@ -1047,7 +1134,7 @@ void Engine::exec(const Cmd& c) {
       if (chord.root < 0 || c.c > 0.5f)
         newChord(modi(tune.tonic + tune.deg[0], 12), CH_ROOT);
       else
-        newChord(harm.pc, harm.type);
+        newChord(baseRoot, baseType);
       if (drone) updateDrone();
       break;
     case CMD_DEGREE:
@@ -1268,6 +1355,11 @@ void Engine::midi(const uint8_t* b, int n) {
 void Engine::step(float* outL, float* outR) {
   double sec = double(BLK) / fs, dt = double(bpm) * PPQ / 60.0 * sec;
   clock++;
+  if (chordWait > 0 && --chordWait == 0) {
+    chordFromKeys();
+    if (startWait && sync && !playing) begin();
+    startWait = false;
+  }
   if (counting > 0) {
     double unit = st() ? st()->beatTicks : 480;
     int total = countIn * (st() ? st()->beats : 4), b0 = total - counting;
@@ -1484,7 +1576,8 @@ void Engine::publish() {
   s[ST_PAUSED] = paused;
   s[ST_SECTION] = float(section);
   s[ST_NEXT] = float(pending >= 0 ? pending : afterFill);
-  if (!playing && introArmed) s[ST_NEXT] = SEC_INTRO;
+  if (!playing && introArmed >= 0) s[ST_NEXT] = float(introArmed);
+  s[ST_ARMED] = float(introArmed);
   s[ST_BAR] = float(bar);
   s[ST_BEAT] = y ? float(barTick / y->beatTicks) : 0;
   s[ST_BEATS] = y ? float(y->beats) : 4;

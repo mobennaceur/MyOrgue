@@ -28,8 +28,25 @@ enum {
   OP_SONG = 14,
   OP_PARTS = 30
 };
-/* Sections d'un style. */
-enum { SEC_INTRO, SEC_A, SEC_B, SEC_C, SEC_D, SEC_FILL_A, SEC_FILL_B, SEC_FILL_C, SEC_FILL_D, SEC_BREAK, SEC_ENDING, SEC_COUNT };
+/* Sections d'un style. Les nouvelles sont ajoutées à la fin : les morceaux enregistrés gardent leurs numéros. */
+enum {
+  SEC_INTRO,
+  SEC_A,
+  SEC_B,
+  SEC_C,
+  SEC_D,
+  SEC_FILL_A,
+  SEC_FILL_B,
+  SEC_FILL_C,
+  SEC_FILL_D,
+  SEC_BREAK,
+  SEC_ENDING,
+  SEC_INTRO2,
+  SEC_INTRO3,
+  SEC_ENDING2,
+  SEC_ENDING3,
+  SEC_COUNT
+};
 
 enum OrgueCmd {
   /* transport et style */
@@ -215,6 +232,7 @@ enum OrgueState {
   ST_COUNTING,
   ST_SONG_BPM,
   ST_PAUSED,
+  ST_ARMED /* introduction prête à partir, ou -1 */,
   ST_KEYS = 28 /* 4 mots de 24 bits : touches enfoncées */,
   ST_CH = 34 /* crête des 14 pistes */,
   ST_COUNT = 64

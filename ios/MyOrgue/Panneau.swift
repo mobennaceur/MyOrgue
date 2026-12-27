@@ -86,6 +86,7 @@ final class Panneau: UIViewController, WKScriptMessageHandler, WKNavigationDeleg
       while i + 4 < c.count { orgue_cmd(e, Int32(c[i]), c[i + 1], c[i + 2], c[i + 3], c[i + 4]); i += 5 }
     // Ces chargements sont courts : faits sur place, ils gardent l'ordre avec les commandes qui suivent.
     case "synth": let p = floats(2); if p.count == Int(PG_COUNT.rawValue) { _ = lock.withLock { orgue_make_synth(e, Int32(int(1)), p) } }
+    case "unload": _ = lock.withLock { orgue_unload(e, Int32(int(1))) }
     case "style": let d = data(2); _ = lock.withLock { d.bytes { orgue_load_style(e, Int32(int(1)), $0, Int32(d.count)) } }
     case "setup": let c = floats(2); _ = lock.withLock { orgue_load_setup(e, Int32(int(1)), c, Int32(c.count / 5)) }
     case "chart": let d = data(1); _ = lock.withLock { d.bytes { orgue_load_chart(e, $0, Int32(d.count / 4)) } }
@@ -119,7 +120,7 @@ final class Panneau: UIViewController, WKScriptMessageHandler, WKNavigationDeleg
         let r = d.bytes { orgue_expand_pack($0, Int32(d.count), &out, &n) }
         guard r == 0, let out else { return self.reply(id, 0, error: "banque \(name) illisible (\(r))") }
         let k = lock.withLock { p.count == Int(PG_COUNT.rawValue) ? orgue_adopt_pack(e, prog, out, n, p) : orgue_adopt_pack(e, prog, out, n, nil) }
-        self.reply(id, k, error: k == 0 ? nil : "son \(name) refusé (\(k))")
+        self.reply(id, k == 0 ? Int(n) : Int(k), error: k == 0 ? nil : "son \(name) refusé (\(k))")
       }
     case "song":
       let d = blobs.removeValue(forKey: int(0)) ?? Data()

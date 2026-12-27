@@ -3,18 +3,22 @@ import { signal } from '@preact/signals';
 import { useEffect, useRef } from 'preact/hooks';
 import * as H from '../engine/host.ts';
 import * as O from '../engine/ops.ts';
+import { nomAccord, natureDe } from '../music/accords.ts';
 import type { Style } from '../music/compile.ts';
 import { MAQAMS, maqamById, noteName, SOLFEGE, tonicName, tune } from '../music/maqam.ts';
 import type { Partie } from '../music/repertoire.ts';
 import { deLaMain, GENRES, REGIONS, STYLES } from '../music/styles/index.ts';
 import { voice, VOICES } from '../music/voices.ts';
 import { duration } from '../state/files.ts';
+import { type Rayon } from '../state/panel.ts';
 import { busy, recording, recSeconds, startRec, stopRec } from '../state/record.ts';
 import {
   cents,
   edit,
   findStyle,
+  FINS,
   go,
+  INTROS,
   maqam,
   oneTouch,
   openPiece,
@@ -27,6 +31,7 @@ import {
   playPause,
   prefs,
   quitterMorceau,
+  say,
   setMaqam,
   setPrefs,
   setTonic,
@@ -103,6 +108,14 @@ const dit = (f: string) =>
     .map((c) => ({ D: 'doum', T: 'tak', S: 'claqué', K: 'ka' })[c])
     .filter(Boolean)
     .join(', ');
+/** Accord que suivent la basse, les accords et les phrases. */
+function AccordEnCours() {
+  const p = panel.value;
+  if (!p.acmp) return null;
+  const pc = H.root.value,
+    q = p.scale ? cents.value[pc] : 0;
+  return <em class="accord">Accord {H.chord.value > 1 ? nomAccord(pc, H.chord.value) : noteName(pc, q)}</em>;
+}
 function Affiche() {
   const s = rythmeEnCours(),
     p = piece.value,
@@ -140,7 +153,7 @@ function Affiche() {
             </button>
             <span class="affiche-ligne">
               {s.region === 'perso' ? 'Mon rythme' : `${r?.fr}${s.genre ? ', ' + s.genre.toLowerCase() : ''}`}
-              {e && <em class={e.k}>{e.t}</em>}
+              {e ? <em class={e.k}>{e.t}</em> : <AccordEnCours />}
             </span>
           </>
         )}
@@ -157,9 +170,9 @@ function Affiche() {
     </section>
   );
 }
-function Choix(p: { nom: string; valeur: string; ar?: string; avant: () => void; apres: () => void; ouvrir: () => void; off?: boolean }) {
+function Choix(p: { nom: string; valeur: string; ar?: string; avant: () => void; apres: () => void; ouvrir: () => void; cls?: string }) {
   return (
-    <div class="choix" role="group" aria-label={p.nom}>
+    <div class={cx('choix', p.cls)} role="group" aria-label={p.nom}>
       <Pad cls="choix-f" tap={p.avant} label={p.nom + ' précédent'}>
         <Icon n="prev" />
       </Pad>
@@ -181,6 +194,8 @@ function sonVoisin(d: number) {
     i = L.findIndex((x) => x.id === v.id);
   if (L.length) pickVoice('main', L[(i + d + L.length) % L.length].id);
 }
+/** Nom courant de la gamme quand le rythme s'accompagne en accords. */
+const GAMMES: Record<string, string> = { ajam: 'majeur', nahawand: 'mineur' };
 const maqamVoisin = (d: number) => {
   const i = MAQAMS.findIndex((m) => m.id === panel.peek().maqam);
   setMaqam(MAQAMS[(i + d + MAQAMS.length) % MAQAMS.length].id);
@@ -193,12 +208,15 @@ export function Tempo() {
       <Stepper
         label="Tempo"
         value={String(p.bpm)}
-        short="Tempo, touchez en rythme"
         down={() => tempo(panel.peek().bpm - 1)}
         up={() => tempo(panel.peek().bpm + 1)}
-        tap={tap}
-        tapLabel="Tempo : touchez plusieurs fois en rythme"
       />
+      <Pad cls="tap" tap={tap} label="Tap Tempo : touchez en rythme pour donner le tempo">
+        Tap Tempo
+      </Pad>
+      <Pad cls="encore" tap={() => (sheet.value = 'arrangeur')} label="Autres réglages de l’arrangeur">
+        <Icon n="more" />
+      </Pad>
       <input
         type="range"
         aria-label="Curseur du tempo"
@@ -233,6 +251,10 @@ function Transport() {
   const r = recording.value;
   return (
     <div class="transport" role="group" aria-label="Commandes de lecture">
+      <Pad cls="sync" on={H.sync.value} blink={H.sync.value} off={H.playing.value} tap={syncStart} label="Sync Start : le rythme part avec l’accord ou la première touche">
+        <span>Sync</span>
+        <span>Start</span>
+      </Pad>
       <Lecture />
       <Pad cls="rec-pad" tone="grenat" on={r} tap={() => (r ? void stopRec() : startRec())} label={r ? 'Arrêter l’enregistrement' : 'Enregistrer'}>
         <i class="dot" />
@@ -257,19 +279,103 @@ export function Variations() {
       <Pad on={on && relance(sec)} tap={() => go(O.SEC_FILL_A)} label="Relance" off={!on}>
         Relance
       </Pad>
-      <Pad
-        tone="grenat"
-        on={on && sec === O.SEC_ENDING}
-        blink={on && n === O.SEC_ENDING}
-        tap={() => go(O.SEC_ENDING)}
-        label="Fin du morceau"
-        off={!on}
+      <Pad on={on && sec === O.SEC_BREAK} tap={() => go(O.SEC_BREAK)} label="Break" off={!on}>
+        Break
+      </Pad>
+    </div>
+  );
+}
+/** Trois intros et trois fins, comme sur un arrangeur, et l'accès aux volumes. */
+export function Sections() {
+  const on = H.playing.value,
+    sec = H.section.value,
+    n = H.next.value,
+    groupe = (nom: string, L: number[], fin: boolean) => (
+      <div class="groupe" role="group" aria-label={nom + 's'}>
+        <small>{nom}</small>
+        {L.map((x, i) => (
+          <Pad key={x} tone={fin ? 'grenat' : undefined} on={on && sec === x} blink={n === x && !(on && sec === x)} off={fin && !on} tap={() => go(x)} label={`${nom} ${i + 1}`}>
+            {i + 1}
+          </Pad>
+        ))}
+      </div>
+    );
+  return (
+    <div class="sections">
+      {groupe('Intro', INTROS, false)}
+      {groupe('Fin', FINS, true)}
+      <Pad cls="volumes-ouvre" tap={() => (sheet.value = 'volumes')} label="Volumes de l’orchestre">
+        <Icon n="mixer" />
+      </Pad>
+    </div>
+  );
+}
+const RANGS: [Rayon, string][] = [
+  ['batterie', 'Batterie'],
+  ['percussions', 'Percussions'],
+  ['basse', 'Basse'],
+  ['accords', 'Accords'],
+  ['phrases', 'Phrases'],
+];
+/** Les cinq volumes sur une ligne, quand l'écran a la place de les montrer. */
+function VolumesLigne() {
+  const p = panel.value;
+  return (
+    <div class="volumes-ligne" role="group" aria-label="Volumes de l’orchestre">
+      {RANGS.map(([k, nom]) => (
+        <label key={k}>
+          <span>{nom === 'Percussions' ? 'Percus.' : nom}</span>
+          <input
+            type="range"
+            aria-label={'Volume ' + nom}
+            min={0}
+            max={1.5}
+            step={0.01}
+            value={p.mix[k]}
+            style={{ '--b': (p.mix[k] / 1.5) * 100 + '%' }}
+            onInput={(e) => {
+              const v = +e.currentTarget.value;
+              edit((q) => {
+                q.mix[k] = v;
+              });
+            }}
+          />
+        </label>
+      ))}
+    </div>
+  );
+}
+/** Un volume par section de l'orchestre. Le réglage suit d'un rythme à l'autre. */
+export function Volumes() {
+  const p = panel.value,
+    set = (f: (q: typeof p) => void) => edit(f),
+    change = RANGS.some(([k]) => p.mix[k] !== 1) || p.acc !== 1;
+  return (
+    <div class="volumes">
+      {RANGS.map(([k, nom]) => (
+        <Slider key={k} label={nom} value={p.mix[k]} min={0} max={1.5} set={(v) => set((q) => (q.mix[k] = v))} show={pct} reset={1} />
+      ))}
+      <Slider label="Tout l’accompagnement" value={p.acc} min={0} max={1.4} set={(v) => set((q) => (q.acc = v))} show={pct} reset={1} />
+      <Slider label="Volume général" value={p.master} min={0} max={1.4} set={(v) => set((q) => (q.master = v))} show={pct} reset={1} />
+      <Btn
+        off={!change}
+        onClick={() =>
+          set((q) => {
+            for (const [k] of RANGS) q.mix[k] = 1;
+            q.acc = 1;
+          })
+        }
       >
-        Fin
-      </Pad>
-      <Pad cls="encore" tap={() => (sheet.value = 'arrangeur')} label="Autres commandes de l’arrangeur">
-        <Icon n="more" />
-      </Pad>
+        Équilibre d’origine
+      </Btn>
+      <Btn
+        onClick={() => {
+          sheet.value = '';
+          page.value = 'mixer';
+        }}
+      >
+        Table de mixage
+      </Btn>
     </div>
   );
 }
@@ -300,10 +406,11 @@ export function JouerPage() {
         ) : (
           <Choix nom="Rythme" valeur={s.fr} ar={s.ar} avant={() => voisin(-1)} apres={() => voisin(1)} ouvrir={() => (sheet.value = 'rythme')} />
         )}
-        <Choix nom="Son" valeur={v.fr} ar={v.ar} avant={() => sonVoisin(-1)} apres={() => sonVoisin(1)} ouvrir={() => (sheet.value = 'voice:main')} />
+        <Choix cls="demi" nom="Son" valeur={v.fr} ar={v.ar} avant={() => sonVoisin(-1)} apres={() => sonVoisin(1)} ouvrir={() => (sheet.value = 'voice:main')} />
         <Choix
-          nom="Maqâm"
-          valeur={`${m.fr} sur ${tonicName(m, tonic.value)}`}
+          cls="demi"
+          nom={s.harm === 'tonal' ? 'Gamme' : 'Maqâm'}
+          valeur={s.harm === 'tonal' && GAMMES[m.id] ? `${tonicName(m, tonic.value)} ${GAMMES[m.id]}` : `${m.fr} sur ${tonicName(m, tonic.value)}`}
           ar={m.ar}
           avant={() => maqamVoisin(-1)}
           apres={() => maqamVoisin(1)}
@@ -311,8 +418,10 @@ export function JouerPage() {
         />
       </div>
       <Tempo />
-      <Transport />
+      <Sections />
       <Variations />
+      <Transport />
+      <VolumesLigne />
     </div>
   );
 }
@@ -321,23 +430,33 @@ export function Accords() {
   const p = panel.value,
     m = maqam.value,
     t = tune(m, tonic.value, p.sys),
-    d = H.degree.value;
+    d = H.degree.value,
+    tonal = style.value.harm === 'tonal';
   return (
     <div class="accords" role="group" aria-label="Accords de l’accompagnement">
       {t.deg.slice(0, 7).map((o, i) => {
-        const pc = (tonic.value + o) % 12;
+        const pc = (tonic.value + o) % 12,
+          nom = tonal ? nomAccord(pc, natureDe(t.deg, i)) : noteName(pc, p.scale ? cents.value[pc] : 0);
         return (
-          <Pad
-            key={i}
-            cls={cx(i === 0 && 'base')}
-            on={d === i}
-            tap={() => H.send([O.CMD_ROOT, i])}
-            label={`Accord sur ${noteName(pc, p.scale ? cents.value[pc] : 0)}`}
-          >
-            {noteName(pc, p.scale ? cents.value[pc] : 0)}
+          <Pad key={i} cls={cx(i === 0 && 'base')} on={d === i} tap={() => H.send([O.CMD_ROOT, i])} label={`Accord ${nom}`}>
+            {nom}
           </Pad>
         );
       })}
+      <Pad
+        cls="gauche"
+        on={p.chord === 1}
+        tap={() => {
+          const on = p.chord !== 1;
+          edit((q) => {
+            q.chord = on ? 1 : 0;
+          });
+          say(on ? 'Main gauche : jouez l’accord sur les touches teintées, à gauche du clavier.' : 'Tout le clavier joue la mélodie.');
+        }}
+        label="Accords joués à la main gauche, sur le clavier"
+      >
+        <Icon n="keys" />
+      </Pad>
     </div>
   );
 }
@@ -480,27 +599,12 @@ export function ChoixMaqam() {
 export function Arrangeur() {
   const p = panel.value,
     s = style.value,
-    on = H.playing.value,
-    sec = H.section.value,
     set = (f: (q: typeof p) => void) => edit(f);
   return (
     <>
-      <div class="commandes">
-        <Pad on={on && sec === O.SEC_INTRO} blink={H.next.value === O.SEC_INTRO} tap={() => go(O.SEC_INTRO)}>
-          Intro
-        </Pad>
-        <Pad on={on && sec === O.SEC_BREAK} tap={() => go(O.SEC_BREAK)} off={!on}>
-          Break
-        </Pad>
-        <Pad on={H.sync.value} blink={H.sync.value} tap={syncStart}>
-          Départ à la première touche
-        </Pad>
-      </div>
-      <h3>Équilibre</h3>
-      <div class="grid-ed">
-        <Slider label="Accompagnement" value={p.acc} min={0} max={1.4} set={(v) => set((q) => (q.acc = v))} show={pct} reset={1} />
-        <Slider label="Volume général" value={p.master} min={0} max={1.4} set={(v) => set((q) => (q.master = v))} show={pct} reset={1} />
-      </div>
+      <Btn cls="large" onClick={() => (sheet.value = 'volumes')}>
+        Volumes de l’orchestre
+      </Btn>
       <Seg
         label="Percussions"
         value={p.perc}
@@ -519,6 +623,18 @@ export function Arrangeur() {
           </Btn>
         ))}
       </div>
+      <Switch
+        on={p.assorti}
+        set={(v) =>
+          set((q) => {
+            q.assorti = v;
+            if (v && s.ots[0]) q.parts.main = { ...q.parts.main, v: s.ots[0], on: true };
+          })
+        }
+        hint="Chaque rythme amène son instrument : accordéon, oud, piano, saxophone… Choisir un son à la main l’arrête."
+      >
+        Le son suit le rythme
+      </Switch>
       <h3>Hauteur</h3>
       <div class="deux">
         <Stepper
@@ -549,7 +665,7 @@ export function Arrangeur() {
           [2, 'Tout le clavier'],
         ]}
       />
-      <Switch on={p.acmp} set={(v) => set((q) => (q.acmp = v))} hint="Basse, oud, cordes et nappes avec les percussions.">
+      <Switch on={p.acmp} set={(v) => set((q) => (q.acmp = v))} hint="Basse, accords et phrases avec les percussions.">
         Orchestre
       </Switch>
       <Switch on={p.autofill} set={(v) => set((q) => (q.autofill = v))} hint="Une relance annonce chaque changement de variation.">

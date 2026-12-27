@@ -4,7 +4,7 @@
 import { compile, type Sec, SECTIONS } from './compile.ts';
 import type { PartName, Piece, PlanPart } from './pieces.ts';
 import { maqamById } from './maqam.ts';
-import { phrasesDe } from './styles/fabrique.ts';
+import { phrasesDe } from './styles/orchestre.ts';
 import { styleById } from './styles/index.ts';
 export type Surete = 'doc' | 'propose';
 export type Genre = 'tarab' | 'romance' | 'populaire' | 'rai' | 'khaliji' | 'egyptien';

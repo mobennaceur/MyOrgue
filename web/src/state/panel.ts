@@ -3,7 +3,7 @@
 import * as O from '../engine/ops.ts';
 import { TRACKS, type Style, type Track, toQuarter } from '../music/compile.ts';
 import { maqamById, type System, tune } from '../music/maqam.ts';
-import { LEVEL, PART, styleVoices, trackLevel } from '../music/panel.ts';
+import { LEVEL, PAN, PART, pistesDe, styleVoices, trackLevel } from '../music/panel.ts';
 import { voice } from '../music/voices.ts';
 export type PartId = 'main' | 'dual' | 'layer' | 'left';
 export const PARTS: PartId[] = ['main', 'dual', 'layer', 'left'];
@@ -35,7 +35,20 @@ export interface TrackState extends Sound {
   mute: boolean;
   solo: boolean;
 }
+/** Les cinq volumes de l'accompagnement, tels qu'on les règle en jouant. */
+export type Rayon = 'batterie' | 'percussions' | 'basse' | 'accords' | 'phrases';
+export const RAYONS: Record<Rayon, Track[]> = {
+  batterie: ['drums'],
+  percussions: ['perc'],
+  basse: ['bass'],
+  accords: ['chords', 'piano', 'pads'],
+  phrases: ['oud', 'strings', 'lead'],
+};
+const rayonDe = (t: Track): Rayon | undefined => (Object.keys(RAYONS) as Rayon[]).find((r) => RAYONS[r].includes(t));
+/** Génération des réglages : change quand les sons ou l'équilibre d'origine changent. */
+export const GEN = 3;
 export interface Panel {
+  gen: number;
   style: string;
   bpm: number;
   lock: boolean;
@@ -51,6 +64,8 @@ export interface Panel {
   drone: boolean;
   droneVol: number;
   parts: Record<PartId, PartState>;
+  /** Le son de la main droite suit le rythme, comme les réglages à une touche d'un arrangeur. S'arrête dès qu'un son est choisi à la main. */
+  assorti: boolean;
   tracks: Record<Track, TrackState>;
   split: number;
   splitOn: boolean;
@@ -82,6 +97,8 @@ export interface Panel {
   };
   master: number;
   acc: number;
+  /** Volume de chaque section de l'orchestre ; 1 = équilibre d'origine. Garde sa valeur d'un rythme à l'autre. */
+  mix: Record<Rayon, number>;
   metro: boolean;
   metroVol: number;
   count: number;
@@ -103,6 +120,7 @@ export const partState = (v: string, on: boolean, x: Partial<PartState> = {}): P
 });
 export const trackState = (): TrackState => ({ ...S, v: null, mute: false, solo: false });
 export const defaults = (): Panel => ({
+  gen: GEN,
   style: 'maqsum',
   bpm: 96,
   lock: false,
@@ -118,11 +136,12 @@ export const defaults = (): Panel => ({
   drone: false,
   droneVol: 0.5,
   parts: {
-    main: partState('org_cairo', true),
+    main: partState('accordeon', true),
     dual: partState('violon', false),
     layer: partState('cordes', false),
-    left: partState('pad_chaud', true),
+    left: partState('cordes', false),
   },
+  assorti: true,
   tracks: Object.fromEntries(TRACKS.map((t) => [t, trackState()])) as Record<Track, TrackState>,
   split: 54,
   splitOn: false,
@@ -139,10 +158,10 @@ export const defaults = (): Panel => ({
   scale: true,
   a4: 440,
   fx: {
-    rev: 2,
-    revT: 2.2,
-    revTone: 0.45,
-    revL: 1,
+    rev: 1,
+    revT: 1.1,
+    revTone: 0.5,
+    revL: 0.8,
     choR: 0.6,
     choD: 0.5,
     choL: 1,
@@ -154,18 +173,31 @@ export const defaults = (): Panel => ({
   },
   master: 1,
   acc: 1,
+  mix: { batterie: 1, percussions: 1, basse: 1, accords: 1, phrases: 1 },
   metro: false,
   metroVol: 0.6,
   count: 0,
 });
-/** Complète un panneau enregistré par une version antérieure. */
+/** Complète un panneau enregistré par une version antérieure. Avant la version 3, une nappe tenait sous la main gauche et une longue réverbération couvrait tout : ces réglages repartent de zéro. */
 export function restore(raw: unknown): Panel {
   const d = defaults(),
-    r = (raw ?? {}) as Partial<Panel>,
-    out = { ...d, ...r } as Panel;
+    r = { ...((raw ?? {}) as Partial<Panel>) };
+  if (raw && r.gen !== GEN) {
+    delete r.fx;
+    delete r.tracks;
+    r.parts = Object.fromEntries(PARTS.map((k) => [k, { ...d.parts[k], ...(k === 'left' ? {} : { v: r.parts?.[k]?.v ?? d.parts[k].v, on: r.parts?.[k]?.on ?? d.parts[k].on, oct: r.parts?.[k]?.oct ?? 0 }) }])) as Panel['parts'];
+    // l'orgue de synthèse était le son de départ : il laisse la place à l'instrument du rythme, un son choisi à la main reste
+    r.assorti = r.parts.main.v === 'org_cairo';
+    if (r.assorti) r.parts.main.v = d.parts.main.v;
+    r.keepMix = false;
+    r.drone = false;
+    r.gen = GEN;
+  }
+  const out = { ...d, ...r } as Panel;
   out.parts = Object.fromEntries(PARTS.map((k) => [k, { ...d.parts[k], ...(r.parts?.[k] ?? {}) }])) as Panel['parts'];
   out.tracks = Object.fromEntries(TRACKS.map((k) => [k, { ...d.tracks[k], ...(r.tracks?.[k] ?? {}) }])) as Panel['tracks'];
   out.fx = { ...d.fx, ...(r.fx ?? {}) };
+  out.mix = { ...d.mix, ...(r.mix ?? {}) };
   if (!Array.isArray(out.fx.eq) || out.fx.eq.length !== 5) out.fx.eq = d.fx.eq;
   for (const k of PARTS) out.parts[k].v = voice(out.parts[k].v).id;
   out.maqam = maqamById(out.maqam).id;
@@ -173,7 +205,6 @@ export function restore(raw: unknown): Panel {
 }
 export type Cmd = [op: number, a: number, b: number, c: number, d: number];
 export const centsTable = (p: Panel): number[] => tune(maqamById(p.maqam), p.tonic, p.sys).table.map((c, i) => p.custom[i] ?? c);
-export const PAN: Partial<Record<Track, number>> = { oud: -0.22, strings: 0.2, chords: 0.28, piano: -0.3, lead: 0.12 };
 export const trackVoice = (p: Panel, s: Style, t: Track): string => p.tracks[t].v ?? styleVoices(s)[t];
 export const volOf = (p: Panel, s: Style, k: Track | PartId): number =>
   k in p.parts ? (p.parts[k as PartId].vol ?? LEVEL[k]) : (p.tracks[k as Track].vol ?? trackLevel(s, k as Track));
@@ -192,7 +223,6 @@ export function commands(p: Panel, s: Style): Map<string, Cmd> {
   put('tonic', O.CMD_TONIC, p.tonic, M.ghammaz - 1, 1);
   put('scale', O.CMD_SCALE_ON, +p.scale);
   put('a4', O.CMD_A4, p.a4);
-  put('harm', O.CMD_HARMONY, p.harm);
   put('split', O.CMD_SPLIT, p.split, +p.splitOn);
   put('chord', O.CMD_CHORD_MODE, p.acmp ? p.chord : 0, +p.hold);
   put('acmp', O.CMD_ACMP, +p.acmp);
@@ -236,11 +266,13 @@ export function commands(p: Panel, s: Style): Map<string, Cmd> {
     pp('sca', O.PT_SCALE, +q.scale);
     put(pre + 'on', O.CMD_PART_ON, n, +q.on);
   }
+  // réglage 0 : chaque rythme choisit son harmonie, tonale en Occident, tirée du maqâm ailleurs
+  put('tr:harm', O.CMD_HARMONY, p.harm === 0 && s.harm === 'tonal' ? 2 : p.harm);
   for (const k of TRACKS) {
     const q = p.tracks[k],
       n = PART[k],
       pre = 'tr:' + k + ':';
-    channel(pre, n, trackVoice(p, s, k), q, Math.min(1, volOf(p, s, k) * p.acc), panOf(p, k));
+    channel(pre, n, trackVoice(p, s, k), q, Math.min(1.3, volOf(p, s, k) * p.acc * (p.mix[rayonDe(k)!] ?? 1)), panOf(p, k));
     const drum = k === 'drums' || k === 'perc';
     put(pre + 'on', O.CMD_TRACK, n, drum && (p.perc === 0 || (p.perc === 1 && k === 'drums')) ? 0 : 1);
     put(pre + 'mu', O.CMD_CH_PARAM, n, O.CH_MUTE, +q.mute);
@@ -260,9 +292,5 @@ export function commands(p: Panel, s: Style): Map<string, Cmd> {
 }
 /** Voix nécessaires au panneau. */
 export const voicesOf = (p: Panel, s: Style): string[] => [
-  ...new Set([
-    ...PARTS.filter((k) => p.parts[k].on).map((k) => p.parts[k].v),
-    ...TRACKS.map((t) => trackVoice(p, s, t)),
-    ...PARTS.map((k) => p.parts[k].v),
-  ]),
+  ...new Set([...PARTS.filter((k) => p.parts[k].on).map((k) => p.parts[k].v), ...pistesDe(s).map((t) => trackVoice(p, s, t)), ...(p.drone ? [trackVoice(p, s, 'back')] : [])]),
 ];

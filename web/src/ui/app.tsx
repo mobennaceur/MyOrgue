@@ -108,7 +108,7 @@ function Dock() {
   const pr = prefs.value;
   return (
     <div class="dock">
-      {pr.accords && panel.value.chord === 0 && panel.value.acmp && <Accords />}
+      {pr.accords && panel.value.chord !== 2 && panel.value.acmp && <Accords />}
       {pr.outils && <Quarters />}
       <div class="dock-tete">
         <MiniMap />

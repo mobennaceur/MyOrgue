@@ -118,7 +118,7 @@ export const PIECES: Piece[] = [
       Refrain 0 C* 33116611
       Interlude 0 D 6631
       Refrain 0 D* 33116611
-      Final 0 E 1`),
+      Final 0 E 11`),
   },
   {
     id: 'fleuve_minuit',
@@ -216,7 +216,7 @@ export const PIECES: Piece[] = [
       Transition 0 K 1
       Refrain 1 C 1111444477771111
       Refrain 1 D* 1111444477771111
-      Final 1 E 1111`),
+      Final 1 E 11`),
   },
   {
     id: 'printemps_revenu',
@@ -411,7 +411,7 @@ export const PIECES: Piece[] = [
       Transition 0 F 1
       Refrain 1 C 1111444477771111
       Refrain 1 D* 1111444477771111
-      Final 1 E 1111`),
+      Final 1 E 11`),
   },
   {
     id: 'muwashshah_soir',
@@ -433,7 +433,7 @@ export const PIECES: Piece[] = [
       Refrain 0 C* 55441111
       Interlude 0 D 1155
       Refrain 0 D* 11445511
-      Final 0 E 1`),
+      Final 0 E 11`),
   },
   {
     id: 'pluie_bagdad',
@@ -669,7 +669,7 @@ export const PIECES: Piece[] = [
       Refrain 1 C* 1111444455551111
       Couplet 2 B 11115511
       Refrain 2 D* 11445511
-      Final 2 E 1111`),
+      Final 2 E 11`),
   },
   {
     id: 'mariage_medina',
@@ -692,7 +692,7 @@ export const PIECES: Piece[] = [
       Interlude 0 D 11111111
       Couplet 0 B* 11447711
       Refrain 0 D* 11441111
-      Final 0 E 1111`),
+      Final 0 E 11`),
   },
   {
     id: 'port_tripoli',

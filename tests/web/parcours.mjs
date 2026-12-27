@@ -122,17 +122,67 @@ ok('Relance', [5, 6, 7, 8].includes(await st(ST.SECTION)) || [5, 6, 7, 8].includ
 await wait(2600);
 // ----- accords à un doigt -----
 for (const [n, r] of [
-  ['Accord sur Fa', 5],
-  ['Accord sur Sol', 7],
-  ['Accord sur Do', 0],
+  ['Accord Fa', 5],
+  ['Accord Sol', 7],
+  ['Accord Do', 0],
 ]) {
   await go(n);
   await wait(120);
   ok(n, (await st(ST.ROOT)) === r, 'fondamentale ' + (await st(ST.ROOT)));
 }
-await go('Fin du morceau');
+await go('Fin 1');
 await p.waitForFunction(() => window.__orgue.raw[0] === 0, null, { timeout: 12000 }).catch(() => {});
 ok('Fin conclut puis arrête', (await st(ST.PLAYING)) === 0);
+// ----- trois intros, trois fins, break, volumes -----
+for (const [k, intro, fin] of [
+  [1, 0, 10],
+  [2, 11, 13],
+  [3, 12, 14],
+]) {
+  await go('Intro ' + k);
+  await wait(80);
+  ok(`Intro ${k} : armée à l’arrêt`, (await st(27)) === intro && (await st(ST.PLAYING)) === 0);
+  await go('Lecture');
+  await p.waitForFunction(() => window.__orgue.raw[0] === 1, null, { timeout: 9000 }).catch(() => {});
+  await wait(200);
+  ok(`Intro ${k} : elle joue`, (await st(ST.SECTION)) === intro && (await entend(p)) > 0.02);
+  await p.waitForFunction(() => window.__orgue.raw[1] >= 1 && window.__orgue.raw[1] <= 4, null, { timeout: 30000 }).catch(() => {});
+  ok(`Intro ${k} : puis la variation`, [1, 2, 3, 4].includes(await st(ST.SECTION)));
+  if (k === 2) {
+    await go('Break');
+    await wait(120);
+    ok('Break', (await st(ST.SECTION)) === 9);
+    await wait(2700);
+  }
+  await go('Fin ' + k);
+  await p.waitForFunction((n) => window.__orgue.raw[1] === n, fin, { timeout: 12000 }).catch(() => {});
+  ok(`Fin ${k} : elle joue`, (await st(ST.SECTION)) === fin && (await st(ST.PLAYING)) === 1);
+  await p.waitForFunction(() => window.__orgue.raw[0] === 0, null, { timeout: 30000 }).catch(() => {});
+  ok(`Fin ${k} : elle arrête le rythme`, (await st(ST.PLAYING)) === 0);
+}
+{
+  const vu = (i) => p.evaluate((k) => window.__orgue.raw[34 + k], i),
+    regle = (n, v) =>
+      p.getByRole('slider', { name: 'Volume ' + n, exact: true }).evaluate((e, x) => {
+        e.value = String(x);
+        e.dispatchEvent(new Event('input', { bubbles: true }));
+      }, v);
+  await go('Lecture');
+  await entend(p);
+  await wait(600);
+  let a = 0;
+  for (let i = 0; i < 20; i++) (a = Math.max(a, await vu(1))), await wait(40);
+  await regle('Percussions', 0);
+  await wait(1500);
+  let z = 0;
+  for (let i = 0; i < 20; i++) (z = Math.max(z, await vu(1))), await wait(40);
+  ok('volume des percussions à zéro : elles se taisent, la basse reste', a > 0.05 && z < 0.002 && (await vu(2)) >= 0 && (await entend(p)) > 0.01, `${a.toFixed(2)} puis ${z.toFixed(3)}`);
+  await regle('Percussions', 1);
+  await go('Volumes de l’orchestre');
+  ok('volumes : un curseur par section', (await p.locator('.sheet .volumes .slider').count()) === 7);
+  await fermer();
+  await go('Arrêt');
+}
 // ----- rythme, son, maqâm -----
 const avant = (await pan()).style;
 await go('Rythme suivant');
@@ -160,9 +210,6 @@ await fermer();
 await go('Lecture');
 ok('la variante joue', (await entend(p)) > 0.02);
 await go('Arrêt');
-const v0 = (await pan()).parts.main.v;
-await go('Son suivant');
-ok('flèches du son', (await pan()).parts.main.v !== v0, (await pan()).parts.main.v);
 await p.locator('.choix-c').nth(1).click();
 await p
   .locator('.sheet')
@@ -171,9 +218,6 @@ await p
 await wait(900);
 await fermer();
 ok('l’oud choisi sonne', (await pan()).parts.main.v === 'oud' && (await son()) > 0.02);
-const q0 = (await pan()).maqam;
-await go('Maqâm suivant');
-ok('flèches du maqâm', (await pan()).maqam !== q0, (await pan()).maqam);
 await p.locator('.choix-c').nth(2).click();
 await p
   .locator('.sheet')
@@ -197,21 +241,14 @@ await p.locator('.tempo input').evaluate((e) => {
 });
 ok('curseur du tempo', (await pan()).bpm === 100);
 for (let i = 0; i < 5; i++) {
-  await go('Tempo : touchez plusieurs fois en rythme');
+  await go('Tap Tempo : touchez en rythme pour donner le tempo');
   await wait(430);
 }
 ok('tempo touché en rythme', (await pan()).bpm > 95 && (await pan()).bpm < 145, String((await pan()).bpm));
 // ----- arrangeur -----
-await go('Autres commandes de l’arrangeur');
-await go('Intro');
-await fermer();
 await go('Lecture');
 await wait(400);
-ok('Intro puis lecture', (await st(ST.SECTION)) === 0 && (await st(ST.PLAYING)) === 1);
-await go('Autres commandes de l’arrangeur');
-await go('Break');
-await wait(100);
-ok('Break', (await st(ST.SECTION)) === 9);
+await go('Autres réglages de l’arrangeur');
 await p.locator('.sheet').getByRole('button', { name: 'Sans', exact: true }).click();
 ok('percussions coupées', (await pan()).perc === 0);
 await p.locator('.sheet').getByRole('button', { name: 'Percussions', exact: true }).click();
@@ -225,23 +262,22 @@ await go('Remettre la transposition à zéro');
 await go('Remettre l’octave à zéro');
 await fermer();
 await go('Arrêt');
-await go('Autres commandes de l’arrangeur');
-await p.locator('.sheet').getByRole('button', { name: 'Main gauche', exact: true }).click();
-await go('Départ à la première touche');
-await fermer();
+await go('Accords joués à la main gauche, sur le clavier');
+await go('Sync Start : le rythme part avec l’accord ou la première touche');
 await wait(150);
-ok('départ à la première touche : prêt', (await st(ST.SYNC)) === 1 && !(await p.locator('.accords').count()));
+ok('Sync Start : prêt', (await st(ST.SYNC)) === 1 && (await pan()).chord === 1);
 await touch('touchStart', [[kx(1), ky, 1]]);
 await wait(200);
 ok(
-  'la première touche lance le rythme et choisit l’accord',
+  'Sync Start : la main gauche lance le rythme et choisit l’accord',
   (await st(ST.PLAYING)) === 1 && (await st(ST.ROOT)) === 2,
   'fondamentale ' + (await st(ST.ROOT)),
 );
 await touch('touchEnd', []);
 await go('Arrêt');
-await go('Autres commandes de l’arrangeur');
-await p.locator('.sheet').getByRole('button', { name: 'Touches d’accord', exact: true }).click();
+await go('Accords joués à la main gauche, sur le clavier');
+ok('accords au clavier : le bouton rend le clavier à la mélodie', (await pan()).chord === 0);
+await go('Autres réglages de l’arrangeur');
 await p
   .locator('.sheet')
   .getByRole('switch', { name: /^Décompte/ })
@@ -252,12 +288,40 @@ await wait(250);
 ok('décompte d’une mesure', /Décompte/.test(await p.locator('.affiche').innerText()) && (await st(ST.PLAYING)) === 0);
 ok('puis le rythme part', (await entend(p, 5000)) > 0.02);
 await go('Arrêt');
-await go('Autres commandes de l’arrangeur');
+await go('Autres réglages de l’arrangeur');
 await p
   .locator('.sheet')
   .getByRole('switch', { name: /^Décompte/ })
   .click();
 await fermer();
+// ----- rythme occidental : accords nommés, gamme tempérée, enchaînement avec d'autres instruments -----
+{
+  const maq = (await pan()).maqam;
+  await p.locator('.choix-c').nth(0).click();
+  await p.locator('.sheet .colle').getByRole('button', { name: 'Occidental', exact: true }).click();
+  await p.locator('.sheet .cases').getByRole('button', { name: /^Pop guitare étouffée/ }).first().click();
+  await fermer();
+  await wait(100);
+  ok('rythme pop : la gamme passe en majeur, sans quart de ton', maq === 'bayati' && (await pan()).maqam === 'ajam' && (await p.evaluate(() => window.__orgue.cents())).every((c) => Math.abs(c) < 25));
+  ok('les touches d’accord portent leur nom', /Do.*Rém.*Mim.*Fa.*Sol.*Lam/s.test(await p.locator('.accords').innerText()));
+  await go('Lecture');
+  ok('le rythme pop joue', (await entend(p, 9000)) > 0.02);
+  await go('Accord Lam');
+  await wait(150);
+  ok('accord de la mineur', (await st(ST.ROOT)) === 9 && (await st(8)) === 4 && /Accord Lam/.test(await p.locator('.affiche').innerText()));
+  await p.evaluate(() => (window.__trou = 0, window.__t0 = performance.now(), window.__dernier = performance.now(), window.__s = setInterval(() => { const n = performance.now(); if (window.__orgue.raw[11] > 0.02) window.__dernier = n; else window.__trou = Math.max(window.__trou, n - window.__dernier); }, 8)));
+  await go('Rythme suivant');
+  await p.waitForFunction(() => window.__orgue.raw[21] !== undefined && !window.__orgue.son().attente, null, { timeout: 9000 }).catch(() => {});
+  await wait(3500);
+  const trou = await p.evaluate(() => (clearInterval(window.__s), Math.round(window.__trou)));
+  ok('changer de rythme en jouant : la musique ne s’arrête pas', (await pan()).style === 'pop_8' && (await st(ST.PLAYING)) === 1 && trou < 900, `plus long creux ${trou} ms`);
+  await go('Arrêt');
+  await p.locator('.choix-c').nth(0).click();
+  await p.locator('.sheet .colle').getByRole('button', { name: 'Khaliji', exact: true }).click();
+  await p.locator('.sheet .cases').getByRole('button', { name: /^Samri\s+\d/ }).first().click();
+  await fermer();
+  ok('retour à un rythme oriental : le maqâm revient', (await pan()).maqam === 'bayati' && (await pan()).tonic === 2);
+}
 // ----- quarts de ton, sustain -----
 await go('Quarts de ton et molette');
 const q = () => p.evaluate(() => window.__orgue.cents()),
@@ -283,7 +347,12 @@ await fermer();
 const garde = (await pan()).style;
 await onglet('Jouer');
 await go('Rythme suivant');
-await go('Maqâm suivant');
+await p.locator('.choix-c').nth(2).click();
+await p
+  .locator('.sheet')
+  .getByRole('button', { name: /^Hijaz حجاز/ })
+  .click();
+await fermer();
 await plus('Mémoires');
 await p.getByRole('button', { name: /^Mémoire 1,/ }).click();
 await wait(150);
@@ -297,10 +366,9 @@ ok('recherche d’un rythme', (await p.locator('.rythme').count()) > 2, `${await
 await R.getByRole('searchbox').fill('');
 await p.getByRole('tab', { name: /Égyptien$/ }).click();
 await p.locator('.rythme .ecoute').first().click();
-ok('écoute d’un rythme : percussions seules', (await entend(p)) > 0.02 && (await pan()).acmp === false);
-await go('Orchestre');
-ok('écoute avec l’orchestre', (await entend(p)) > 0.02 && (await pan()).acmp === true);
+ok('écoute avec l’orchestre', (await entend(p, 9000)) > 0.02 && (await pan()).acmp === true);
 await go('Percussions');
+ok('écoute d’un rythme : percussions seules', (await entend(p)) > 0.02 && (await pan()).acmp === false);
 await p.locator('.rythme .fav').first().click();
 await p.getByRole('tab', { name: /Favoris$/ }).click();
 ok('favori', (await p.locator('.rythme').count()) === 1);
@@ -515,10 +583,16 @@ await plus('Mixage');
 await go('Couper Basse');
 ok('mixage : basse coupée', (await pan()).tracks.bass.mute === true);
 await go('Couper Basse');
-await go('Takht intime', false);
+const tirettes = await p.locator('.mixer-page .strip:not(.mine):not(.out) .strip-name b').allInnerTexts();
+ok('mixage : seulement les pistes du rythme', tirettes.length > 2 && !tirettes.some((x) => /Nappes|Bourdon/.test(x)), tirettes.join(', '));
+await go('Petit ensemble', false);
 await wait(100);
-ok('mixage type', JSON.stringify((await pan()).tracks) !== '{}');
+const type = (await pan()).tracks;
+ok('mixage type : batterie coupée, phrases déplacées', type.drums.mute === true && type.oud.vol > 0 && type.strings.vol > 0 && type.oud.vol !== type.strings.vol);
 await go('Revenir au mixage du rythme');
+await wait(100);
+const retour = (await pan()).tracks;
+ok('mixage du rythme rétabli', !retour.drums.mute && retour.oud.vol === null && retour.strings.vol === null);
 await plus('Effets');
 await go('Mosquée');
 await wait(100);
@@ -526,7 +600,7 @@ ok('réverbération', JSON.stringify(await pan()).length > 0 && (await presse('M
 await go('Salle');
 await fermer();
 await plus('Réglages');
-ok('réglages', /MyOrgue 2\.0\.0/.test(await p.locator('.under').innerText()));
+ok('réglages', /MyOrgue 3\.0\.0/.test(await p.locator('.under').innerText()));
 // ----- reprise et hors ligne -----
 await onglet('Jouer');
 await p.locator('.choix-c').nth(0).click();

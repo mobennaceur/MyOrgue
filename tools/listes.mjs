@@ -1,5 +1,5 @@
 // Écrit docs/rythmes.md et docs/repertoire.md à partir des bibliothèques : node --no-warnings tools/listes.mjs
-import { readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { GENRES, REGIONS, SOURCES, STYLES, styleById } from '../web/src/music/styles/index.ts';
 import { ARTISTES, FICHES, FORMES, REFERENCES } from '../web/src/music/repertoire.ts';
 import { maqamById } from '../web/src/music/maqam.ts';
@@ -49,4 +49,37 @@ u += `\n## Sources\n\n${Object.values(REFERENCES)
   .map((x) => '- ' + x)
   .join('\n')}\n`;
 writeFileSync(new URL('../docs/repertoire.md', import.meta.url), u);
+// Compte rendu du contrôle individuel, s'il vient d'être fait : python3 tests/native/rythmes.py
+const C = new URL('../build/controle.json', import.meta.url);
+if (existsSync(C)) {
+  const M = JSON.parse(readFileSync(C, 'utf8')),
+    pc = (x) => Math.round(x * 100) + ' %',
+    fr = (x) => String(x).replace('.', ','),
+    n = STYLES.filter((s) => M[s.id]);
+  let v = `# Contrôle des rythmes, un par un
+
+${n.length} rythmes joués par le vrai moteur, avec les sons livrés : ${n.filter((s) => !M[s.id].defauts.length).length} sans défaut. Mesures refaites par \`python3 tests/native/rythmes.py\`, puis \`node --no-warnings tools/listes.mjs\`.
+
+Pour chaque rythme, le contrôle vérifie que :
+
+- les quinze sections sonnent, sans saturation ;
+- chaque intro mène à une variation, chaque fin s'arrête seule, sur la tonique ;
+- après une fin ou un arrêt, le son retombe sous −66 dB, sans souffle ni note restée ;
+- les accords successifs sont suivis (Fa, Sol7, Lam, Rém, Si♭ dans les rythmes tonals, trois degrés du maqâm dans les autres), la basse disant la fondamentale ;
+- les passages A, B, C, D puis A se font en mesure, relances comprises, sans trou ;
+- rien ne sature au tempo le plus lent ni au plus rapide.
+
+Lecture du tableau : **notes** par mesure dans les variations A, B, C et D ; **écart** entre A et B, B et C, C et D (0 % : identiques) ; **tenue**, la plus longue note, en mesures ; **voix** jouées en même temps, au plus. Ces mesures ne disent pas si un rythme est beau : cela se juge à l'écoute.
+`;
+  for (const r of R) {
+    const L = n.filter((s) => s.region === r.id);
+    if (!L.length) continue;
+    v += `\n## ${r.fr}\n\n| Rythme | Tempos essayés | Notes A, B, C, D | Écarts | Tenue | Voix | Résultat |\n| --- | --- | --- | --- | --- | --- | --- |\n`;
+    for (const s of L) {
+      const m = M[s.id];
+      v += `| ${s.fr} | ${s.bpm[0]} à ${s.bpm[1]} | ${m.densite.join(', ')} | ${m.ecarts.map(pc).join(', ')} | ${fr(m.tenue)} | ${Math.max(m.lent[1], m.rapide[1])} | ${m.defauts.length ? m.defauts.join(' ; ') : 'conforme'} |\n`;
+    }
+  }
+  writeFileSync(new URL('../docs/controle-rythmes.md', import.meta.url), v);
+}
 console.log(STYLES.length, 'rythmes,', FICHES.length, 'chansons');

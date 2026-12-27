@@ -19,16 +19,30 @@ enum Chord {
   CH_HDIM,
   CH_AUG,
   CH_NEUTRAL,
+  CH_DIM7,
+  CH_7SUS4,
+  CH_9,
+  CH_M9,
+  CH_MAJ9,
+  CH_ADD9,
+  CH_MADD9,
+  CH_MMAJ7,
+  CH_7AUG,
+  CH_7B9,
   CH_N
 };
 struct ChordShape {
   uint8_t type;
   uint16_t mask;
-  uint8_t tones[4];
+  uint8_t tones[5];
   uint8_t n;
 };
 static const ChordShape SHAPES[] = {
     // du plus précis au plus simple
+    {CH_9, 0b010010010101, {0, 4, 7, 10, 14}, 5},    {CH_9, 0b010000010101, {0, 4, 7, 10, 14}, 5},  {CH_M9, 0b010010001101, {0, 3, 7, 10, 14}, 5},
+    {CH_M9, 0b010000001101, {0, 3, 7, 10, 14}, 5},   {CH_MAJ9, 0b100010010101, {0, 4, 7, 11, 14}, 5}, {CH_7B9, 0b010010010011, {0, 4, 7, 10, 13}, 5},
+    {CH_ADD9, 0b000010010101, {0, 4, 7, 14}, 4},     {CH_MADD9, 0b000010001101, {0, 3, 7, 14}, 4},    {CH_DIM7, 0b001001001001, {0, 3, 6, 9}, 4},
+    {CH_7SUS4, 0b010010100001, {0, 5, 7, 10}, 4},    {CH_MMAJ7, 0b100010001001, {0, 3, 7, 11}, 4},    {CH_7AUG, 0b010100010001, {0, 4, 8, 10}, 4},
     {CH_MAJ7, 0b100010010001, {0, 4, 7, 11}, 4}, {CH_7, 0b010010010001, {0, 4, 7, 10}, 4},   {CH_M7, 0b010010001001, {0, 3, 7, 10}, 4},
     {CH_HDIM, 0b010001001001, {0, 3, 6, 10}, 4}, {CH_6, 0b001010010001, {0, 4, 7, 9}, 4},    {CH_M6, 0b001010001001, {0, 3, 7, 9}, 4},
     {CH_MAJ, 0b000010010001, {0, 4, 7, 0}, 3},   {CH_MIN, 0b000010001001, {0, 3, 7, 0}, 3},  {CH_DIM, 0b000001001001, {0, 3, 6, 0}, 3},
@@ -98,9 +112,28 @@ struct Tuning {
 /* Harmonie en cours : une fondamentale, soit degré du maqâm (R de 0 à 6), soit note étrangère au mode (R = -1). */
 struct Harmony {
   int R = 0, pc = 0, type = CH_ROOT, alt[7] = {0, 2, 4, 5, 7, 9, 11};
-  int tone[4] = {0, 7, 12, 0};
+  int tone[5] = {0, 7, 12, 0, 0};
   int tones = 2;
-  bool plain = false;  // plain : accords tempérés, sans quart de ton
+  bool plain = false;  // plain : accords et basses tempérés, sans quart de ton
+  /* Gamme d'une ligne écrite en degrés sur un accord tonal : la tierce, la quinte et la septième sont celles de l'accord joué. */
+  static const int* scaleOf(int chord) {
+    static const int MAJ[7] = {0, 2, 4, 5, 7, 9, 11}, DOM[7] = {0, 2, 4, 5, 7, 9, 10}, MIN[7] = {0, 2, 3, 5, 7, 8, 10}, MI6[7] = {0, 2, 3, 5, 7, 9, 10},
+                     MMA[7] = {0, 2, 3, 5, 7, 9, 11}, DIM[7] = {0, 2, 3, 5, 6, 8, 9}, HDI[7] = {0, 2, 3, 5, 6, 8, 10}, AUG[7] = {0, 2, 4, 5, 8, 9, 10},
+                     SU4[7] = {0, 2, 5, 5, 7, 9, 10}, SU2[7] = {0, 2, 2, 5, 7, 9, 10}, B9[7] = {0, 1, 4, 5, 7, 8, 10};
+    switch (chord) {
+      case CH_7: case CH_9: return DOM;
+      case CH_MIN: case CH_M7: case CH_M9: case CH_MADD9: return MIN;
+      case CH_M6: return MI6;
+      case CH_MMAJ7: return MMA;
+      case CH_DIM: case CH_DIM7: return DIM;
+      case CH_HDIM: return HDI;
+      case CH_AUG: case CH_7AUG: return AUG;
+      case CH_SUS4: case CH_7SUS4: return SU4;
+      case CH_SUS2: return SU2;
+      case CH_7B9: return B9;
+      default: return MAJ;
+    }
+  }
   void set(const Tuning& t, int rootPc, int chord, int mode) {
     pc = rootPc;
     type = chord;
@@ -114,25 +147,39 @@ struct Harmony {
       R = 0;
       pc = modi(t.tonic + t.deg[0], 12);
     }
-    bool minor = chord == CH_MIN || chord == CH_M7 || chord == CH_M6 || chord == CH_DIM || chord == CH_HDIM;
-    static const int MA[7] = {0, 2, 4, 5, 7, 9, 10}, MI[7] = {0, 2, 3, 5, 7, 8, 10};
-    memcpy(alt, minor ? MI : MA, sizeof alt);
+    memcpy(alt, scaleOf(chord), sizeof alt);
     tones = 0;
     tone[tones++] = 0;
     plain = false;
-    if (mode == HARM_WESTERN && chord > CH_FIFTH && chord != CH_NEUTRAL) {
-      const ChordShape& s = shapeOf(chord);
-      tones = 0;
-      for (int i = 0; i < s.n; i++) tone[tones++] = s.tones[i];
+    if (mode == HARM_WESTERN && chord != CH_NEUTRAL) {
       plain = true;
+      if (chord > CH_FIFTH) {
+        const ChordShape& s = shapeOf(chord);
+        tones = 0;
+        for (int i = 0; i < s.n; i++) tone[tones++] = s.tones[i];
+        R = -1;
+        return;
+      }
+      if (chord == CH_FIFTH || R < 0) {  // quinte seule, ou fondamentale étrangère à la gamme : ni majeur ni mineur imposé
+        if (chord == CH_ROOT) tone[tones++] = 4;
+        tone[tones++] = 7;
+        R = -1;
+        return;
+      }
+      // une seule touche : l'accord de la gamme en cours, arrondi au demi-ton
+      int k0 = t.deg[R], third = t.deg[(R + 2) % 7] + (R + 2 >= 7 ? 12 : 0) - k0, fifth = t.deg[(R + 4) % 7] + (R + 4 >= 7 ? 12 : 0) - k0;
+      bool minor = third <= 3;
+      type = minor ? (fifth < 7 ? CH_DIM : CH_MIN) : (fifth > 7 ? CH_AUG : CH_MAJ);
+      tone[tones++] = minor ? 3 : 4;
+      tone[tones++] = fifth < 7 ? 6 : fifth > 7 ? 8 : 7;
+      memcpy(alt, scaleOf(type), sizeof alt);
+      R = -1;
       return;
     }
+    bool minor = alt[2] == 3;
     if (R < 0) {
-      if (chord == CH_MAJ || chord == CH_7 || chord == CH_6 || chord == CH_MAJ7)
-        tone[tones++] = 4;
-      else if (minor)
-        tone[tones++] = 3;
-      tone[tones++] = chord == CH_DIM || chord == CH_HDIM ? 6 : 7;
+      if (chord > CH_FIFTH && chord != CH_SUS4 && chord != CH_SUS2 && chord != CH_7SUS4) tone[tones++] = minor ? 3 : 4;
+      tone[tones++] = alt[4];
       return;
     }
     if (mode == HARM_DRONE) {
@@ -160,6 +207,17 @@ struct Harmony {
       return t.tonic + t.deg[modi(x, 7)] + 12 * divi(x, 7);
     }
     return pc + alt[modi(d, 7)] + 12 * divi(d, 7);
+  }
+  int third() const { return tones > 1 && tone[1] >= 2 && tone[1] <= 5 ? tone[1] : -1; }
+  int fifth() const {
+    for (int i = 1; i < tones; i++)
+      if (tone[i] >= 6 && tone[i] <= 8) return tone[i];
+    return 7;
+  }
+  int seventh() const {
+    for (int i = 1; i < tones; i++)
+      if (tone[i] >= 9 && tone[i] <= 11) return tone[i];
+    return -1;
   }
 };
 }  // namespace orgue

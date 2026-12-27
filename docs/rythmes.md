@@ -1,9 +1,9 @@
 # Les rythmes
 
-151 rythmes et 63 variantes, rangés dans l'ordre demandé. Pour chacun : le nom, la mesure, le degré de certitude et les variantes.
+225 rythmes et 63 variantes, rangés dans l'ordre demandé. Pour chacun : le nom, la mesure, le degré de certitude et les variantes.
 
-- **Documenté** (126) : les frappes de base figurent dans une notation publiée.
-- **Mètre documenté** (15) : le mètre et le tempo sont documentés ; le placement des frappes est reconstitué.
+- **Documenté** (136) : les frappes de base figurent dans une notation publiée.
+- **Mètre documenté** (79) : le mètre et le tempo sont documentés ; le placement des frappes est reconstitué.
 - **À valider** (10) : aucune notation publiée trouvée : à corriger avec un musicien de la région.
 
 L'orchestration, les relances et les variations A à D sont de MyOrgue. Les frappes viennent surtout du livre « The Percussion Ensemble of the Arabian Peninsula », du recueil PDD, de MaqamWorld, de mawsouaa.tn, de M. Frishkopf (université d'Alberta) et de la thèse de M. J. Dashti (Sheffield, 2025).
@@ -238,6 +238,144 @@ L'orchestration, les relances et les variations A à D sont de MyOrgue. Les frap
 - Tripolitain ancien (طرابلسي قديم), 4/4, mètre documenté
 - Malouf libyen : mrabba’ (مالوف ليبي مربع), 6/4, mètre documenté
 - Malouf libyen : alaji (علاجي), 6/8, mètre documenté
+
+## Algérien (جزائري)
+
+**Raï**
+
+- Raï (راي وهراني), 4/4, documenté
+- Raï de Témouchent (راي بالترومبيت), 6/8, mètre documenté
+
+**Chaâbi d’Alger**
+
+- Chaâbi algérois (شعبي جزائري), 4/4, mètre documenté
+- Berouali (بروالي), 6/8, documenté
+
+**Alaoui et Kabylie**
+
+- Alaoui (علاوي), 2/4, documenté
+- Kabyle (قبائلي), 4/4, mètre documenté
+
+## Marocain (مغربي)
+
+**Chaâbi et aïta**
+
+- Chaâbi marocain (شعبي مغربي), 6/8, documenté
+- Chaâbi haddari (شعبي حدّاري), 2/4, documenté
+- Aïta marsaouia (عيطة مرساوية), 10/8, mètre documenté
+- Aïta, partie vive (عيطة سريعة), 12/8, documenté
+
+**Gnawa, reggada et ahidous**
+
+- Gnawa (كناوة), 6/8, documenté
+- Reggada (ركادة), 6/8, mètre documenté
+- Ahidous (أحيدوس), 12/8, documenté
+
+## Occidental (غربي)
+
+**Pop**
+
+- Pop guitare étouffée (بوب جيتار), 4/4, mètre documenté
+- Pop à huit temps (بوب), 4/4, mètre documenté
+- Pop en doubles croches (بوب ناعم), 4/4, mètre documenté
+- Pop acoustique (بوب أكوستيك), 4/4, mètre documenté
+
+**Rock**
+
+- Rock (روك), 4/4, mètre documenté
+- Rock’n’roll (روك أند رول), 4/4, mètre documenté
+- Ballade rock (بالاد روك), 4/4, mètre documenté
+
+**Slow et ballades**
+
+- Slow rock (سلو روك), 12/8, mètre documenté
+- Slow à l’italienne (سلو إيطالي), 12/8, mètre documenté
+- Ballade au piano (بالاد بيانو), 4/4, mètre documenté
+- Ballade en six-huit (بالاد ستة على ثمانية), 6/8, mètre documenté
+
+**Disco, funk et soul**
+
+- Disco (ديسكو), 4/4, mètre documenté
+- Danse des années 80 (رقص الثمانينات), 4/4, mètre documenté
+- Funk (فانك), 4/4, mètre documenté
+- Soul (سول), 4/4, mètre documenté
+
+**Jazz et swing**
+
+- Jazz en trio (جاز ثلاثي), 4/4, mètre documenté
+- Ballade jazz aux balais (جاز هادئ), 4/4, mètre documenté
+- Valse jazz (فالس جاز), 3/4, mètre documenté
+- Swing de grand orchestre (سوينغ), 4/4, mètre documenté
+- Swing manouche (سوينغ غجري), 4/4, mètre documenté
+- Boogie (بوغي), 4/4, mètre documenté
+
+**Country et reggae**
+
+- Country (كانتري), 4/4, mètre documenté
+- Valse country (فالس كانتري), 3/4, mètre documenté
+- Reggae (ريغي), 4/4, mètre documenté
+- Ska (سكا), 4/4, mètre documenté
+
+**Valses, tangos et marches**
+
+- Valse viennoise (فالس نمساوي), 3/4, mètre documenté
+- Valse lente (فالس بطيء), 3/4, mètre documenté
+- Valse musette (فالس ميوزيت), 3/4, mètre documenté
+- Tango argentin (تانغو أرجنتيني), 4/4, mètre documenté
+- Tango habanera (تانغو هابانيرا), 4/4, mètre documenté
+- Marche (مارش), 2/4, mètre documenté
+- Marche en six-huit (مارش ستة على ثمانية), 6/8, mètre documenté
+
+## Latin (لاتيني)
+
+**Brésil**
+
+- Bossa nova (بوسا نوفا), 4/4, mètre documenté
+- Bossa moderne (بوسا حديثة), 4/4, mètre documenté
+- Samba (سامبا), 4/4, mètre documenté
+- Batucada (باتوكادا), 4/4, mètre documenté
+
+**Cuba et Caraïbes**
+
+- Salsa (سالسا), 4/4, mètre documenté
+- Son cubain (سون كوبي), 4/4, mètre documenté
+- Cha-cha-cha (تشا تشا), 4/4, mètre documenté
+- Rumba boléro (رومبا بوليرو), 4/4, mètre documenté
+- Merengue (ميرينغي), 4/4, mètre documenté
+- Bachata (باتشاتا), 4/4, mètre documenté
+- Cumbia (كومبيا), 4/4, mètre documenté
+
+**Antilles**
+
+- Béguine (بيغين), 4/4, mètre documenté
+- Zouk love (زوك لوف), 4/4, mètre documenté
+- Zouk béton (زوك), 4/4, mètre documenté
+
+**Chanson latine**
+
+- Pop latine (بوب لاتيني), 4/4, mètre documenté
+- Latin urbain (لاتيني حضري), 4/4, mètre documenté
+- Rumba gitane (رومبا غجرية), 4/4, mètre documenté
+
+## Fête et mariage (أفراح)
+
+**Mariages**
+
+- Mariage tunisien (عرس تونسي), 4/4, documenté
+- Mariage oriental (عرس شرقي), 4/4, documenté
+- Dakka marrakchia (دقة مراكشية), 6/8, mètre documenté
+- Fête (حفلة), 4/4, mètre documenté
+
+**Danses populaires**
+
+- Polka (بولكا), 2/4, mètre documenté
+- Mazurka (مازوركا), 3/4, mètre documenté
+- Tarentelle (تارانتيلا), 6/8, mètre documenté
+- Farandole (فاراندول), 6/8, mètre documenté
+- Sirtaki (سيرتاكي), 4/4, mètre documenté
+- Danse des Balkans (رقصة البلقان), 7/8, mètre documenté
+- Paso doble (باسو دوبلي), 2/4, mètre documenté
+- Twist (تويست), 4/4, mètre documenté
 
 ## Corriger un rythme
 
