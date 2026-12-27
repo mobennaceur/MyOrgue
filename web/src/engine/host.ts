@@ -143,6 +143,19 @@ async function build(): Promise<void> {
 }
 /** Charge le moteur et les sons sans attendre de toucher : le premier donne alors tout de suite une note. */
 export const prepare = (): Promise<void> => (building ??= build().finally(() => (building = null)));
+/** Avant tout toucher, un téléphone très occupé peut laisser le moteur sans réponse : la préparation recommence alors d'elle-même. */
+export async function warm(): Promise<void> {
+  for (let k = 0; k < 6 && !up && power.peek() === 'off'; k++) {
+    if (
+      await prepare().then(
+        () => true,
+        () => false,
+      )
+    )
+      return;
+    await new Promise((r) => setTimeout(r, 800 * (k + 1)));
+  }
+}
 /** Le moteur a reçu ses réglages : il ne manque plus que le toucher. */
 export const primed = (): boolean => up;
 /** Le moteur, prêt à recevoir un fichier ou une banque. */

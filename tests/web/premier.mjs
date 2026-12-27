@@ -79,6 +79,35 @@ async function fresh(prime = true) {
   await p.context().close();
 }
 {
+  // téléphone très occupé à l'ouverture : le moteur ne répond pas au premier essai
+  const muet = () => {
+      const N = window.AudioWorkletNode;
+      let n = 0;
+      window.AudioWorkletNode = class extends N {
+        constructor(...a) {
+          super(...a);
+          if (!n++) Object.defineProperty(this, 'port', { value: new MessageChannel().port1 });
+        }
+      };
+    },
+    p = await open(b, s.url, 'portrait', err, { content: `(${likeIOS})();(${muet})()` }),
+    t = Date.now(),
+    r = await p
+      .waitForFunction(() => window.__orgue?.son().pret, null, { timeout: 30000 })
+      .then(() => true)
+      .catch(() => false);
+  ok(
+    'moteur sans réponse à l’ouverture : il est relancé avant tout toucher',
+    r && (await son(p)).marche === 'off',
+    `${Math.round((Date.now() - t) / 1000)} s`,
+  );
+  const k = await p.locator('canvas.keys').boundingBox();
+  await p.touchscreen.tap(k.x + k.width * 0.6, k.y + k.height * 0.85);
+  await p.waitForFunction(() => window.__orgue.raw[11] > 0.02, null, { timeout: 5000 }).catch(() => {});
+  ok('et la première touche s’entend', (await raw(p, 11)) > 0.005);
+  await p.context().close();
+}
+{
   // un appel en cours : iOS garde la sortie fermée, même pendant un toucher
   const { p, tap, keys } = await fresh();
   await p.evaluate(() => {

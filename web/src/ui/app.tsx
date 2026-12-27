@@ -148,7 +148,7 @@ function App() {
         // l'application native a le droit de jouer tout de suite ; dans Safari, tout est prêt et le premier toucher ouvre le son
         if (!isApp())
           return void effect(() => {
-            if (!installing.value) void H.prepare().catch(() => {});
+            if (!installing.value) void H.warm();
           });
         const t = location.search.includes('essai');
         void H.start().then(() => {
