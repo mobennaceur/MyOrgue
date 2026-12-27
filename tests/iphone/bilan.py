@@ -23,6 +23,13 @@ for name, page, what in STEPS:
     elif what == 'son': ok(name + ' : la note sort', top > .03 and (last.get('ctx') or [''])[0] == 'running', info)
     else: ok(name + ' : le rythme joue', top > .03 and last.get('joue') == 1, info)
     if what in ('son', 'rythme'): ok(name + ' : le bouton Silence est sans effet', (last.get('son') or {}).get('silence') in ('réglage', 'boucle'))
+# durée de préparation : du premier relevé où des sons manquent au premier où tout est là
+for page in ('cadre', 'seule'):
+    t0 = None
+    for r in (r for r in R if r['page'] == page and r['k'] == 'etat' and r.get('son')):
+        n = r['son'].get('attente', 0)
+        if n and t0 is None: t0 = r['at']; most = n
+        elif t0 is not None and r['son'].get('pret'): print(f"     {page} : {most} sons préparés en {(r['at'] - t0) / 1000:.1f} s, moteur {'ouvert' if r['son'].get('marche') == 'on' else 'encore fermé'}"); t0 = None
 E = [(r['page'], next((n for t, n in reversed(S) if t <= r['at']), 'début'), r['m']) for r in R if r['k'] == 'erreur']
 E = [e for e in E if not (e[1] == 'partage' and e[2].startswith('Script error'))] # script que la feuille de partage d'iOS exécute elle-même dans la page
 ok('aucune erreur dans la page', not [e for e in E if e[0] != 'avant'], E[:5])
